@@ -1,0 +1,19 @@
+{
+  "name": "A股每日复盘工作台",
+  "short_name": "A股复盘",
+  "description": "个人 A 股每日复盘管理工具：大盘走势、涨停梯队、热门板块、龙虎榜、跌停风险、个人股票池与今日推荐榜。",
+  "start_url": "./a-share-review.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#efece5",
+  "theme_color": "#2f4858",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
