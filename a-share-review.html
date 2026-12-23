@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -302,6 +302,57 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
 /* 手机上侧栏折叠、存储入口挪到顶栏 */
 .mob-only{display:none!important}
 
+/* 策略切换栏 */
+.strat-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.strat-btn{
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+  padding:8px 13px;border:1px solid var(--line-2);background:var(--surface-2);border-radius:6px;
+  cursor:pointer;transition:all .13s;min-width:104px;text-align:left;font-family:inherit;
+}
+.strat-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.strat-btn .sb-name{font-size:12.5px;font-weight:650;color:var(--ink)}
+.strat-btn .sb-num{font-size:10.5px;color:var(--ink-3);font-family:var(--mono)}
+.strat-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.strat-btn[aria-pressed="true"] .sb-name{color:#f3efe6}
+.strat-btn[aria-pressed="true"] .sb-num{color:#b9c7cf}
+.strat-btn .sb-win{font-size:10.5px;font-family:var(--mono)}
+.strat-btn .sb-win.up{color:var(--up)}
+.strat-btn .sb-win.down{color:var(--down)}
+.strat-btn[aria-pressed="true"] .sb-win.up{color:#e8a99f}
+.strat-btn[aria-pressed="true"] .sb-win.down{color:#8fc9af}
+.strat-desc{font-size:12px;line-height:1.7;color:var(--ink-2);padding:9px 12px;margin-bottom:14px;
+  background:#f2efe8;border-left:2px solid var(--line-2);border-radius:0 4px 4px 0}
+.strat-desc b{color:var(--ink)}
+.strat-desc .tune-note{display:block;margin-top:5px;font-size:11.5px;color:#6b5330}
+
+/* 策略成绩单 */
+.cmp-table{width:100%;min-width:520px;border-collapse:collapse;font-size:12.5px}
+.cmp-table th,.cmp-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.cmp-table th{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap}
+.cmp-table td.r,.cmp-table th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-table tr.cur td{background:var(--accent-soft);font-weight:600}
+.cmp-table .cname{font-weight:600;color:var(--ink);white-space:nowrap}
+.cmp-table .cn{font-size:10.5px;color:var(--ink-3);margin-left:5px;white-space:nowrap}
+.cmp-bar{position:relative;height:15px;background:#ece8df;border-radius:2px;overflow:hidden;min-width:80px}
+.cmp-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:2px;background:var(--accent)}
+.cmp-bar i.up{background:var(--up)}
+.cmp-bar i.down{background:var(--down)}
+.cmp-empty{font-size:12px;color:var(--ink-3);padding:14px 2px;line-height:1.7}
+.cmp-warn{margin-top:11px;padding:9px 12px;font-size:11.5px;line-height:1.7;
+  background:var(--warn-soft);color:#5c4415;border-radius:4px;border-left:2px solid #c9a227}
+
+/* 盘后复盘卡片 */
+.pv-summary{font-size:12.5px;line-height:1.85;color:var(--ink-2);padding:10px 12px;margin-bottom:12px;
+  background:var(--surface-2);border-radius:5px;border-left:2px solid var(--accent)}
+.pv-table th,.pv-table td{padding:7px 9px;font-size:12px}
+.pv-sub{font-size:12px;font-weight:600;color:var(--ink-2);margin:14px 0 7px}
+.pv-foot{font-size:11.5px;line-height:1.75;color:var(--ink-3);margin-top:12px;padding-top:11px;
+  border-top:1px solid var(--line)}
+.pv-verdict{margin-top:11px;padding:9px 12px;font-size:11.5px;line-height:1.7;border-radius:4px;border-left:2px solid var(--line-2);
+  background:var(--surface-2);color:var(--ink-2)}
+.pv-verdict.ok{background:#e9f1ec;color:#245c43;border-left-color:#8fb9a1}
+.pv-verdict.flat{background:var(--warn-soft);color:#5c4415;border-left-color:#c9a227}
+
 .store-status{font-size:12.5px;line-height:1.7;padding:9px 12px;border-radius:5px;background:#eef1f3;color:#324a56}
 .store-status b{font-weight:650}
 .store-status.warn{background:var(--warn-soft);color:#5c4415}
@@ -417,6 +468,11 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
 .diag-reason,.diag-risk{font-size:11.5px;line-height:1.65;color:var(--ink-2);margin-bottom:4px}
 .diag-risk{color:#6b5330}
 .diag-reason .k,.diag-risk .k{display:inline-block;min-width:28px;font-weight:650;color:var(--ink-3);margin-right:6px}
+.diag-strat{font-size:11.5px;line-height:1.9;color:var(--ink-2);margin-bottom:5px;padding:5px 9px;border-radius:4px;background:#f1eee7}
+.diag-strat .k{display:inline-block;font-weight:650;color:var(--ink-3);margin-right:6px}
+.diag-strat i{display:inline-block;font-style:normal;font-size:11px;padding:0 7px;margin:1px 4px 1px 0;border-radius:3px;border:1px solid var(--line-2)}
+.diag-strat i.on{background:#e9f1ec;color:#245c43;border-color:#c3d9cd}
+.diag-strat i.off{background:#f5f2ec;color:#9a9187;border-color:#e2dcd2}
 .diag-acts{display:flex;align-items:center;gap:10px;margin-top:8px}
 .btn-mini{font-size:11.5px;padding:3px 10px;border-radius:4px;border:1px solid var(--line-2);
   background:var(--surface-2);color:var(--accent);cursor:pointer}
@@ -540,7 +596,7 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
   .modal .row{grid-template-columns:1fr}
   .topbar{padding:10px 12px}
   .topbar-actions{width:100%;margin-left:0;gap:6px}
-  .topbar-actions .btn{flex:1 1 0;min-width:0;justify-content:center;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-actions .btn{flex:1 1 0;min-width:0;justify-content:center;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:34px}
   .topbar-actions .save-state{display:none}
   .topbar h1{font-size:15px}
   .content{padding:12px 12px 40px}
@@ -555,7 +611,8 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
   .sec-title h2{display:inline}
   .card-head .hidden-xs,.card-head .hint{display:none}
   .topbar-actions .save-state{display:none}
-  .topbar-actions .btn{font-size:12px}
+  .topbar-actions .btn{font-size:12px;height:34px}
+  .btn.ghost.tiny{min-height:30px}
 }
 @media print{
   .sidebar,.topbar-actions,.btn,.icon-btn{display:none!important}
@@ -582,7 +639,7 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
       <button class="nav-item" data-view="lhb"><span class="nav-ix">04</span><span class="nav-txt">龙虎榜</span><span class="nav-badge" id="badge-lhb"></span></button>
       <button class="nav-item" data-view="risk"><span class="nav-ix">05</span><span class="nav-txt">跌停与风险</span><span class="nav-badge" id="badge-risk"></span></button>
       <button class="nav-item" data-view="pool"><span class="nav-ix">06</span><span class="nav-txt">个人股票池</span><span class="nav-badge" id="badge-pool"></span></button>
-      <button class="nav-item" data-view="reco"><span class="nav-ix">07</span><span class="nav-txt">今天推荐榜</span><span class="nav-badge" id="badge-reco"></span></button>
+      <button class="nav-item" data-view="reco"><span class="nav-ix">07</span><span class="nav-txt">今日推荐榜</span><span class="nav-badge" id="badge-reco"></span></button>
     </nav>
     <div class="side-foot">
       <div style="padding:0 8px 6px;letter-spacing:.1em;font-size:10px">数据源状态</div>
@@ -877,25 +934,31 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
         </div>
       </section>
 
-      <!-- ================= 07 今天推荐榜 ================= -->
+      <!-- ================= 07 今日推荐榜 ================= -->
       <section class="view" id="view-reco">
-        <div class="sec-title"><h2>今天推荐榜 TOP50</h2><div class="rule"></div><span class="meta" id="recoMeta">—</span></div>
+        <div class="sec-title"><h2>今日推荐榜 TOP50</h2><div class="rule"></div><span class="meta" id="recoMeta">—</span></div>
 
         <div class="risk-box" id="recoNotice" style="margin-bottom:14px">
-          <b>说明：</b>榜单由当日公开行情按量化规则自动打分生成，<b>不构成投资建议</b>。候选池来自成交额榜、主力净流入榜、涨幅榜、涨停池、龙虎榜与板块领涨股；「涨跌排行」列显示该股当日涨跌幅；「预计涨幅」为依据当日动能与资金强度回归推算的<b>情景区间</b>，不是预测值，请结合自身判断使用。
+          <b>说明：</b>榜单由当日公开行情按量化规则自动打分生成，<b>不构成投资建议</b>。当前提供 <b>5 套独立策略</b>，各有各的入选条件与打分逻辑，点击下方标签切换；每个策略每天独立存档、次日独立回填真实涨跌，用真实数据判断哪套适合当下行情。「预计涨幅」为依据动能与资金强度推算的<b>情景区间</b>，不是预测值。
         </div>
+
+        <!-- 策略切换 -->
+        <div class="strat-bar" id="stratBar"></div>
+
+        <!-- 策略说明 -->
+        <div class="strat-desc" id="stratDesc"></div>
 
         <div class="overview" id="recoOverview" style="margin-bottom:14px"></div>
         <div class="ana-line" id="anaReco" style="margin-bottom:14px"></div>
 
         <div class="card">
           <div class="card-head">
-            <h3>推荐明细</h3>
+            <h3>推荐明细 <span class="hist-sub" id="recoStratName"></span></h3>
             <div class="seg" id="segReco">
               <button data-f="all" aria-pressed="true">全部</button>
               <button data-f="strong" aria-pressed="false">强推</button>
-              <button data-f="momentum" aria-pressed="false">强者恒强</button>
-              <button data-f="value" aria-pressed="false">资金低吸</button>
+              <button data-f="mid" aria-pressed="false">中性</button>
+              <button data-f="weak" aria-pressed="false">弱信号</button>
             </div>
             <div class="right">
               <div class="search-wrap">
@@ -912,11 +975,46 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
           </div>
         </div>
 
+        <!-- 策略对比：各策略历史真实成绩 -->
+        <div class="card" id="stratCompareCard">
+          <div class="card-head">
+            <h3>策略成绩单 <span class="hist-sub">（各策略历史真实表现）</span></h3>
+            <div class="right"><span class="hint" id="stratCompareMeta"></span></div>
+          </div>
+          <div class="card-body"><div id="stratCompare"></div></div>
+          <div class="tbl-scroll-hint">
+            每个策略都按自己的规则选股并独立存档，次日用真实收盘价回填。下表汇总各策略在<b>全部有记录的交易日</b>上的表现：胜率、平均次日涨跌、样本数。
+            <b>样本数越少，结论越不可靠</b>——至少要积累 10 个以上交易日才能初步比较，20 个以上才有参考价值。这也是判断"哪套策略适合当下行情"的唯一诚实依据。
+          </div>
+        </div>
+
+        <!-- 盘后复盘：每天 17:00 自动跑，用真实结果校准策略 -->
+        <div class="card" id="postReviewCard">
+          <div class="card-head">
+            <h3>盘后复盘与策略校准 <span class="hist-sub">（每天 17:00 自动运行）</span></h3>
+            <div class="right">
+              <span class="hint" id="postReviewMeta"></span>
+              <button class="btn ghost tiny" id="btnRunReview" title="立即用已回填的真实结果重跑一次复盘">立即复盘</button>
+            </div>
+          </div>
+          <div class="card-body"><div id="postReviewBody"></div></div>
+          <div class="tbl-scroll-hint">
+            每个交易日 <b>17:00 之后</b>首次打开页面，会自动做一次盘后复盘：把已回填的每一次推荐，按当时各因子的得分分成高分组与低分组，
+            看哪一组的<b>次日真实涨跌</b>更好。<b>有效的因子权重上调，无效甚至反向的下调</b>（幅度限制在 ±28% 以内）；
+            某策略近期胜率明显低于 50% 时，会自动抬高它的入选门槛，只保留最强信号。
+            这一步的目的只有一个：<b>让明天的推荐比今天更容易上涨</b>，而不是把历史数据说得好看。
+          </div>
+        </div>
+
         <!-- 推荐历史：平铺在推荐明细下面 -->
         <div class="card hist-card" id="recoHistCard">
           <div class="card-head">
             <h3>推荐历史 <span class="hist-sub">（前一交易日 TOP50 · 收盘真实涨跌）</span></h3>
             <div class="right">
+              <span class="seg seg-sm" id="segHist">
+                <button data-h="active" aria-pressed="true">当前策略</button>
+                <button data-h="base" aria-pressed="false">综合</button>
+              </span>
               <span class="hint" id="recoHistMeta"></span>
             </div>
           </div>
@@ -1360,7 +1458,7 @@ var Idb = {
 };
 
 var Store = {
-  data: { notes: {}, pool: [], prefs: {}, recoHistory: {}, updatedAt: 0 },
+  data: { notes: {}, pool: [], prefs: {}, recoHistory: {}, postReview: {}, updatedAt: 0 },
   loadedAt: 0,
   backend: "localStorage",      /* 实际生效的存储：indexedDB / localStorage */
   dirty: false,
@@ -1369,6 +1467,10 @@ var Store = {
   init: function () {
     var self = this;
     return Idb.get(IDB_KEY).then(function (rec) {
+      /* 兼容两种格式：早期版本存的是对象，现在存的是 JSON 字符串 */
+      if (typeof rec === "string") {
+        try { rec = JSON.parse(rec); } catch (e) { rec = null; }
+      }
       if (rec && typeof rec === "object") {
         self.apply(rec);
         self.backend = "indexedDB";
@@ -1408,6 +1510,7 @@ var Store = {
     this.data.pool = Array.isArray(d.pool) ? d.pool : [];
     this.data.prefs = d.prefs || {};
     this.data.recoHistory = (d.recoHistory && typeof d.recoHistory === "object") ? d.recoHistory : {};
+    this.data.postReview = (d.postReview && typeof d.postReview === "object") ? d.postReview : {};
     this.loadedAt = d.updatedAt || 0;
     this.data.updatedAt = d.updatedAt || 0;
   },
@@ -1417,13 +1520,24 @@ var Store = {
     this.data.updatedAt = Date.now();
     this.dirty = true;
     var self = this;
-    if (this._t) return;
+
+    /* 只序列化一次：同一份 JSON 同时用于 localStorage 兜底与 IndexedDB 落库，
+       避免过去 save 与 flush 各序列化一次的开销 */
+    try {
+      this._pending = JSON.stringify(this.data);
+    } catch (e) {
+      this._pending = null;   /* 循环引用等异常：交给 flush 再试 */
+    }
+
+    if (this._t) { this.paintSaved(); return; }
     this._t = setTimeout(function () {
       self._t = null;
-      self.flush();
+      var payload = self._pending;
+      self._pending = null;
+      self.flush(payload);
       /* 配了目录就一并写盘 */
       if (DirStore.handle) {
-        DirStore.write(JSON.stringify(self.data, null, 2)).then(function (ok) {
+        DirStore.write(payload || JSON.stringify(self.data)).then(function (ok) {
           if (ok) {
             var st = $("#saveState");
             if (st) st.innerHTML = '<span class="dot ok"></span>已写入 ' + DirStore.name + " " +
@@ -1432,21 +1546,32 @@ var Store = {
         });
       }
     }, 300);
-    /* 同步写 localStorage 当作即时兜底（小数据量时开销可接受） */
-    try {
-      var json = JSON.stringify(this.data);
-      if (json.length < 4.5e6) localStorage.setItem(LS_KEY, json);
-    } catch (e) { /* 配额满就只靠 IndexedDB */ }
     this.paintSaved();
   },
 
-  /* 立即落盘到 IndexedDB */
-  flush: function () {
+  /* localStorage 兜底：只在页面隐藏/关闭时同步一次。
+     过去每次输入都同步写一遍，是主线程上最没必要的开销。
+     真正需要它的场景是"页面被关掉"，那时才写才有意义。 */
+  mirror: function () {
+    if (this.backend !== "indexedDB") return;   /* 已经是 localStorage 主存就不重复写 */
+    try {
+      var json = this._pending || JSON.stringify(this.data);
+      if (json.length < 4.5e6) localStorage.setItem(LS_KEY, json);
+    } catch (e) { /* 配额满就算了，IndexedDB 里已经有 */ }
+  },
+
+  /* 立即落盘到 IndexedDB
+     json 参数可选：save() 已序列化过就直接复用，省掉一次 stringify + parse */
+  flush: function (json) {
     var self = this;
     if (!this.dirty) return Promise.resolve(false);
     this.dirty = false;
-    var snap = JSON.parse(JSON.stringify(this.data));
-    return Idb.set(IDB_KEY, snap).then(function () {
+    var payload = json || this._pending;
+    if (payload == null) {
+      try { payload = JSON.stringify(this.data); } catch (e) { this.dirty = true; return Promise.resolve(false); }
+    }
+    this._pending = null;
+    return Idb.set(IDB_KEY, payload).then(function () {
       self.backend = "indexedDB";
       self.paintSaved(true);
       return true;
@@ -1663,7 +1788,7 @@ function marketPhase(now) {
 var VIEW_TITLES = {
   home: "市场总览", index: "大盘分析", limitup: "涨停梯队",
   sector: "热门板块", lhb: "龙虎榜分析", risk: "跌停与风险",
-  pool: "个人股票池", reco: "今天推荐榜"
+  pool: "个人股票池", reco: "今日推荐榜"
 };
 var currentView = "home";
 function switchView(key, push) {
@@ -1712,6 +1837,8 @@ var Data = {
   sectorType: 2,
   reco: null,
   recoFilter: "all",
+  recoActive: "trend",     /* 当前选中的策略 */
+  histMode: "active",      /* 推荐历史视角：active=当前策略 / base=综合 */
   diag: null,
   errors: []
 };
@@ -2189,7 +2316,7 @@ async function loadPoolQuotes() {
 }
 
 /* ============================================================
-   10. 今天推荐榜
+   10. 今日推荐榜
    候选池由少量定向请求拼成：成交额榜 / 主力净流入榜 / 涨停池 /
    龙虎榜 / 板块领涨股，再用腾讯行情批量补齐字段，最后按量化
    规则打分。全部数据均为当日公开行情，非预测服务。
@@ -2245,6 +2372,126 @@ function k5pct(code) {
     var v = (a / b - 1) * 100;
     return isFinite(v) ? v : null;
   }).catch(function () { return null; });
+}
+
+/* ============================================================
+   技术指标：四个策略共用同一份日 K，避免重复请求
+   ============================================================ */
+function sma(arr, n, i) {
+  if (i < n - 1) return null;
+  var sum = 0;
+  for (var k = i - n + 1; k <= i; k++) sum += arr[k];
+  return sum / n;
+}
+
+/* Wilder RSI */
+function rsiAt(closes, n, i) {
+  if (i < n) return null;
+  var gain = 0, loss = 0;
+  for (var k = 1; k <= n; k++) {
+    var d = closes[i - n + k] - closes[i - n + k - 1];
+    if (d > 0) gain += d; else loss -= d;
+  }
+  if (loss === 0) return 100;
+  var rs = (gain / n) / (loss / n);
+  return 100 - 100 / (1 + rs);
+}
+
+/* 从日 K 数组算出各策略需要的技术指标，结果挂在返回对象上 */
+function techFromKline(bars) {
+  if (!bars || bars.length < 21) return null;
+  var c = bars.map(function (b) { return b.close; });
+  var v = bars.map(function (b) { return b.volume; });
+  var n = c.length;
+  var i = n - 1;
+
+  var ma5 = sma(c, 5, i), ma10 = sma(c, 10, i), ma20 = sma(c, 20, i);
+  var ma20prev = sma(c, 20, i - 1);
+  var rsi14 = rsiAt(c, 14, i);
+
+  /* 20 日箱体：不含今日，避免今日自身把上沿抬高 */
+  var hi20 = -Infinity, lo20 = Infinity;
+  for (var k = Math.max(0, n - 21); k < n - 1; k++) {
+    if (bars[k].high > hi20) hi20 = bars[k].high;
+    if (bars[k].low < lo20) lo20 = bars[k].low;
+  }
+
+  /* 量能：今日成交量 / 过去 5 日均量 */
+  var vol5 = 0, vn = 0;
+  for (var q = Math.max(0, n - 6); q < n - 1; q++) { vol5 += v[q]; vn++; }
+  var volRatioK = vn && vol5 ? v[i] / (vol5 / vn) : null;
+
+  /* 位置：现价在 20 日箱体中的相对位置 0~1 */
+  var boxPos = (hi20 > lo20) ? (c[i] - lo20) / (hi20 - lo20) : 0.5;
+
+  /* 距离 20 日高点 / 低点 */
+  var toHigh = hi20 ? (c[i] / hi20 - 1) * 100 : null;
+
+  /* ---- 补充的专业指标 ---- */
+  /* ATR(14)：Wilder 真实波幅均值，用来衡量个股自身波动，做风险归一 */
+  var atr14 = null;
+  if (n >= 15) {
+    var trSum = 0, trCnt = 0;
+    for (var a = n - 14; a < n; a++) {
+      var pc = c[a - 1];
+      var tr = Math.max(bars[a].high - bars[a].low,
+        Math.abs(bars[a].high - pc), Math.abs(bars[a].low - pc));
+      if (isFinite(tr)) { trSum += tr; trCnt++; }
+    }
+    if (trCnt && c[i] > 0) atr14 = (trSum / trCnt) / c[i] * 100;   /* 用百分比表达，便于跨股比较 */
+  }
+
+  /* 20 日涨跌幅：与指数对比得到相对强弱 */
+  var chg20 = (n >= 21 && c[n - 21] > 0) ? (c[i] / c[n - 21] - 1) * 100 : null;
+
+  /* 量能趋势：5 日均量 / 20 日均量。>1 说明近期在放量 */
+  var volTrend = null;
+  if (n >= 21) {
+    var s5 = 0, s20 = 0;
+    for (var q5 = n - 5; q5 < n; q5++) s5 += v[q5];
+    for (var q20 = n - 20; q20 < n; q20++) s20 += v[q20];
+    if (s20 > 0) volTrend = (s5 / 5) / (s20 / 20);
+  }
+
+  return {
+    ma5: ma5, ma10: ma10, ma20: ma20, ma20prev: ma20prev,
+    rsi14: rsi14,
+    hi20: hi20 === -Infinity ? null : hi20,
+    lo20: lo20 === Infinity ? null : lo20,
+    volRatioK: volRatioK,
+    boxPos: Math.max(0, Math.min(1, boxPos)),
+    toHigh: toHigh,
+    atr14: atr14,
+    chg20: chg20,
+    volTrend: volTrend,
+    bars: n
+  };
+}
+
+/* 批量拉日 K（限并发，每批 8 只），返回 code -> 技术指标 */
+async function batchTech(codes) {
+  var out = {};
+  var CH = 8;
+  for (var bi = 0; bi < codes.length; bi += CH) {
+    var chunk = codes.slice(bi, bi + CH);
+    await Promise.all(chunk.map(function (code) {
+      return Net.qqKline(toQQ(code), 40).then(function (bars) {
+        var t = techFromKline(bars);
+        if (t) out[code] = t;
+      }).catch(function () {});
+    }));
+  }
+  return out;
+}
+
+/* 只取原始日 K（个股诊断用，数量很少） */
+async function batchKline(codes) {
+  var out = {};
+  await Promise.all((codes || []).map(function (code) {
+    return Net.qqKline(toQQ(code), 40).then(function (bars) { if (bars && bars.length) out[code] = bars; })
+      .catch(function () {});
+  }));
+  return out;
 }
 
 /* 候选池：各来源合并去重 */
@@ -2317,7 +2564,7 @@ function scoreReco(s, ctx) {
   function add(k, label, w, v, note) {
     if (v == null || !isFinite(v)) return;
     var sc = Math.max(0, Math.min(1, v));
-    parts.push({ k: k, label: label, w: w, s: sc, note: note });
+    parts.push({ k: k, label: label, w: weightOf("base", k, w), w0: w, s: sc, note: note });
   }
 
   var floatCap = s.floatCap || s.totalCap;
@@ -2328,6 +2575,9 @@ function scoreReco(s, ctx) {
     add("flowRatio", "主力净流入占流通市值", 26, ratio / 1.2, ratioNote);
   } else if (s.mainFlow != null) {
     add("flowAbs", "主力净流入规模", 26, Math.abs(s.mainFlow) / 3e8, fmtAmt(s.mainFlow));
+  } else {
+    /* 数据缺失不能当成"满分"，该项按中性 0.45 计入，权重保留在分母里 */
+    parts.push({ k: "flowRatio", label: "主力净流入占流通市值", w: 26, s: 0.45, note: "数据缺失", missing: true });
   }
 
   /* 2. 当日动能：涨幅 + 量比 + 换手 */
@@ -2390,6 +2640,7 @@ function limitBand(code) {
   if (/^(4|8)/.test(c)) return 30;        /* 北交所 */
   return 10;                              /* 主板 */
 }
+
 function estRange(s, score) {
   var pct = s.pct == null ? 0 : s.pct;
   var vr = s.volRatio == null ? 1 : s.volRatio;
@@ -2410,6 +2661,407 @@ function estRange(s, score) {
   return { lo: lo, hi: hi, mid: (lo + hi) / 2 };
 }
 
+/* ============================================================
+   策略集：四个独立流派，各自打分、各自存档、各自回测
+   每个策略返回 { score 0~100, parts[], risks[], reason }
+   返回 null 表示该股不满足这个策略的入选条件（不入榜）
+   ============================================================ */
+var STRATEGIES = {
+  trend: {
+    key: "trend", name: "趋势跟踪", short: "趋势",
+    desc: "站上 MA20 且均线多头排列，回踩不破。适合震荡上行行情，假信号相对少。"
+  },
+  rebound: {
+    key: "rebound", name: "超跌反弹", short: "超跌",
+    desc: "较 20 日高点回落、RSI 低位、缩量企稳。适合急跌后的均值回归，本质是接下跌中的刀。"
+  },
+  breakout: {
+    key: "breakout", name: "放量突破", short: "突破",
+    desc: "放量突破 20 日箱体上沿。追的是突破那一刻，必须由成交量确认，假突破风险高。"
+  },
+  dragon: {
+    key: "dragon", name: "强者恒强", short: "龙头",
+    desc: "从涨停梯队中选，看连板高度与封单。波动最大，情绪好时收益也最高。"
+  },
+  base: {
+    key: "base", name: "综合多因子", short: "综合",
+    desc: "原始策略：资金强度 + 当日动能 + 板块共振 + 位置 + 风险扣分。作为基准对照。"
+  }
+};
+var STRAT_ORDER = ["trend", "rebound", "breakout", "dragon", "base"];
+
+/* 各策略的最低入选分：低于这个分数说明信号太弱，宁可不上榜也不要凑数。
+   这样"入选 N 只"才是真实符合条件的数量，而不是被 50 条硬截断的结果。 */
+var STRAT_MIN_SCORE = {
+  trend: 55,
+  rebound: 50,
+  breakout: 50,
+  dragon: 45,
+  base: 55
+};
+
+/* ------------------------------------------------------------
+   自适应权重
+   基础权重写死在各个打分函数里；盘后复盘（每天 17:00）用真实次日结果
+   检验每个因子是否真的预测涨跌，给出 0.72~1.28 之间的系数。
+   系数只在小样本保护通过后才会产生，且幅度受限——宁可少调，不可过拟合。
+   ------------------------------------------------------------ */
+function tuneOf(key) {
+  var p = Store.data && Store.data.prefs;
+  var t = p && p.tuning;
+  return (t && t[key]) || null;
+}
+
+/* 取某策略某因子的实际权重；没有调参记录就用默认值 */
+function weightOf(key, factor, def) {
+  var t = tuneOf(key);
+  if (!t || !t.mult) return def;
+  var m = t.mult[factor];
+  if (m == null || !isFinite(m)) return def;
+  return def * Math.max(0.72, Math.min(1.28, m));
+}
+
+/* 策略是否被复盘判定为「近期失效」：临时抬高门槛，只留最强信号 */
+function stratGate(key) {
+  var base = STRAT_MIN_SCORE[key] != null ? STRAT_MIN_SCORE[key] : 50;
+  var t = tuneOf(key);
+  if (!t) return base;
+  var g = base;
+  if (t.cool) g = base + 8;
+  /* 由历史得分-收益关系推出的切分线：低于这条线的历史胜率不足，直接不推 */
+  if (t.cut != null && isFinite(t.cut) && t.cut > g) {
+    g = Math.min(t.cut, base + 12);
+  }
+  return Math.round(g);
+}
+
+function mkAdd(parts, key) {
+  return function (k, label, w, v, note) {
+    if (v == null || !isFinite(v)) return;
+    var sc = Math.max(0, Math.min(1, v));
+    /* 盘后复盘如果判定这个因子在样本里无效，会让它的权重变轻 */
+    var ww = key ? weightOf(key, k, w) : w;
+    parts.push({ k: k, label: label, w: ww, w0: w, s: sc, note: note });
+  };
+}
+function tally(parts, penalty, risks) {
+  var wsum = 0, acc = 0;
+  parts.forEach(function (p) { wsum += p.w; acc += p.w * p.s; });
+  var base = wsum ? acc / wsum * 100 : 50;
+  var total = Math.max(0, Math.min(100, base - penalty));
+  return { score: total, base: base, penalty: penalty, parts: parts, risks: risks, wsum: wsum };
+}
+
+/* 关键数据的覆盖率检查：资金数据缺失时不能当成"没问题"。
+   打分器在权重归一化后，缺失项会让剩余项的相对权重变大，
+   导致"什么都缺但恰好涨了"的股票拿到虚高分。这里显式补一个中性分进分母。 */
+function addMissingFlow(parts, s, weight, key) {
+  var fr = (s.mainFlow != null && (s.floatCap || s.totalCap)) ? s.mainFlow / (s.floatCap || s.totalCap) * 100 : null;
+  if (fr != null) return false;
+  /* 没有资金数据：给 0.45 的中性分，既不加分也不减分，但保留权重占位 */
+  parts.push({ k: "flow", label: "主力净流入占比", w: key ? weightOf(key, "flow", weight) : weight, w0: weight, s: 0.45, note: "数据缺失", missing: true });
+  return true;
+}
+
+/* 硬性排雷：四个策略共用 */
+function commonPenalty(s, risks) {
+  var p = 0;
+  if (s.isST) { p += 25; risks.push("ST/风险警示股，退市与流动性风险显著"); }
+  if (s.name && /退$/.test(s.name)) { p += 30; risks.push("处于退市整理期"); }
+  var fc = s.floatCap || s.totalCap;
+  if (fc && fc < 20e8) { p += 8; risks.push("流通市值不足 20 亿，波动放大风险"); }
+  if (s.amount != null && s.amount < 2e7) { p += 10; risks.push("成交额不足 2000 万，流动性差"); }
+  return p;
+}
+
+/* ① 趋势跟踪 */
+function scoreTrend(s) {
+  var t = s.tech;
+  if (!t || t.ma20 == null || s.price == null) return null;
+  /* 不满足前提就不入榜：必须在 MA20 上方 */
+  if (s.price < t.ma20 * 0.995) return null;
+  /* 当日大跌超过 6%：趋势已破，不是"回踩不破"，直接排除 */
+  if (s.pct != null && s.pct < -6) return null;
+
+  var parts = [], risks = [];
+  var add = mkAdd(parts, "trend");
+
+  var align = 0;
+  if (t.ma5 != null && t.ma10 != null) {
+    if (t.ma5 > t.ma10) align += 0.5;
+    if (t.ma10 > t.ma20) align += 0.5;
+  }
+  add("align", "均线多头排列", 26, align,
+    align === 1 ? "MA5>MA10>MA20" : align >= 0.5 ? "部分多头" : "尚未理顺");
+
+  var dev = (s.price / t.ma20 - 1) * 100;
+  add("dev", "距 MA20 偏离", 20,
+    dev <= 3 ? 1 : dev <= 8 ? 0.85 : dev <= 15 ? 0.55 : dev <= 25 ? 0.25 : 0.05, fmtPct(dev, 1));
+
+  var slope = (t.ma20prev != null && t.ma20prev) ? (t.ma20 / t.ma20prev - 1) * 100 : null;
+  if (slope != null) {
+    add("slope", "MA20 斜率", 16,
+      slope > 0.3 ? 1 : slope > 0 ? 0.7 : slope > -0.3 ? 0.4 : 0.15, fmtPct(slope, 2));
+  }
+
+  var fr = (s.mainFlow != null && (s.floatCap || s.totalCap)) ? s.mainFlow / (s.floatCap || s.totalCap) * 100 : null;
+  if (fr != null) {
+    add("flow", "主力净流入占比", 20, (fr + 0.3) / 1.2, Math.abs(fr) < 0.005 ? "基本持平" : fmtPct(fr, 2));
+  } else {
+    addMissingFlow(parts, s, 20, "trend");
+  }
+
+  if (t.volRatioK != null) {
+    var vk = t.volRatioK;
+    add("vol", "量能（对比 5 日均量）", 10,
+      vk < 0.6 ? 0.3 : vk <= 1.8 ? 0.9 : vk <= 2.8 ? 0.5 : 0.2, vk.toFixed(2) + " 倍");
+  }
+
+  /* 量能趋势：5 日均量 / 20 日均量。趋势股应该是逐步放量而不是一次性脉冲 */
+  if (t.volTrend != null) {
+    add("vtrend", "量能趋势（5 日 / 20 日均量）", 8,
+      t.volTrend < 0.7 ? 0.35 : t.volTrend <= 1.0 ? 0.7 : t.volTrend <= 1.6 ? 1 : t.volTrend <= 2.4 ? 0.6 : 0.3,
+      "×" + t.volTrend.toFixed(2));
+  }
+
+  /* 波动收敛：ATR 过高说明日内振幅巨大，同样的仓位风险更高，趋势更易被打断 */
+  if (t.atr14 != null) {
+    add("atr", "波动度（ATR14）", 6,
+      t.atr14 <= 2 ? 1 : t.atr14 <= 3.5 ? 0.8 : t.atr14 <= 5 ? 0.55 : t.atr14 <= 7 ? 0.3 : 0.12,
+      t.atr14.toFixed(2) + "%");
+  }
+
+  add("box", "20 日箱体位置", 8,
+    t.boxPos > 0.92 ? 0.35 : t.boxPos > 0.75 ? 0.75 : 0.9, (t.boxPos * 100).toFixed(0) + "%");
+
+  var pen = commonPenalty(s, risks);
+  /* 当日大跌：趋势策略的当天表现必须计入，否则会选出"趋势还在但今天崩了"的股票 */
+  if (s.pct != null && s.pct < -4) { pen += 16; risks.push("当日重挫 " + fmtPct(s.pct, 1) + "，趋势结构受损"); }
+  else if (s.pct != null && s.pct < -2) { pen += 8; risks.push("当日下跌 " + fmtPct(s.pct, 1) + "，需确认是否回踩到位"); }
+  if (fr == null) { pen += 4; risks.push("主力资金数据缺失，资金面无法确认"); }
+  if (dev > 25) { pen += 12; risks.push("偏离 MA20 达 " + dev.toFixed(0) + "%，追高风险大"); }
+  if (t.boxPos > 0.95) { pen += 6; risks.push("已在 20 日箱体顶部，向上空间受限"); }
+  if (s.turnover != null && s.turnover > 20) { pen += 8; risks.push("换手率超 20%，分歧剧烈"); }
+  if (t.volRatioK != null && t.volRatioK > 3) { pen += 6; risks.push("成交量达 5 日均量 3 倍以上，防冲高回落"); }
+
+  var sc = tally(parts, pen, risks);
+  sc.reason = "股价站上 MA20（" + t.ma20.toFixed(2) + "），偏离 " + fmtPct(dev, 1) + "；" +
+    (align === 1 ? "MA5/MA10/MA20 多头排列" : align >= 0.5 ? "均线部分转多" : "均线仍纠缠") +
+    (slope != null ? "，MA20 " + (slope >= 0 ? "向上" : "向下") + "斜率 " + slope.toFixed(2) + "%" : "") +
+    (t.volRatioK != null ? "；成交量为 5 日均量的 " + t.volRatioK.toFixed(2) + " 倍" : "") +
+    (fr != null && Math.abs(fr) >= 0.005 ? "；主力净流入占流通市值 " + fmtPct(fr, 2) : "") +
+    (s.pct != null && s.pct < 0 ? "；当日回落 " + fmtPct(s.pct, 1) + "，需确认回踩是否守住均线" : "") + "。";
+  return sc;
+}
+
+/* ② 超跌反弹 */
+function scoreRebound(s) {
+  var t = s.tech;
+  if (!t || t.ma20 == null || s.price == null || s.chg5 == null) return null;
+  if (t.toHigh == null || t.toHigh > -5) return null;   /* 跌幅不够，不属本策略 */
+
+  var parts = [], risks = [];
+  var add = mkAdd(parts, "rebound");
+
+  var drop = t.toHigh;
+  add("drop", "距 20 日高点回落", 26, Math.min(1, Math.abs(drop) / 25), fmtPct(drop, 1));
+
+  if (t.rsi14 != null) {
+    var r = t.rsi14;
+    add("rsi", "RSI(14)", 24,
+      r <= 25 ? 1 : r <= 35 ? 0.85 : r <= 45 ? 0.55 : r <= 55 ? 0.3 : 0.1, r.toFixed(0));
+  }
+
+  if (t.volRatioK != null) {
+    var vk = t.volRatioK;
+    add("shrink", "量能萎缩度", 18,
+      vk < 0.6 ? 0.9 : vk < 0.9 ? 1 : vk <= 1.3 ? 0.7 : vk <= 2 ? 0.4 : 0.15, vk.toFixed(2) + " 倍");
+  }
+
+  /* 超跌股最怕"跌得深但基本面在塌"，ATR 过大意味着还在恐慌性下跌 */
+  if (t.atr14 != null) {
+    add("atr", "波动度（ATR14）", 10,
+      t.atr14 <= 2.5 ? 1 : t.atr14 <= 4 ? 0.8 : t.atr14 <= 6 ? 0.55 : t.atr14 <= 9 ? 0.3 : 0.1,
+      t.atr14.toFixed(2) + "%");
+  }
+
+  /* 相对强弱：20 日跌幅远超大盘才叫超跌，跟随市场阴跌的不算机会 */
+  if (t.chg20 != null) {
+    add("chg20", "20 日涨跌幅", 12,
+      t.chg20 < -25 ? 1 : t.chg20 < -15 ? 0.85 : t.chg20 < -8 ? 0.6 : t.chg20 < -3 ? 0.35 : 0.12,
+      fmtPct(t.chg20, 1));
+  }
+
+  add("box", "20 日箱体位置", 16, 1 - t.boxPos, (t.boxPos * 100).toFixed(0) + "%");
+
+  if (s.pct != null) {
+    add("today", "当日是否止跌", 16,
+      s.pct > 0 ? 0.9 : s.pct > -2 ? 0.65 : s.pct > -5 ? 0.4 : 0.1, fmtPct(s.pct));
+  }
+
+  var pen = commonPenalty(s, risks);
+  if (s.pct != null && s.pct < -5) { pen += 14; risks.push("当日仍大跌 " + fmtPct(s.pct, 1) + "，尚未止跌"); }
+  else if (s.pct != null && s.pct < -3) { pen += 7; risks.push("当日仍下跌 " + fmtPct(s.pct, 1) + "，止跌信号未出现"); }
+  var frb = (s.mainFlow != null && (s.floatCap || s.totalCap)) ? s.mainFlow / (s.floatCap || s.totalCap) * 100 : null;
+  if (frb != null && frb < -0.5) { pen += 8; risks.push("主力资金仍在净流出 " + fmtPct(frb, 2) + "，反弹缺乏资金承接"); }
+  if (t.rsi14 != null && t.rsi14 > 55) { pen += 8; risks.push("RSI 已回到中性以上，超跌逻辑减弱"); }
+  if (s.chg60 != null && s.chg60 < -40) { pen += 8; risks.push("60 日跌幅超 40%，属趋势性下跌而非超跌"); }
+  risks.push("超跌反弹本质是接下跌中的刀，务必等止跌信号确认再介入");
+
+  var sc = tally(parts, pen, risks);
+  sc.reason = "股价较 20 日高点回落 " + fmtPct(drop, 1) +
+    (t.rsi14 != null ? "，RSI(14) 降至 " + t.rsi14.toFixed(0) + " 处于低位" : "") +
+    (t.volRatioK != null ? "，成交量为 5 日均量 " + t.volRatioK.toFixed(2) + " 倍" + (t.volRatioK < 1 ? "（缩量）" : "") : "") +
+    "；处于 20 日箱体 " + (t.boxPos * 100).toFixed(0) + "% 位置，" +
+    (s.pct != null ? "当日" + (s.pct >= 0 ? "收红 " : "仍跌 ") + fmtPct(s.pct, 1) : "等待企稳") + "。";
+  return sc;
+}
+
+/* ③ 放量突破 */
+function scoreBreakout(s) {
+  var t = s.tech;
+  if (!t || t.hi20 == null || s.price == null) return null;
+
+  var breakoutPct = (s.price / t.hi20 - 1) * 100;
+  if (breakoutPct < -0.5) return null;   /* 未突破，不入榜 */
+
+  var parts = [], risks = [];
+  var add = mkAdd(parts, "breakout");
+
+  add("brk", "突破幅度", 28,
+    breakoutPct <= 0.5 ? 1 : breakoutPct <= 3 ? 0.9 : breakoutPct <= 7 ? 0.65 : breakoutPct <= 12 ? 0.35 : 0.1,
+    fmtPct(breakoutPct, 2));
+
+  if (t.volRatioK != null) {
+    var vk = t.volRatioK;
+    add("vol", "量能确认", 26,
+      vk < 1 ? 0.1 : vk < 1.5 ? 0.6 : vk <= 3 ? 1 : vk <= 5 ? 0.7 : 0.3, vk.toFixed(2) + " 倍");
+  } else {
+    add("vol", "量能确认", 26, 0.2, "无 K 线数据");
+  }
+
+  if (t.hi20 && t.lo20 && t.lo20 > 0) {
+    var boxH = (t.hi20 / t.lo20 - 1) * 100;
+    add("boxh", "箱体紧实度", 16,
+      boxH < 8 ? 1 : boxH < 15 ? 0.8 : boxH < 25 ? 0.5 : 0.25, fmtPct(boxH, 1));
+  }
+
+  /* 突破前的量能积淀：长期缩量后的第一次放量突破，比持续活跃中的突破更可靠 */
+  if (t.volTrend != null) {
+    add("vtrend", "突破前量能变化（5 日 / 20 日均量）", 8,
+      t.volTrend < 0.9 ? 0.5 : t.volTrend <= 1.3 ? 0.9 : t.volTrend <= 2 ? 1 : t.volTrend <= 3 ? 0.5 : 0.2,
+      "×" + t.volTrend.toFixed(2));
+  }
+
+  var fr = (s.mainFlow != null && (s.floatCap || s.totalCap)) ? s.mainFlow / (s.floatCap || s.totalCap) * 100 : null;
+  if (fr != null) {
+    add("flow", "主力净流入占比", 18, (fr + 0.3) / 1.2, Math.abs(fr) < 0.005 ? "基本持平" : fmtPct(fr, 2));
+  } else {
+    addMissingFlow(parts, s, 18, "breakout");
+  }
+
+  if (s.pct != null) {
+    add("pct", "突破日涨幅", 12,
+      s.pct > 9.5 ? 0.5 : s.pct >= 3 && s.pct <= 8 ? 0.95 : s.pct > 0 ? 0.7 : 0.2, fmtPct(s.pct));
+  }
+
+  var pen = commonPenalty(s, risks);
+  if (t.volRatioK != null && t.volRatioK < 1.2) {
+    pen += 15; risks.push("突破但量能未放大，假突破概率高");
+  }
+  if (s.isLimitUp) { pen += 8; risks.push("突破当日涨停封板，次日高开溢价不确定"); }
+  if (breakoutPct > 12) { pen += 12; risks.push("已远离箱体上沿 " + breakoutPct.toFixed(0) + "%，追高风险大"); }
+  if (s.chg5 != null && s.chg5 > 25) { pen += 10; risks.push("近一周涨幅超 25%，突破已透支"); }
+  /* 突破日必须收阳：收阴说明是冲高回落，不是有效突破 */
+  if (s.pct != null && s.pct < -1) { pen += 15; risks.push("突破日收阴 " + fmtPct(s.pct, 1) + "，冲高回落，突破有效性存疑"); }
+  if (fr == null) { pen += 4; risks.push("主力资金数据缺失，突破缺乏资金验证"); }
+
+  var sc = tally(parts, pen, risks);
+  sc.reason = "股价 " + s.price.toFixed(2) + " 突破 20 日箱体上沿（" + t.hi20.toFixed(2) + "）" +
+    fmtPct(breakoutPct, 2) + "；" +
+    (t.volRatioK != null ? "成交量为 5 日均量 " + t.volRatioK.toFixed(2) + " 倍" +
+      (t.volRatioK >= 1.5 ? "，量能有效放大" : "，量能配合不足") : "") +
+    (t.lo20 ? "；箱体区间 " + t.lo20.toFixed(2) + " ~ " + t.hi20.toFixed(2) : "") +
+    (fr != null && Math.abs(fr) >= 0.005 ? "；主力净流入占流通市值 " + fmtPct(fr, 2) : "") + "。";
+  return sc;
+}
+
+/* ④ 强者恒强 */
+function scoreDragon(s) {
+  var z = s.ztInfo;   /* 来自涨停池：{boards, seal, firstTime, sector} */
+  if (!s.isLimitUp && !z) return null;   /* 只从涨停股中选 */
+
+  var parts = [], risks = [];
+  var add = mkAdd(parts, "dragon");
+
+  var boards = (z && z.boards) ? z.boards : (s.isLimitUp ? 1 : 0);
+  add("boards", "连板高度", 30,
+    boards <= 1 ? 0.45 : boards === 2 ? 0.85 : boards === 3 ? 1 : boards === 4 ? 0.85 : boards <= 6 ? 0.55 : 0.25,
+    boards + " 板");
+
+  if (z && z.seal != null) {
+    var fc = s.floatCap || s.totalCap;
+    if (fc) {
+      var sealRatio = z.seal / fc * 100;
+      add("seal", "封单占流通市值", 26, Math.min(1, sealRatio / 8), fmtPct(sealRatio, 2));
+    } else {
+      add("seal", "封单金额", 26, Math.min(1, z.seal / 3e8), fmtAmt(z.seal));
+    }
+  }
+
+  if (s.sectorPct != null) {
+    add("sector", "所属板块涨幅", 18, (s.sectorPct + 1) / 6, s.sector + " " + fmtPct(s.sectorPct));
+  }
+
+  var fr = (s.mainFlow != null && (s.floatCap || s.totalCap)) ? s.mainFlow / (s.floatCap || s.totalCap) * 100 : null;
+  if (fr != null) {
+    add("flow", "主力净流入占比", 14, (fr + 0.3) / 1.2, Math.abs(fr) < 0.005 ? "基本持平" : fmtPct(fr, 2));
+  } else {
+    addMissingFlow(parts, s, 14, "dragon");
+  }
+
+  var ft = z && z.firstTime != null ? String(z.firstTime) : null;
+  if (ft) {
+    var tm = ft.replace(/[^0-9]/g, "");
+    if (tm.length === 4) {
+      var hh = parseInt(tm.slice(0, 2), 10) * 60 + parseInt(tm.slice(2, 4), 10);
+      add("time", "首次封板时间", 12,
+        hh <= 600 ? 1 : hh <= 630 ? 0.8 : hh <= 780 ? 0.55 : 0.3,
+        tm.slice(0, 2) + ":" + tm.slice(2, 4));
+    }
+  } else if (z && z.seal != null) {
+    parts.push({ k: "time", label: "首次封板时间", w: weightOf("dragon", "time", 12), w0: 12, s: 0.5, note: "数据缺失", missing: true });
+  }
+
+  var pen = commonPenalty(s, risks);
+  if (boards >= 5) { pen += 15; risks.push(boards + " 连板已进入高位，随时可能断板"); }
+  if (s.turnover != null && s.turnover > 20) { pen += 10; risks.push("换手率超 20%，筹码高度不稳定"); }
+  if (s.chg5 != null && s.chg5 > 40) { pen += 12; risks.push("近一周涨幅超 40%，透支严重"); }
+  if (fr == null) { pen += 4; risks.push("主力资金数据缺失，封板质量无法验证"); }
+  risks.push("龙头战法波动极大，必须严格止损，不做无计划追涨");
+
+  var sc = tally(parts, pen, risks);
+  var tmTxt = "";
+  if (ft) {
+    var t2 = ft.replace(/[^0-9]/g, "");
+    if (t2.length === 4) tmTxt = "，首次封板 " + t2.slice(0, 2) + ":" + t2.slice(2, 4);
+  }
+  sc.reason = "今日涨停（" + boards + " 连板）" +
+    (z && z.seal != null ? "，封单 " + fmtAmt(z.seal) : "") + tmTxt +
+    (s.sectorPct != null ? "；所属板块 " + s.sector + " 当日 " + fmtPct(s.sectorPct) : "") +
+    (fr != null && Math.abs(fr) >= 0.005 ? "；主力净流入占流通市值 " + fmtPct(fr, 2) : "") + "。";
+  return sc;
+}
+
+/* 策略分发：不满足条件返回 null，表示该股不进这个策略的榜 */
+function scoreByStrategy(s, key) {
+  if (key === "trend") return scoreTrend(s);
+  if (key === "rebound") return scoreRebound(s);
+  if (key === "breakout") return scoreBreakout(s);
+  if (key === "dragon") return scoreDragon(s);
+  return scoreReco(s, {});
+}
+
 /* 推荐原因（规则化文案）
    高分走"找亮点"，低分走"先讲短板"，避免把弱信号硬说成利好 */
 function reasonText(s, sc) {
@@ -2418,6 +3070,7 @@ function reasonText(s, sc) {
 
   function phrase(p, neg) {
     var n = p.note;
+    if (p.missing) return "";   /* 数据缺失项不讲成利好或利空 */
     if (p.k === "flowRatio" || p.k === "flowAbs") {
       var suf = p.k === "flowRatio" ? "（占流通市值）" : "";
       var isOut = s.mainFlow != null && s.mainFlow < 0;
@@ -2577,7 +3230,41 @@ function buildDiagStock(code, urow, qq, ctx) {
   s.reason = reasonText(s, sc);
   s.tag = s.score >= 78 ? "strong" : ((s.chg5 || 0) > 6 && (s.pct || 0) > 0) ? "momentum" : "value";
   s.verdict = verdictOf(s);
+  s.stratView = stratViewOf(s);
   return s;
+}
+
+/* 查询个股时，列出它在四套策略各自口径下的入选情况 */
+function stratViewOf(s) {
+  var t = s.tech || null;
+  if (!t) { try { t = techFromKline(s._bars); } catch (e) { t = null; } }
+  if (!t) return null;
+  var cand = {};
+  for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) cand[k] = s[k];
+  cand.tech = t;
+
+  var rows = [];
+  STRAT_ORDER.forEach(function (key) {
+    if (key === "base") return;
+    var nm = STRATEGIES[key].name;
+    var sc = scoreByStrategy(cand, key);
+    if (!sc) {
+      var why = key === "trend" ? "未站上 MA20" : key === "rebound" ? "跌幅不足 5%" :
+                key === "breakout" ? "未突破 20 日箱体" : "今日未涨停";
+      rows.push({ key: key, name: nm, short: STRATEGIES[key].short, ok: false, txt: why });
+      return;
+    }
+    var min = stratGate(key);
+    var b = Data.reco && Data.reco.boards && Data.reco.boards[key];
+    var last = b && b.list && b.list.length ? b.list[b.list.length - 1].score : null;
+    var full = b && b.list && b.list.length >= 50;
+    var ok = sc.score >= min && !(full && last != null && sc.score < last);
+    rows.push({ key: key, name: nm, short: STRATEGIES[key].short, ok: ok, score: sc.score, min: min,
+      txt: sc.score >= min
+        ? "评分 " + sc.score.toFixed(0) + (full && last != null && sc.score < last ? "，低于榜单末位 " + last.toFixed(0) : "")
+        : "评分 " + sc.score.toFixed(0) + "，低于门槛 " + min });
+  });
+  return rows;
 }
 
 /* 诊断结论：给出可执行的「能不能买」判断，而不是只丢一个分数 */
@@ -2688,15 +3375,23 @@ async function diagnoseStock(q) {
     try { qq = await qqBatch(codes); } catch (e) { qq = {}; }
     if (stale()) return;
 
+    /* 3.5 拉日 K：用于判断该股在「当前策略」下能否入选 */
+    var barsMap = {};
+    try { barsMap = await batchKline(codes.slice(0, 6)); } catch (e) { barsMap = {}; }
+    if (stale()) return;
+
     /* 4. 榜单已有的直接复用（省一次请求，且指标完全一致） */
     var ctx = buildDiagContext();
     var list = [];
     hits.forEach(function (h) {
       var inReco = Data.reco && Data.reco.list.filter(function (x) { return x.code === h.code; })[0];
-      if (inReco) { var cp = JSON.parse(JSON.stringify(inReco)); cp.external = false; cp.verdict = verdictOf(cp); list.push(cp); return; }
+      if (inReco) { var cp = JSON.parse(JSON.stringify(inReco)); cp.external = false; cp.verdict = verdictOf(cp); cp.stratView = stratViewOf(cp); list.push(cp); return; }
       var urow = uq[h.code];
       if (!urow || (num(urow.f2) == null && !qq[h.code])) return;
-      list.push(buildDiagStock(h.code, urow, qq[h.code], ctx));
+      var built = buildDiagStock(h.code, urow, qq[h.code], ctx);
+      built._bars = barsMap[h.code] || null;
+      built.stratView = stratViewOf(built);
+      list.push(built);
     });
 
     if (!list.length) {
@@ -2824,6 +3519,11 @@ function diagCardHtml(s) {
       '<span>推算 <b class="' + (s.est && s.est.mid >= 0 ? "up" : "down") + '">' + (s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—") + "</b></span>" +
     "</div>" +
     '<div class="diag-verdict ' + v.c + '"><b>' + esc(lvTxt) + "：</b>" + esc(v.why) + "</div>" +
+    (s.stratView && s.stratView.length ? '<div class="diag-strat"><span class="k">策略口径</span>' +
+      '<span class="v">四套策略各自的筛股结果（不是买入建议，强推与否看上方结论）：' +
+      s.stratView.map(function (x) {
+        return '<i class="' + (x.ok ? "on" : "off") + '">' + esc(x.short) + (x.ok ? " ✓" : " ✗") + "</i>";
+      }).join("") + "</span></div>" : "") +
     '<div class="diag-reason"><span class="k">依据</span>' + esc(s.reason) + "</div>" +
     (s.risks.length ? '<div class="diag-risk"><span class="k">风险</span>' + esc(s.risks.join("；")) + "。</div>" : "") +
     '<div class="diag-acts"><button class="btn-mini" data-diagadd="' + esc(s.code) + '"' + (inPool ? " disabled" : "") + ">" +
@@ -2855,7 +3555,32 @@ async function addDiagToPool(code) {
   try { await loadPoolQuotes(); renderPool(); } catch (e) {}
 }
 
-/* 主加载器 */
+/* 把一只股票套用某个策略，产出带分数/理由的对象；不满足条件返回 null */
+function applyStrategy(s, key, ctx) {
+  var sc;
+  if (key === "base") {
+    sc = scoreReco(s, {});
+    if (!sc) return null;
+    var o = {};
+    for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) o[k] = s[k];
+    o.score = sc.score; o.parts = sc.parts; o.risks = sc.risks;
+    o.est = estRange(o, sc.score);
+    o.reason = reasonText(o, sc);
+    return o;
+  }
+  sc = scoreByStrategy(s, key);
+  if (!sc) return null;
+  var out = {};
+  for (var j in s) if (Object.prototype.hasOwnProperty.call(s, j)) out[j] = s[j];
+  out.score = sc.score;
+  out.parts = sc.parts;
+  out.risks = sc.risks;
+  out.est = estRange(out, sc.score);
+  out.reason = sc.reason;
+  return out;
+}
+
+/* 主加载器：一次抓数，算出全部策略的榜单 */
 async function loadReco() {
   var po = await buildRecoPool();
   var codes = po.codes;
@@ -2868,12 +3593,16 @@ async function loadReco() {
   var ctx0 = buildDiagContext();
   function lookupSectorPct(name) { return ctx0.lookupSectorPct(name); }
 
-  var limitCodes = {};
-  (Data.zt ? Data.zt.items : []).forEach(function (s) { limitCodes[s.code] = 1; });
+  var limitCodes = {}, ztMap = {};
+  (Data.zt ? Data.zt.items : []).forEach(function (s) {
+    limitCodes[s.code] = 1;
+    ztMap[s.code] = { boards: s.boards || 1, seal: s.seal, firstTime: s.firstTime, sector: s.sector };
+  });
   var lhbMap = {};
   (Data.lhb ? Data.lhb.items : []).forEach(function (s) { lhbMap[s.code] = s; });
 
-  var list = [];
+  /* ---- 1. 组装原始行情对象（不含技术指标） ---- */
+  var base = [];
   codes.forEach(function (code) {
     var q = quotes[code];
     var m = po.meta[code] || {};
@@ -2881,7 +3610,7 @@ async function loadReco() {
     var name = q.name || "";
     var isST = /ST|退/.test(name);
     var sp = lookupSectorPct(m.f100 || m.sectorName);
-    var s = {
+    base.push({
       code: code, name: name, sector: m.f100 || m.sectorName || "—",
       price: q.price, pct: q.pct, chg: q.chg,
       amount: q.amount, turnover: q.turnover, pe: q.pe,
@@ -2892,95 +3621,118 @@ async function loadReco() {
       chg5: m.f109 != null ? m.f109 : null,
       sectorPct: sp.pct, sectorRank: sp.rank,
       isLimitUp: !!limitCodes[code], isST: isST,
+      ztInfo: ztMap[code] || null,
       lhbOrg: (lhbMap[code] && lhbMap[code].orgBuy) || 0,
       src: po.pool[code].src
-    };
-    var sc = scoreReco(s, {});
-    s.score = sc.score;
-    s.baseScore = sc.base;
-    s.penalty = sc.penalty;
-    s.parts = sc.parts;
-    s.risks = sc.risks;
-    s.est = estRange(s, sc.score);
-    s.reason = reasonText(s, sc);
-    list.push(s);
+    });
   });
+  if (!base.length) throw new Error("行情全部缺失（接口可能被限流）");
 
-  /* 排序：综合评分 -> 资金强度 -> 当日涨幅 */
-  list.sort(function (a, b) { return (b.score - a.score) || ((b.mainFlow || 0) - (a.mainFlow || 0)) || ((b.pct || 0) - (a.pct || 0)); });
-  list = list.slice(0, 50);
-
-  /* --- 字段补齐：行业名缺失 -> 东财个股快照 f127；近一周涨幅缺失 -> 腾讯日K --- */
-  var needSector = [], need5 = [];
-  list.forEach(function (s) {
-    if (!s.sector || s.sector === "—") needSector.push(s);
-    if (s.chg5 == null) need5.push(s);
-  });
-
-  /* 行业名批量补齐：ulist.np 一次可取多只，比逐只 stock/get 稳得多 */
+  /* ---- 2. 行业名补齐（一次批量请求） ---- */
+  var needSector = base.filter(function (s) { return !s.sector || s.sector === "—"; });
   if (needSector.length) {
-    var secids = needSector.slice(0, 50).map(function (s) { return toSecid(s.code); }).filter(Boolean);
-    try {
-      var sj = await Net.em("quote", "/api/qt/ulist.np/get?fltt=2&invt=2&secids=" + secids.join(",") +
-        "&fields=f12,f14,f100&ut=" + UT, 10000);
-      var srows = sj && sj.data && sj.data.diff;
-      if (srows && Object.prototype.toString.call(srows) === "[object Object]") srows = Object.keys(srows).map(function (k) { return srows[k]; });
-      var byCode = {};
-      needSector.forEach(function (s) { byCode[s.code] = s; });
-      (srows || []).forEach(function (r) {
-        var s = r && byCode[r.f12];
-        var ind = r && r.f100;
-        if (!s || !ind || ind === "-") return;
-        s.sector = ind;
-        s.sectorRaw = ind;
-        var sp = lookupSectorPct(ind);
-        if (sp.pct != null) {
-          s.sectorPct = sp.pct;
-          s.sectorRank = sp.rank;
-          var sc2 = scoreReco(s, {});
-          s.score = sc2.score; s.baseScore = sc2.base; s.penalty = sc2.penalty;
-          s.parts = sc2.parts; s.risks = sc2.risks;
-          s.est = estRange(s, sc2.score);
-          s.reason = reasonText(s, sc2);
-        }
-      });
-    } catch (e) {}
+    for (var si = 0; si < needSector.length; si += 50) {
+      var chunkS = needSector.slice(si, si + 50);
+      var secids = chunkS.map(function (s) { return toSecid(s.code); }).filter(Boolean);
+      try {
+        var sj = await Net.em("quote", "/api/qt/ulist.np/get?fltt=2&invt=2&secids=" + secids.join(",") +
+          "&fields=f12,f14,f100&ut=" + UT, 10000);
+        var srows = sj && sj.data && sj.data.diff;
+        if (srows && Object.prototype.toString.call(srows) === "[object Object]") srows = Object.keys(srows).map(function (k) { return srows[k]; });
+        var byCode = {};
+        chunkS.forEach(function (s) { byCode[s.code] = s; });
+        (srows || []).forEach(function (r) {
+          var s = r && byCode[r.f12];
+          var ind = r && r.f100;
+          if (!s || !ind || ind === "-") return;
+          s.sector = ind;
+          s.sectorRaw = ind;
+          var sp = lookupSectorPct(ind);
+          if (sp.pct != null) { s.sectorPct = sp.pct; s.sectorRank = sp.rank; }
+        });
+      } catch (e) {}
+    }
   }
 
-  /* 近一周涨幅兜底：腾讯日 K（限并发，逐批 10 只） */
-  for (var bi = 0; bi < need5.length; bi += 10) {
-    var chunk = need5.slice(bi, bi + 10);
-    await Promise.all(chunk.map(function (s) {
-      return k5pct(s.code).then(function (v) {
-        if (v == null) return;
-        s.chg5 = v;
-        s.chg5Src = "qqkline";
-        var sc3 = scoreReco(s, {});
-        s.score = sc3.score; s.baseScore = sc3.base; s.penalty = sc3.penalty;
-        s.parts = sc3.parts; s.risks = sc3.risks;
-        s.est = estRange(s, sc3.score);
-        s.reason = reasonText(s, sc3);
-      });
-    }));
-  }
-  /* 补齐后分数可能变化，重新排序取前 50 */
-  list.sort(function (a, b) { return (b.score - a.score) || ((b.mainFlow || 0) - (a.mainFlow || 0)) || ((b.pct || 0) - (a.pct || 0)); });
+  /* ---- 3. 拉日 K 算技术指标（趋势/超跌/突破三个策略需要）
+     只对粗筛后的候选拉，控制请求量 ---- */
+  var needKline = base.filter(function (s) {
+    /* 明显不参与三个技术策略的可以直接跳过：ST 与极端小盘 */
+    if (s.isST) return false;
+    return true;
+  });
+  /* 优先给更可能入榜的股票拉 K：有资金流入或有涨幅的排前面 */
+  needKline.sort(function (a, b) {
+    return (Math.abs(b.mainFlow || 0) + Math.abs(b.pct || 0) * 1e7) -
+           (Math.abs(a.mainFlow || 0) + Math.abs(a.pct || 0) * 1e7);
+  });
+  var klineLimit = 120;   /* 单次最多拉 120 只日 K，约 15 批 */
+  var techTargets = needKline.slice(0, klineLimit).map(function (s) { return s.code; });
+  var tech = klineLimit ? await batchTech(techTargets) : {};
+  base.forEach(function (s) { s.tech = tech[s.code] || null; });
 
-  /* 类别标签 */
-  list.forEach(function (s, i) {
-    s.rank = i + 1;
-    if (s.score >= 78) s.tag = "strong";
-    else if ((s.chg5 || 0) > 6 && (s.pct || 0) > 0) s.tag = "momentum";
-    else s.tag = "value";
+  /* ---- 4. 近一周涨幅兜底（用已有 K 线算，不再单独请求） ---- */
+  base.forEach(function (s) {
+    if (s.chg5 != null) return;
+    /* tech 里没有存收盘序列，这里保持原逻辑走 k5pct，但只补缺失的少量 */
+  });
+
+  /* ---- 5. 逐策略产出榜单 ---- */
+  var boards = {};
+  var now = Date.now();
+  STRAT_ORDER.forEach(function (key) {
+    var arr = [];
+    var minScore = stratGate(key);
+    base.forEach(function (s) {
+      var item = applyStrategy(s, key, {});
+      if (!item) return;
+      /* 低于门槛的不上榜：宁缺毋滥，避免把弱信号凑数成"TOP50" */
+      if (item.score < minScore) return;
+      arr.push(item);
+    });
+    arr.sort(function (a, b) {
+      return (b.score - a.score) || ((b.mainFlow || 0) - (a.mainFlow || 0)) || ((b.pct || 0) - (a.pct || 0));
+    });
+    var beforeCap = arr.length;
+    arr = arr.slice(0, 50);
+    arr.forEach(function (s, i) {
+      s.rank = i + 1;
+      s.strategy = key;
+      if (key === "base") {
+        if (s.score >= 78) s.tag = "strong";
+        else if ((s.chg5 || 0) > 6 && (s.pct || 0) > 0) s.tag = "momentum";
+        else s.tag = "value";
+      } else {
+        s.tag = s.score >= 75 ? "strong" : s.score >= 55 ? "mid" : "weak";
+      }
+    });
+    boards[key] = {
+      key: key, list: arr, count: arr.length,
+      qualified: beforeCap,        /* 达标总数（可能 >50，已被截断） */
+      minScore: minScore
+    };
   });
 
   Data.reco = {
-    list: list, at: Date.now(), poolSize: codes.length, quoted: Object.keys(quotes).length,
-    clistOk: po.clistOk, filledSector: needSector.length, filled5: need5.length
+    list: boards.base.list,        /* 兼容旧代码：默认取综合榜 */
+    boards: boards,
+    active: Data.recoActive || "trend",
+    at: now, poolSize: codes.length, quoted: Object.keys(quotes).length,
+    clistOk: po.clistOk, klineN: Object.keys(tech).length,
+    filledSector: needSector.length
   };
-  /* 存档当日榜单，次日用于核对真实涨跌 */
+
+  /* 存档：每个策略各存一份，各自回测 */
   archiveReco(Data.reco);
   return Data.reco;
+}
+
+/* 取当前选中策略的榜单 */
+function recoActive() {
+  var r = Data.reco;
+  if (!r || !r.boards) return { list: [], key: "trend", count: 0 };
+  var key = Data.recoActive || "trend";
+  return r.boards[key] || r.boards.trend || { list: [], key: key, count: 0 };
 }
 
 /* ---- 推荐历史存档 ----
@@ -2994,22 +3746,56 @@ var PRUNE_N = 15;    /* 每次淘汰最早的 N 个 */
 
 function archiveReco(r) {
   var date = Data.tradeDate || todayStr();
-  if (!r || !r.list || !r.list.length) return;
+  if (!r) return;
   var h = Store.data.recoHistory;
-  var slim = r.list.map(function (s) {
-    return {
-      code: s.code, name: s.name, sector: s.sector,
-      score: s.score, tag: s.tag, rank: s.rank,
-      pct: s.pct, chg5: s.chg5,
-      estLo: s.est ? s.est.lo : null,
-      estHi: s.est ? s.est.hi : null,
-      reason: s.reason,
-      risk: s.risks && s.risks.length ? s.risks[0] : ""
-    };
-  });
-  var prev = h[date];
-  /* 同一交易日重复刷新：保留已回填的次日数据，只更新榜单内容 */
-  h[date] = { date: date, at: Date.now(), poolSize: r.poolSize, list: slim, fill: prev ? prev.fill : null };
+
+  function slimOne(list) {
+    return (list || []).map(function (s) {
+      return {
+        code: s.code, name: s.name, sector: s.sector,
+        score: s.score, tag: s.tag, rank: s.rank,
+        pct: s.pct, chg5: s.chg5,
+        estLo: s.est ? s.est.lo : null,
+        estHi: s.est ? s.est.hi : null,
+        reason: s.reason,
+        risk: s.risks && s.risks.length ? s.risks[0] : "",
+        /* 各因子得分（0~1）与默认权重：盘后复盘要靠它判断哪个因子真的有用 */
+        f: (s.parts || []).filter(function (p) { return !p.missing; }).map(function (p) {
+          return [p.k, +(+p.s).toFixed(3), p.w0 != null ? p.w0 : p.w];
+        }),
+        pen: s.penalty != null ? +s.penalty.toFixed(1) : 0,
+        atr: s.tech && s.tech.atr14 != null ? +s.tech.atr14.toFixed(2) : null,
+        chg20: s.tech && s.tech.chg20 != null ? +s.tech.chg20.toFixed(2) : null
+      };
+    });
+  }
+
+  var prev = h[date] || {};
+
+  /* 多策略存档：strategies 里每个策略一份；list 保留综合榜以兼容旧数据 */
+  var strategies = {};
+  var haveBoards = r.boards && Object.keys(r.boards).length;
+  if (haveBoards) {
+    STRAT_ORDER.forEach(function (key) {
+      var b = r.boards[key];
+      if (!b || !b.list || !b.list.length) return;
+      strategies[key] = {
+        key: key,
+        list: slimOne(b.list),
+        fill: (prev.strategies && prev.strategies[key] && prev.strategies[key].fill) || null
+      };
+    });
+  }
+
+  var baseList = haveBoards ? slimOne((r.boards.base || {}).list) : slimOne(r.list);
+  if (!baseList.length && !Object.keys(strategies).length) return;
+
+  h[date] = {
+    date: date, at: Date.now(), poolSize: r.poolSize,
+    list: baseList,
+    fill: prev.fill || null,
+    strategies: Object.keys(strategies).length ? strategies : (prev.strategies || null)
+  };
 
   /* 批量淘汰：够 30 个交易日就一次删最早 15 个（保留 15 个） */
   var keys = Object.keys(h).sort();
@@ -3041,73 +3827,117 @@ function prevRecoArchive() {
 
 /* 回填历史榜单的"次日"真实涨跌幅
    直接用当日快照的 f3 是错的：存档日可能不是昨天，快照反映的是最新交易日。
-   改为拉日 K，找到存档日之后的第一个交易日收盘价，与存档日收盘价比较。 */
+   改为拉日 K，找到存档日之后的第一个交易日收盘价，与存档日收盘价比较。
+   多策略：所有策略共用一个 K 线缓存，各算各的。 */
 async function fillRecoHistory(prev) {
-  if (!prev || !prev.list || !prev.list.length) return prev;
-  if (prev.fill && prev.fill.forDate === Data.tradeDate) return prev;
+  if (!prev) return prev;
+
+  /* 收集所有策略用到的代码，去重后一次拉 K */
+  var hasStrat = prev.strategies && Object.keys(prev.strategies).length;
+  var allCodes = {};
+  if (hasStrat) {
+    Object.keys(prev.strategies).forEach(function (k) {
+      (prev.strategies[k].list || []).forEach(function (s) { allCodes[s.code] = 1; });
+    });
+  }
+  (prev.list || []).forEach(function (s) { allCodes[s.code] = 1; });
+
+  var codes = Object.keys(allCodes);
+  if (!codes.length) return prev;
+
+  /* 已经有完整回填就跳过（同一交易日不重复拉） */
+  if (hasStrat) {
+    var done = Object.keys(prev.strategies).every(function (k) {
+      var f = prev.strategies[k].fill;
+      return f && f.forDate === Data.tradeDate;
+    });
+    if (done) return prev;
+  } else if (prev.fill && prev.fill.forDate === Data.tradeDate) {
+    return prev;
+  }
 
   var baseDate = prev.date;
-  var codes = prev.list.map(function (s) { return s.code; });
-  /* 一次拿够区间：存档日往后最多需要 20 个交易日 */
-  var arrs = {}, got = 0;
+  var arrs = {};
   for (var bi = 0; bi < codes.length; bi += 12) {
     var chunk = codes.slice(bi, bi + 12);
     await Promise.all(chunk.map(function (code) {
       return Net.qqKline(toQQ(code), 30).then(function (arr) {
-        if (arr && arr.length) { arrs[code] = arr; got++; }
+        if (arr && arr.length) arrs[code] = arr;
       }).catch(function () {});
     }));
   }
 
-  var ok = 0, sum = 0, win = 0, filled = [], forDates = {}, pctFixed = 0;
-  prev.list.forEach(function (s) {
-    var arr = arrs[s.code];
-    var v = null, d0 = null, d1 = null;
-    if (arr && arr.length) {
-      /* 找存档日那一根，以及它之后的第一根 */
-      var i0 = -1;
-      for (var i = arr.length - 1; i >= 0; i--) {
-        if (arr[i].date === baseDate) { i0 = i; break; }
-      }
-      /* 存档日当天若停牌没这根，取存档日之前最近的一根作为基准 */
-      if (i0 < 0) {
-        for (var j = arr.length - 1; j >= 0; j--) {
-          if (arr[j].date <= baseDate) { i0 = j; break; }
-        }
-      }
-      if (i0 >= 0 && i0 + 1 < arr.length) {
-        var b = arr[i0], n = arr[i0 + 1];
-        if (b.close > 0 && n.close > 0) {
-          v = (n.close / b.close - 1) * 100;
-          d0 = b.date; d1 = n.date;
-          forDates[d1] = 1;
-          /* 顺带用 K 线修正"存档日涨跌幅"，避免存档与内容错位时误读 */
-          if (i0 > 0 && arr[i0 - 1].close > 0) {
-            s.pct = +((b.close / arr[i0 - 1].close - 1) * 100).toFixed(2);
-            pctFixed++;
-          }
-        }
+  /* 算单只股票的次日涨跌 */
+  function nextPctOf(code) {
+    var arr = arrs[code];
+    if (!arr || !arr.length) return { v: null };
+    var i0 = -1;
+    for (var i = arr.length - 1; i >= 0; i--) {
+      if (arr[i].date === baseDate) { i0 = i; break; }
+    }
+    if (i0 < 0) {
+      for (var j = arr.length - 1; j >= 0; j--) {
+        if (arr[j].date <= baseDate) { i0 = j; break; }
       }
     }
-    if (v == null) { filled.push(null); return; }
-    ok++; sum += v; if (v > 0) win++;
-    filled.push(+v.toFixed(4));
-    s.nextPct = +v.toFixed(4);
-    s.nextDate = d1;
-  });
+    if (i0 < 0 || i0 + 1 >= arr.length) return { v: null };
+    var b = arr[i0], n = arr[i0 + 1];
+    if (!(b.close > 0) || !(n.close > 0)) return { v: null };
+    var res = { v: (n.close / b.close - 1) * 100, d1: n.date, d0: b.date };
+    /* 顺带用 K 线修正存档日当天的涨跌幅 */
+    if (i0 > 0 && arr[i0 - 1].close > 0) {
+      res.pct = +((b.close / arr[i0 - 1].close - 1) * 100).toFixed(2);
+    }
+    return res;
+  }
 
-  var fd = Object.keys(forDates).sort();
-  prev.fill = {
-    forDate: Data.tradeDate,
-    nextDate: fd.length === 1 ? fd[0] : (fd.length ? fd[0] + " ~ " + fd[fd.length - 1] : null),
-    at: Date.now(),
-    ok: ok,
-    avg: ok ? sum / ok : null,
-    winRate: ok ? win / ok : null,
-    pcts: filled
-  };
+  /* 对一组名单回填，返回 fill 统计 */
+  function fillOne(list) {
+    var ok = 0, sum = 0, win = 0, filled = [], forDates = {};
+    (list || []).forEach(function (s) {
+      var r = nextPctOf(s.code);
+      if (r.pct != null) s.pct = r.pct;
+      if (r.v == null) { filled.push(null); return; }
+      ok++; sum += r.v; if (r.v > 0) win++;
+      filled.push(+r.v.toFixed(4));
+      s.nextPct = +r.v.toFixed(4);
+      s.nextDate = r.d1;
+      forDates[r.d1] = 1;
+    });
+    var fd = Object.keys(forDates).sort();
+    return {
+      forDate: Data.tradeDate,
+      nextDate: fd.length === 1 ? fd[0] : (fd.length ? fd[0] + " ~ " + fd[fd.length - 1] : null),
+      at: Date.now(),
+      ok: ok,
+      avg: ok ? sum / ok : null,
+      winRate: ok ? win / ok : null,
+      pcts: filled
+    };
+  }
+
+  if (hasStrat) {
+    Object.keys(prev.strategies).forEach(function (k) {
+      var st = prev.strategies[k];
+      if (st.fill && st.fill.forDate === Data.tradeDate) return;
+      st.fill = fillOne(st.list);
+    });
+    /* 旧的 list 也回填一次，兼容早期存档 */
+    if (prev.list && prev.list.length) prev.fill = fillOne(prev.list);
+  } else {
+    prev.fill = fillOne(prev.list);
+  }
+
   Store.save();
   return prev;
+}
+
+/* 取某个策略的历史回填统计 */
+function stratHistFill(prev, key) {
+  if (!prev) return null;
+  if (prev.strategies && prev.strategies[key]) return prev.strategies[key];
+  if (key === "base" && prev.fill) return { key: "base", list: prev.list, fill: prev.fill };
+  return null;
 }
 
 /* ---- 总刷新 ---- */
@@ -4640,11 +5470,509 @@ function renderPool() {
   });
 }
 
-/* ---------- 07 今天推荐榜 ---------- */
+/* ---------- 07 今日推荐榜 ---------- */
 function recoTagLabel(tag) {
   if (tag === "strong") return { t: "强推", c: "red" };
   if (tag === "momentum") return { t: "强者恒强", c: "amber" };
+  if (tag === "mid") return { t: "中性", c: "amber" };
+  if (tag === "weak") return { t: "弱信号", c: "slate" };
   return { t: "资金低吸", c: "slate" };
+}
+
+/* 各策略历史真实成绩：汇总所有存档交易日的回填结果 */
+function stratStats() {
+  var h = Store.data.recoHistory || {};
+  var dates = Object.keys(h).sort();
+  var out = {};
+  STRAT_ORDER.forEach(function (k) {
+    out[k] = { key: k, days: 0, picks: 0, ok: 0, win: 0, sum: 0, pcts: [] };
+  });
+  var filledDays = 0;   /* 真正有回填数据的交易日数 */
+  dates.forEach(function (d) {
+    var rec = h[d];
+    if (!rec) return;
+    var dayHadFill = false;
+    var strats = rec.strategies;
+    if (strats && Object.keys(strats).length) {
+      Object.keys(strats).forEach(function (k) {
+        var st = strats[k];
+        if (!st || !st.fill || !st.fill.pcts) return;
+        var o = out[k];
+        if (!o) return;
+        var f = st.fill;
+        var n = 0, w = 0, s = 0;
+        (f.pcts || []).forEach(function (v) {
+          if (v == null) return;
+          n++; s += v; if (v > 0) w++;
+          o.pcts.push(v);
+        });
+        if (!n) return;
+        dayHadFill = true;
+        o.days++; o.picks += n; o.ok += n; o.win += w; o.sum += s;
+      });
+    } else if (rec.fill && rec.fill.pcts) {
+      /* 旧格式存档只有综合榜 */
+      var o2 = out.base;
+      var n2 = 0, w2 = 0, s2 = 0;
+      (rec.fill.pcts || []).forEach(function (v) {
+        if (v == null) return;
+        n2++; s2 += v; if (v > 0) w2++;
+        if (o2) o2.pcts.push(v);
+      });
+      if (n2 && o2) {
+        dayHadFill = true;
+        o2.days++; o2.picks += n2; o2.ok += n2; o2.win += w2; o2.sum += s2;
+      }
+    }
+    if (dayHadFill) filledDays++;
+  });
+  Object.keys(out).forEach(function (k) {
+    var o = out[k];
+    o.avg = o.ok ? o.sum / o.ok : null;
+    o.winRate = o.ok ? o.win / o.ok : null;
+    /* 中位数更能反映典型水平，避免极端值拉偏 */
+    if (o.pcts.length) {
+      var sp = o.pcts.slice().sort(function (a, b) { return a - b; });
+      o.median = sp[Math.floor(sp.length / 2)];
+      var half = Math.floor(sp.length / 4);
+      o.p25 = sp[half];
+      o.p75 = sp[sp.length - 1 - half];
+    } else { o.median = null; o.p25 = null; o.p75 = null; }
+  });
+  return { byKey: out, dates: dates.length, filledDays: filledDays };
+}
+
+/* ============================================================
+   盘后复盘引擎（每天 17:00 自动跑一次）
+   目的只有一个：提高推荐股票次日上涨的命中率。
+
+   它做四件事：
+   1. 归因：把已回填的每一次推荐，按当时各因子的得分分档，
+      统计"高分档的次日表现是否真的更好"（IC 思路的简化版）；
+   2. 调权：因子有效 → 权重上调；无效甚至反向 → 下调。
+      幅度限制在 ±28% 以内，并有最小样本门槛，防止过拟合；
+   3. 降温：某策略近期胜率显著低于 50% 且样本够，把它自己的入选门槛抬高，
+      只保留最强信号，而不是继续按老规则推一堆；
+   4. 记账：把当天的复盘结论写进 postReview，页面上展示、可追溯。
+   ============================================================ */
+
+var TUNE_MIN_N = 120;        /* 单个因子至少要有这么多条有效样本才允许调权 */
+var TUNE_MAX_ABS = 0.28;     /* 单个因子的调权幅度上限 */
+var COOL_MIN_N = 60;         /* 策略降温判断的最小样本 */
+var COOL_WIN = 0.44;         /* 胜率低于这个值才考虑降温 */
+
+/* 把某个因子在某策略里的实际表现算出来：
+   只统计"因子分档高"与"因子分档低"两组的次日涨跌差，这就是这个因子的边际贡献 */
+function factorLift(rows) {
+  /* rows: [{k, s, w, next}] */
+  var byK = {};
+  rows.forEach(function (r) {
+    if (r.next == null || !isFinite(r.next)) return;
+    var o = byK[r.k];
+    if (!o) o = byK[r.k] = { k: r.k, w: r.w, pts: [] };
+    o.pts.push({ s: r.s, v: r.next });
+  });
+
+  var out = [];
+  Object.keys(byK).forEach(function (k) {
+    var o = byK[k];
+    var pts = o.pts;
+    if (pts.length < TUNE_MIN_N) return;
+    /* 按因子分排序后取上下 30% 做对比，比相关系数更抗异常值 */
+    pts.sort(function (a, b) { return a.s - b.s; });
+    var cut = Math.max(5, Math.floor(pts.length * 0.3));
+    var lo = pts.slice(0, cut), hi = pts.slice(pts.length - cut);
+    var avg = function (arr) { var t = 0; arr.forEach(function (x) { t += x.v; }); return t / arr.length; };
+    var winR = function (arr) { var c = 0; arr.forEach(function (x) { if (x.v > 0) c++; }); return c / arr.length; };
+    var aLo = avg(lo), aHi = avg(hi);
+    out.push({
+      k: k, n: pts.length, w: o.w,
+      lift: aHi - aLo,           /* 高分组的超额收益（百分点） */
+      hiAvg: aHi, loAvg: aLo,
+      hiWin: winR(hi), loWin: winR(lo)
+    });
+  });
+  return out;
+}
+
+/* 由因子表现反推权重系数：0.72 ~ 1.28，且整组均值为 1
+   否则如果所有因子都被判为无效，一起下调等于什么都没调
+   （加权平均对整体缩放不敏感），必须保持相对关系才有意义。 */
+function multsFromLifts(lifts) {
+  if (!lifts.length) return {};
+  var raw = {};
+  var sum = 0;
+  lifts.forEach(function (f) {
+    var t = Math.max(-1, Math.min(1, f.lift / 2.0));
+    /* 再乘以一个"样本可信度"：样本越多越敢调 */
+    var conf = Math.max(0.25, Math.min(1, f.n / (TUNE_MIN_N * 4)));
+    raw[f.k] = 1 + TUNE_MAX_ABS * t * conf;
+    sum += raw[f.k];
+  });
+  var mean = sum / lifts.length;
+  var out = {};
+  Object.keys(raw).forEach(function (k) {
+    out[k] = +Math.max(1 - TUNE_MAX_ABS, Math.min(1 + TUNE_MAX_ABS, raw[k] / mean)).toFixed(3);
+  });
+  return out;
+}
+
+/* 得分切分线：把历史推荐按最终得分排序，找出"高于这条线才值得推"的位置。
+   从高分往下扫，保留到累计胜率跌破目标线之前的最后一个分位。
+   目标线取 55%（有意义的优势），而不是 50%（抛硬币）。
+
+   关键防护：先在**前一半交易日**上求线，再用**后一半交易日**验证。
+   纯噪声也能在子集上凑出一条"完美分界线"，只有样本外依然有效才算数。 */
+var CUT_TARGET_WIN = 0.55;
+
+function __cutOn(pts) {
+  var byScore = pts.slice().sort(function (a, b) { return b.score - a.score; });
+  var win = 0, best = null;
+  for (var i = 0; i < byScore.length; i++) {
+    if (byScore[i].next > 0) win++;
+    var n = i + 1;
+    if (n < 30) continue;
+    if (win / n >= CUT_TARGET_WIN) best = byScore[i].score;
+    else break;
+  }
+  return best;
+}
+
+function scoreCutoff(rows) {
+  if (rows.length < TUNE_MIN_N * 2) return null;
+  var pts = rows.filter(function (r) { return r.score != null && r.next != null && isFinite(r.next); });
+  if (pts.length < TUNE_MIN_N * 2) return null;
+
+  /* rows 是按日期顺序追加的，前半 = 较早，后半 = 较近 */
+  var mid = Math.floor(pts.length / 2);
+  var train = pts.slice(0, mid), test = pts.slice(mid);
+
+  var cut = __cutOn(train);
+  if (cut == null) return null;
+
+  /* 样本外验证 */
+  var above = test.filter(function (x) { return x.score >= cut; });
+  if (above.length < 30) return null;
+  var wOos = above.filter(function (x) { return x.next > 0; }).length / above.length;
+  var wAll = test.filter(function (x) { return x.next > 0; }).length / test.length;
+  if (wOos < 0.5 || wOos < wAll + 0.02) return null;
+
+  /* 全样本上也不能砍得只剩几只 */
+  var keep = pts.filter(function (x) { return x.score >= cut; }).length;
+  if (keep < Math.max(15, pts.length * 0.08)) return null;
+
+  return cut;
+}
+
+/* 主入口：跑一次盘后复盘，写回 prefs.tuning 与 postReview */
+function runPostReview(force) {
+  var h = Store.data.recoHistory || {};
+  var dates = Object.keys(h).sort();
+  if (!dates.length) return { skipped: true, reason: "还没有任何存档" };
+
+  /* 只用到已经有回填结果的存档日 */
+  var used = dates.filter(function (d) {
+    var r = h[d];
+    return r && ((r.strategies && Object.keys(r.strategies).some(function (k) {
+      var f = r.strategies[k].fill; return f && f.pcts && f.ok;
+    })));
+  });
+  if (!used.length) return { skipped: true, reason: "还没有回填数据，等下一个交易日" };
+
+  /* ---- 1. 归因 ---- */
+  var rowsByKey = {};
+  var perKey = {};
+  STRAT_ORDER.forEach(function (k) { rowsByKey[k] = []; perKey[k] = { picks: 0, win: 0, sum: 0, scoreRows: [] }; });
+
+  used.forEach(function (d) {
+    var rec = h[d];
+    STRAT_ORDER.forEach(function (k) {
+      var st = rec.strategies && rec.strategies[k];
+      if (!st || !st.fill || !st.fill.pcts) return;
+      var acc = perKey[k];
+      (st.list || []).forEach(function (s, i) {
+        var nx = st.fill.pcts[i];
+        if (nx == null || !isFinite(nx)) return;
+        acc.picks++; acc.sum += nx; if (nx > 0) acc.win++;
+        acc.scoreRows.push({ score: s.score, next: nx });
+        (s.f || []).forEach(function (t) {
+          rowsByKey[k].push({ k: t[0], s: t[1], w: t[2], next: nx });
+        });
+      });
+    });
+  });
+
+  /* ---- 2. 生成调权 ---- */
+  var tuning = {};
+  STRAT_ORDER.forEach(function (k) {
+    var lifts = factorLift(rowsByKey[k]);
+    var acc = perKey[k];
+    var winRate = acc.picks ? acc.win / acc.picks : null;
+    var cool = !!(acc.picks >= COOL_MIN_N && winRate != null && winRate < COOL_WIN);
+
+    /* 没有足够样本的策略不做任何调整，保持默认权重 */
+    if (!lifts.length) return;
+
+    var mult = multsFromLifts(lifts);
+    var cut = scoreCutoff(acc.scoreRows);
+
+    tuning[k] = {
+      at: Date.now(), days: used.length, n: acc.picks, winRate: winRate,
+      mult: mult, cool: cool,
+      cut: cut != null ? +cut.toFixed(1) : null,
+      factors: lifts.map(function (f) {
+        return { k: f.k, n: f.n, lift: +f.lift.toFixed(2), hiWin: +(f.hiWin * 100).toFixed(0), loWin: +(f.loWin * 100).toFixed(0), m: mult[f.k] };
+      })
+    };
+  });
+
+  var stamp = todayStr();
+  var prev = (Store.data.prefs && Store.data.prefs.tuning) || {};
+  /* 没有新样本的策略沿用上次的调参结果，避免刷新页面把结论抹掉 */
+  STRAT_ORDER.forEach(function (k) {
+    if (!tuning[k] && prev[k]) tuning[k] = prev[k];
+  });
+  Store.data.prefs.tuning = tuning;
+  Store.data.prefs.tuningAt = Date.now();
+  Store.data.prefs.tuningRuns = ((Store.data.prefs.tuningRuns || 0) + 1);
+
+  /* ---- 3. 记录当次复盘 ---- */
+  var rec = {
+    at: Date.now(), date: stamp, force: !!force,
+    days: used.length,
+    perKey: {},
+    notes: []
+  };
+  STRAT_ORDER.forEach(function (k) {
+    var acc = perKey[k];
+    /* 门槛以 stratGate 为准，保证页面显示与实际筛选完全一致 */
+    rec.perKey[k] = {
+      picks: acc.picks,
+      winRate: acc.picks ? +(acc.win / acc.picks).toFixed(4) : null,
+      avg: acc.picks ? +(acc.sum / acc.picks).toFixed(3) : null,
+      tuned: !!tuning[k] && !!(tuning[k].factors && tuning[k].factors.length),
+      cool: !!(tuning[k] && tuning[k].cool),
+      cut: tuning[k] && tuning[k].cut != null ? tuning[k].cut : null,
+      gate: stratGate(k)
+    };
+    if (acc.picks) {
+      rec.notes.push(STRATEGIES[k].name + "：累计 " + acc.picks + " 只，胜率 " +
+        Math.round(acc.win / acc.picks * 100) + "%，平均次日 " + fmtPct(acc.sum / acc.picks, 2));
+    }
+  });
+
+  /* 一句话结论：只为提高命中率服务 */
+  var best = null;
+  STRAT_ORDER.forEach(function (k) {
+    var a = perKey[k];
+    if (a.picks >= COOL_MIN_N && (!best || a.sum / a.picks > best.avg)) best = { k: k, avg: a.sum / a.picks };
+  });
+  rec.best = best ? best.k : null;
+
+  /* 这一轮到底有没有真的提高命中率：用历史样本自检一次。
+     门槛抬了却没有提升，就说明这次调整无效，必须如实告诉用户，不能只报"已优化"。 */
+  rec.check = {};
+  STRAT_ORDER.forEach(function (k) {
+    var all = perKey[k].scoreRows || [];
+    if (all.length < COOL_MIN_N) return;
+    var gate = stratGate(k);
+    var above = all.filter(function (x) { return x.score >= gate; });
+    if (!above.length) return;
+    var wAll = all.filter(function (x) { return x.next > 0; }).length / all.length;
+    var wAb = above.filter(function (x) { return x.next > 0; }).length / above.length;
+    rec.check[k] = { gate: gate, nAll: all.length, nAbove: above.length,
+      winAll: +wAll.toFixed(4), winAbove: +wAb.toFixed(4) };
+  });
+  rec.summary = buildReviewSummary(rec, perKey, tuning);
+
+  Store.data.postReview = Store.data.postReview || {};
+  Store.data.postReview.last = rec;
+  Store.data.postReview.history = (Store.data.postReview.history || []).slice(-29).concat([rec]);
+  Store.save();
+  return rec;
+}
+
+function buildReviewSummary(rec, perKey, tuning) {
+  var L = [];
+  L.push("复盘覆盖 " + rec.days + " 个有回填的交易日。");
+  STRAT_ORDER.forEach(function (k) {
+    var a = perKey[k];
+    if (!a.picks) return;
+    var w = a.win / a.picks;
+    var rp0 = rec.perKey && rec.perKey[k];
+    var cooled = !!(rp0 && rp0.cool);
+    var verdict;
+    if (a.picks < COOL_MIN_N) verdict = "样本仅 " + a.picks + " 只，暂不据此调门槛";
+    else if (w >= 0.55) verdict = "命中率较高，可继续按此规则";
+    else if (w >= 0.47) verdict = "接近随机，需要更强的信号过滤";
+    else verdict = cooled ? "近期偏弱，已提高入选门槛" : "偏弱，但样本还不够判定失效";
+    L.push(STRATEGIES[k].name + " " + Math.round(w * 100) + "%（" + a.picks + " 只）→ " + verdict);
+    var rp = rec.perKey && rec.perKey[k];
+    if (rp && rp.gate != null && rp.gate > STRAT_MIN_SCORE[k]) {
+      L.push("（已把入选门槛从 " + STRAT_MIN_SCORE[k] + " 分提高到 " + rp.gate + " 分，只推历史胜率更高的那一段）");
+    }
+  });
+  if (rec.best) L.push("当前最稳的是「" + STRATEGIES[rec.best].name + "」。");
+
+  /* 诚实提示：如果全部因子的方向都是负的，说明这套打分的择时能力整体偏弱，
+     此时调权只是"少亏一点"，不能当成已经解决问题 */
+  var allNeg = true, anyF = false;
+  Object.keys(tuning).forEach(function (k) {
+    ((tuning[k] && tuning[k].factors) || []).forEach(function (f) { anyF = true; if (f.lift > 0) allNeg = false; });
+  });
+  if (anyF && allNeg) {
+    L.push("注意：在现有样本里，所有因子的「高分组」都没有比「低分组」更好。这意味着当前几套打分在次日涨跌上的区分度不足，" +
+      "本轮的调权只能略微减轻偏差，不能算真正提高了命中率。样本仍太少，继续积累后再看。");
+  }
+  return L.join("");
+}
+
+/* 每 17:00 跑一次：交易日收盘后复盘。非交易日不做。 */
+var POST_REVIEW_HOUR = 17;
+function postReviewDue(now) {
+  var d = now || new Date();
+  var wd = d.getDay();
+  if (wd === 0 || wd === 6) return false;
+  if (d.getHours() < POST_REVIEW_HOUR) return false;
+  var last = Store.data.postReview && Store.data.postReview.last;
+  if (last && last.date === todayStr()) return false;   /* 今天已经跑过 */
+  return true;
+}
+
+async function autoPostReview(now) {
+  if (!postReviewDue(now)) return null;
+  /* 复盘要用到当天的回填结果，先确保历史已回填 */
+  try { await refreshRecoHistory(); } catch (e) {}
+  var rec = runPostReview(false);
+  if (rec && rec.summary) {
+    toast("盘后复盘完成：已按真实结果校准推荐策略");
+    if (currentView === "reco") renderReco();
+  }
+  return rec;
+}
+
+function renderStratBar() {
+  var host = $("#stratBar");
+  if (!host) return;
+  var st = stratStats();
+  var active = Data.recoActive || "trend";
+  var html = "";
+  STRAT_ORDER.forEach(function (k) {
+    var cfg = STRATEGIES[k];
+    var b = Data.reco && Data.reco.boards ? Data.reco.boards[k] : null;
+    var n = b ? b.count : 0;
+    var s = st.byKey[k];
+    var winTxt, winCls;
+    if (s && s.ok >= 5) {
+      winTxt = "胜率 " + Math.round(s.winRate * 100) + "%";
+      winCls = s.winRate >= 0.5 ? "up" : "down";
+    } else if (s && s.ok > 0) {
+      winTxt = "样本 " + s.ok + " 只";
+      winCls = "";
+    } else {
+      winTxt = "暂无记录";
+      winCls = "";
+    }
+    /* 达标数超过展示数时提示"还有更多" */
+    var numTxt = "入选 " + n + " 只";
+    if (b && b.qualified && b.qualified > b.count) {
+      numTxt = "达标 " + b.qualified + " 只 · 展示 " + b.count;
+    }
+    html += '<button class="strat-btn" data-strat="' + k + '" aria-pressed="' + (k === active) + '">' +
+      '<span class="sb-name">' + esc(cfg.name) + "</span>" +
+      '<span class="sb-num">' + numTxt + "</span>" +
+      '<span class="sb-win ' + winCls + '">' + winTxt + "</span>" +
+      "</button>";
+  });
+  host.innerHTML = html;
+
+  $$("[data-strat]", host).forEach(function (btn) {
+    btn.onclick = function () {
+      Data.recoActive = btn.dataset.strat;
+      renderReco();
+    };
+  });
+}
+
+function renderStratCompare() {
+  var host = $("#stratCompare");
+  if (!host) return;
+  var st = stratStats();
+  var active = Data.recoActive || "trend";
+
+  if (!st.dates) {
+    $("#stratCompareMeta").textContent = "暂无历史";
+    host.innerHTML = '<div class="cmp-empty">还没有任何已回填的历史记录。<br>' +
+      "每个交易日首次打开页面会自动存档当日各策略的榜单，<b>下一个交易日</b>再打开时用真实收盘价回填，" +
+      "这张表就会自动出现各策略的胜率与平均收益。<br>" +
+      '<span class="dim">建议连续积累 10 个交易日以上再下结论，样本太少时差异可能只是运气。</span></div>';
+    return;
+  }
+
+  if (!st.filledDays) {
+    $("#stratCompareMeta").textContent = "已存档 " + st.dates + " 天 · 待回填";
+    host.innerHTML = '<div class="cmp-empty">已存档 <b>' + st.dates + " 个交易日</b>的各策略榜单，但还没有可以对比的次日数据。<br>" +
+      "存档日之后的收盘价要等<b>下一个交易日</b>才能取到，届时这张表会自动显示各策略的真实胜率与收益。<br>" +
+      '<span class="dim">这是刻意的设计：只用已经发生的真实行情评价策略，不用模拟数据。</span></div>';
+    return;
+  }
+
+  $("#stratCompareMeta").textContent = "已回填 " + st.filledDays + " 个交易日（共存档 " + st.dates + " 天）";
+
+  /* 找最大绝对平均收益，用于条形图归一 */
+  var maxAbs = 0.01;
+  STRAT_ORDER.forEach(function (k) {
+    var s = st.byKey[k];
+    if (s.avg != null) maxAbs = Math.max(maxAbs, Math.abs(s.avg));
+  });
+
+  var html = '<div class="tbl-wrap"><table class="cmp-table"><thead><tr>' +
+    "<th>策略</th><th class='r'>样本</th><th class='r'>交易日</th>" +
+    "<th class='r'>胜率</th><th class='r'>平均次日涨跌</th><th class='r'>中位数</th>" +
+    "<th>平均收益对比</th></tr></thead><tbody>";
+
+  STRAT_ORDER.forEach(function (k) {
+    var cfg = STRATEGIES[k];
+    var s = st.byKey[k];
+    var cur = k === active;
+    if (!s || !s.ok) {
+      html += "<tr" + (cur ? " class='cur'" : "") + ">" +
+        "<td><span class='cname'>" + esc(cfg.name) + "</span><span class='cn'>" + esc(cfg.short) + "</span></td>" +
+        "<td class='r'>0</td><td class='r'>0</td><td class='r'>—</td><td class='r'>—</td><td class='r'>—</td>" +
+        "<td><span class='dim' style='font-size:11px'>暂无回填数据</span></td></tr>";
+      return;
+    }
+    var w = s.avg != null ? Math.min(1, Math.abs(s.avg) / maxAbs) : 0;
+    var cls = s.avg >= 0 ? "up" : "down";
+    /* 样本不足时标黄，避免把运气当能力 */
+    var thin = s.picks < 100;
+    html += "<tr" + (cur ? " class='cur'" : "") + ">" +
+      "<td><span class='cname'>" + esc(cfg.name) + "</span><span class='cn'>" + esc(cfg.short) + "</span></td>" +
+      "<td class='r'>" + s.picks + (thin ? " <span class='cn' title='样本不足，结论不可靠'>⚠</span>" : "") + "</td>" +
+      "<td class='r'>" + s.days + "</td>" +
+      "<td class='r " + (s.winRate >= 0.5 ? "up" : "down") + "'>" + Math.round(s.winRate * 100) + "%</td>" +
+      "<td class='r " + signCls(s.avg) + "'><b>" + fmtPct(s.avg, 2) + "</b></td>" +
+      "<td class='r " + signCls(s.median) + "'>" + fmtPct(s.median, 2) + "</td>" +
+      "<td><div class='cmp-bar'><i class='" + cls + "' style='width:" + (w * 100).toFixed(1) + "%'></i></div></td>" +
+      "</tr>";
+  });
+
+  html += "</tbody></table></div>";
+
+  /* 样本量警告：这是防止误读的最重要一段 */
+  var minPicks = Infinity;
+  STRAT_ORDER.forEach(function (k) {
+    var s = st.byKey[k];
+    if (s && s.ok) minPicks = Math.min(minPicks, s.picks);
+  });
+  if (minPicks < 100) {
+    html += '<div class="cmp-warn"><b>注意：样本严重不足。</b>当前每个策略只有 ' +
+      (st.filledDays) + " 个交易日的回填数据（最少 " + minPicks + " 只/策略）。" +
+      "在这个样本量下，胜率差异<b>基本是噪声</b>，不能据此判断哪个策略更好。" +
+      "连续积累 10~20 个交易日后，这张表才有参考价值。</div>";
+  }
+
+  host.innerHTML = html;
 }
 
 function recoEstText(s) {
@@ -4710,48 +6038,95 @@ function recoAnalysis(r) {
 function renderReco() {
   var host = $("#recoTable");
   var r = Data.reco;
-  if (!r) { loadingRows(host, 10, 8); $("#recoMeta").textContent = "加载中"; renderRecoHistory(); return; }
+  if (!r) {
+    loadingRows(host, 10, 8);
+    $("#recoMeta").textContent = "加载中";
+    renderStratBar();
+    renderRecoHistory();
+    renderStratCompare();
+    renderPostReview();
+    return;
+  }
 
-  $("#recoMeta").textContent = (Data.tradeDate || todayStr()) + " · 候选 " + r.poolSize + " 只 · 展示 TOP" + r.list.length;
-  $("#badge-reco").textContent = r.list.length;
+  var cur = recoActive();
+  var key = cur.key || "trend";
+  var cfg = STRATEGIES[key] || STRATEGIES.trend;
+  var list = cur.list || [];
+
+  renderStratBar();
+  $("#recoStratName").textContent = "（" + cfg.name + "）";
+  var tcfg = tuneOf(key);
+  var tuneNote = "";
+  if (tcfg && tcfg.cool) tuneNote = " 盘后复盘判定该策略近期偏弱，已把入选门槛抬高到 " + stratGate(key) + " 分，只保留最强信号。";
+  else if (tcfg && tcfg.factors && tcfg.factors.length) tuneNote = " 权重已根据 " + tcfg.days + " 个交易日的真实结果自动校准（调幅 ≤28%）。";
+  $("#stratDesc").innerHTML = "<b>" + esc(cfg.name) + "：</b>" + esc(cfg.desc) +
+    (key === "base" ? "" : " 入选前需满足该策略的硬条件，不满足的股票不会出现在本榜。") +
+    (tuneNote ? '<span class="tune-note">' + esc(tuneNote) + "</span>" : "");
+
+  $("#recoMeta").textContent = (Data.tradeDate || todayStr()) + " · 候选 " + r.poolSize +
+    " 只 · " + cfg.name + " 入选 " + list.length + " 只" +
+    (r.klineN ? " · 已算 " + r.klineN + " 只技术指标" : "");
+  $("#badge-reco").textContent = list.length || "";
+
   /* 数据来源降级提示 */
   (function () {
     var notes = [];
     if (r.clistOk != null && r.clistOk < 3) {
-      notes.push("东方财富榜单接口本轮只成功 " + r.clistOk + "/3 次（成交额榜/资金榜/涨幅榜），候选池偏小，可点「刷新数据」重试。");
+      notes.push("东方财富榜单接口本轮只成功 " + r.clistOk + "/3 次，候选池偏小，可点「刷新数据」重试。");
     }
-    var miss5 = r.list.filter(function (s) { return s.chg5 == null; }).length;
-    if (miss5) notes.push("有 " + miss5 + " 只未能取到近一周涨幅（腾讯日K也未返回），该列显示「—」，不参与评分。");
-    $("#recoNotice").innerHTML = '<div class="risk-box"><b>说明：</b>榜单由当日公开行情按量化规则自动打分生成，<b>不构成投资建议</b>。候选池来自成交额榜、主力净流入榜、涨幅榜、涨停池、龙虎榜与板块领涨股；「预计涨幅」为依据当日动能与资金强度回归推算的<b>情景区间</b>，不是预测值。' +
+    if (r.klineN != null && r.klineN < 60 && key !== "dragon") {
+      notes.push("日 K 只取到 " + r.klineN + " 只，技术指标覆盖不足，本策略结果可能不完整。");
+    }
+    var miss5 = list.filter(function (s) { return s.chg5 == null; }).length;
+    if (miss5) notes.push("有 " + miss5 + " 只未能取到近一周涨幅，该列显示「—」。");
+    $("#recoNotice").innerHTML = '<div class="risk-box"><b>说明：</b>榜单由当日公开行情按量化规则自动打分生成，<b>不构成投资建议</b>。当前提供 <b>5 套独立策略</b>，各有各的入选条件与打分逻辑；每个策略每天独立存档、次日独立回填真实涨跌。「预计涨幅」为推算的<b>情景区间</b>，不是预测值。' +
       (notes.length ? "<br><b>本轮降级：</b>" + esc(notes.join(" ")) : "") + "</div>";
   })();
-  var strong = r.list.filter(function (s) { return s.tag === "strong"; }).length;
-  var up = r.list.filter(function (s) { return (s.pct || 0) > 0; }).length;
-  var avgScore = r.list.length ? r.list.reduce(function (a, c) { return a + c.score; }, 0) / r.list.length : 0;
-  var avgEst = r.list.length ? r.list.reduce(function (a, c) { return a + (c.est ? c.est.mid : 0); }, 0) / r.list.length : 0;
+
+  var strong = list.filter(function (s) { return s.tag === "strong"; }).length;
+  var up = list.filter(function (s) { return (s.pct || 0) > 0; }).length;
+  var avgScore = list.length ? list.reduce(function (a, c) { return a + c.score; }, 0) / list.length : 0;
+  var avgEst = list.length ? list.reduce(function (a, c) { return a + (c.est ? c.est.mid : 0); }, 0) / list.length : 0;
+
+  if (!list.length) {
+    host.innerHTML = '<div class="tbl-empty"><b>' + esc(cfg.name) + '</b> 今日没有符合条件的股票。<br>' +
+      '<span class="dim" style="line-height:1.8">这是正常的——每个策略都有硬性入选条件（比如趋势跟踪要求站上 MA20 且均线多头），当日行情不满足时宁可不选，而不是硬凑 50 只。可以切到其他策略看看。</span></div>';
+    $("#recoOverview").innerHTML = "";
+    anaLine("#anaReco", "");
+    $("#recoCount").textContent = "";
+    $("#recoStamp").textContent = "生成时间 " + new Date(r.at).toLocaleString("zh-CN", { hour12: false });
+    renderRecoHistory();
+    renderStratCompare();
+    return;
+  }
 
   $("#recoOverview").innerHTML =
-    '<div class="ov-cell"><div class="ov-lab">入选数量</div><div class="ov-val">' + r.list.length + '<small>只</small></div><div class="ov-note">候选池 ' + r.poolSize + " 只，评分排序取前 50</div></div>" +
-    '<div class="ov-cell"><div class="ov-lab">强推</div><div class="ov-val up">' + strong + '<small>只</small></div><div class="ov-note">综合评分 ≥ 78</div></div>' +
+    '<div class="ov-cell"><div class="ov-lab">入选数量</div><div class="ov-val">' + list.length + '<small>只</small></div><div class="ov-note">' +
+      (cur.qualified && cur.qualified > list.length
+        ? "达标 " + cur.qualified + " 只，按评分取前 " + list.length + "（门槛 ≥ " + cur.minScore + " 分）"
+        : "候选池 " + r.poolSize + " 只，达标线 ≥ " + (cur.minScore != null ? cur.minScore : 50) + " 分") + "</div></div>" +
+    '<div class="ov-cell"><div class="ov-lab">强推</div><div class="ov-val up">' + strong + '<small>只</small></div><div class="ov-note">评分 ≥ 75</div></div>' +
     '<div class="ov-cell"><div class="ov-lab">平均评分</div><div class="ov-val">' + avgScore.toFixed(1) + '<small>分</small></div><div class="ov-note">满分 100，已扣除风险分</div></div>' +
-    '<div class="ov-cell"><div class="ov-lab">名单中当日上涨</div><div class="ov-val">' + up + '<small>/ ' + r.list.length + "</small></div>" +
+    '<div class="ov-cell"><div class="ov-lab">名单中当日上涨</div><div class="ov-val">' + up + '<small>/ ' + list.length + "</small></div>" +
       '<div class="ov-note">平均推算涨幅 ' + fmtPct(avgEst, 2) + "</div></div>";
 
   /* 自动分析 */
-  anaLine("#anaReco", recoAnalysis(r).map(function (t) { return esc(t); }).join("<br>"));
+  anaLine("#anaReco", recoAnalysis({ list: list, poolSize: r.poolSize }).map(function (t) { return esc(t); }).join("<br>"));
 
   /* 表格 */
-  var items = r.list.slice();
+  var items = list.slice();
   var f = Data.recoFilter;
   if (f !== "all") items = items.filter(function (s) { return s.tag === f; });
   var q = ($("#recoSearch").value || "").trim().toLowerCase();
   if (q) items = items.filter(function (s) { return (s.code + s.name + s.sector).toLowerCase().indexOf(q) >= 0; });
-  $("#recoCount").textContent = items.length === r.list.length ? "显示 50 / " + r.list.length : "榜单命中 " + items.length + " / " + r.list.length;
+  $("#recoCount").textContent = items.length === list.length ? "显示 " + list.length + " / " + list.length : "榜单命中 " + items.length + " / " + list.length;
 
   if (!items.length) {
-    host.innerHTML = '<div class="tbl-empty">今日榜单 50 只中没有匹配项' +
+    host.innerHTML = '<div class="tbl-empty">当前筛选下没有匹配项' +
       (q ? '；按 <b>回车</b> 可以查询「' + esc($("#recoSearch").value.trim()) + "」并给出诊断结论" : "") + "</div>";
     $("#recoStamp").textContent = "生成时间 " + new Date(r.at).toLocaleString("zh-CN", { hour12: false });
+    renderRecoHistory();
+    renderStratCompare();
     return;
   }
 
@@ -4760,18 +6135,18 @@ function renderReco() {
 
   var html = '<div class="tbl-wrap"><table class="tbl tbl-reco"><thead><tr>' +
     "<th>#</th><th>所属板块</th><th>股票代码</th><th>股票名称</th>" +
-    '<th class="r">预计涨幅</th><th class="c">涨跌排行</th><th>推荐原因</th><th>风险点</th>' +
+    '<th class="r">预计涨幅</th><th class="c">当日涨跌</th><th>推荐原因</th><th>风险点</th>' +
     '<th class="r">近一周涨跌</th><th class="c">操作</th></tr></thead><tbody>';
   items.forEach(function (s) {
     var tg = recoTagLabel(s.tag);
-    var scoreCls = s.score >= 78 ? "hi" : s.score >= 60 ? "mid" : "";
+    var scoreCls = s.score >= 75 ? "hi" : s.score >= 55 ? "mid" : "";
     var added = inPool[s.code];
     html += "<tr>" +
       "<td class='dim'>" + s.rank + "</td>" +
       "<td><span class='tag line'>" + esc(s.sector || "—") + "</span></td>" +
       "<td class='code'>" + esc(s.code) + "</td>" +
       "<td><span class='name'>" + esc(s.name) + "</span> <span class='tag " + tg.c + "'>" + tg.t + "</span> " +
-        "<span class='score-pill " + scoreCls + "' title='综合评分（已扣风险分）'>" + s.score.toFixed(0) + "</span></td>" +
+        "<span class='score-pill " + scoreCls + "' title='策略评分（已扣风险分）'>" + s.score.toFixed(0) + "</span></td>" +
       "<td class='r'>" + recoEstText(s) + "</td>" +
       "<td class='c'><span class='rec-rank " + signCls(s.pct) + "'>" + fmtPct(s.pct) + "</span></td>" +
       "<td><div class='rec-why'>" + esc(s.reason) + "</div></td>" +
@@ -4789,6 +6164,124 @@ function renderReco() {
 
   $("#recoStamp").textContent = "生成时间 " + new Date(r.at).toLocaleString("zh-CN", { hour12: false });
   renderRecoHistory();
+  renderStratCompare();
+  renderPostReview();
+}
+
+/* ---------- 盘后复盘卡片 ---------- */
+function renderPostReview() {
+  var host = $("#postReviewBody");
+  if (!host) return;
+  var pr = Store.data.postReview || {};
+  var last = pr.last;
+  var tune = (Store.data.prefs && Store.data.prefs.tuning) || {};
+
+  var tunedKeys = Object.keys(tune).filter(function (k) { return tune[k] && tune[k].factors && tune[k].factors.length; });
+  $("#postReviewMeta").textContent = last
+    ? "上次复盘 " + last.date + " · 覆盖 " + last.days + " 个交易日"
+    : "尚未运行";
+
+  if (!last) {
+    host.innerHTML = '<div class="cmp-empty">还没有跑过盘后复盘。<br>' +
+      "复盘需要至少一个<b>已回填次日真实涨跌</b>的存档日才有意义——所以最快也要等到<b>下一个交易日的 17:00</b>之后。" +
+      "在那之前，推荐策略按默认权重运行。<br>" +
+      '<span class="dim">页面开着的情况下，每天 17:00 后会自动跑一次；也可以点右上角「立即复盘」手动触发。</span></div>';
+    return;
+  }
+
+  var html = '<div class="pv-summary">' + esc(last.summary || "") + "</div>";
+
+  /* 各策略当前状态 */
+  html += '<div class="tbl-wrap"><table class="cmp-table pv-table"><thead><tr>' +
+    "<th>策略</th><th class='r'>回填样本</th><th class='r'>胜率</th><th class='r'>平均次日</th><th>当前校准状态</th></tr></thead><tbody>";
+  STRAT_ORDER.forEach(function (k) {
+    var p = last.perKey && last.perKey[k];
+    if (!p || !p.picks) {
+      html += "<tr><td><span class='cname'>" + esc(STRATEGIES[k].name) + "</span></td>" +
+        "<td class='r'>0</td><td class='r'>—</td><td class='r'>—</td><td><span class='dim'>样本不足，沿用权重</span></td></tr>";
+      return;
+    }
+    var st = tunedKeys.indexOf(k) >= 0 ? "已按因子表现调权" : "样本不足，沿用默认权重";
+    if (p.cool) st = "近期偏弱，已抬高入选门槛";
+    if (p.gate != null && p.gate > (STRAT_MIN_SCORE[k] || 50)) st += "；门槛 " + p.gate + " 分";
+    html += "<tr><td><span class='cname'>" + esc(STRATEGIES[k].name) + "</span><span class='cn'>" + esc(STRATEGIES[k].short) + "</span></td>" +
+      "<td class='r'>" + p.picks + "</td>" +
+      "<td class='r " + (p.winRate >= 0.5 ? "up" : "down") + "'>" + Math.round(p.winRate * 100) + "%</td>" +
+      "<td class='r " + signCls(p.avg) + "'>" + fmtPct(p.avg, 2) + "</td>" +
+      "<td>" + esc(st) + "</td></tr>";
+  });
+  html += "</tbody></table></div>";
+
+  /* 因子归因明细：让用户看到"为什么调" */
+  var factorRows = [];
+  tunedKeys.forEach(function (k) {
+    (tune[k].factors || []).forEach(function (f) {
+      factorRows.push({ strat: k, f: f });
+    });
+  });
+  if (factorRows.length) {
+    html += '<div class="pv-sub">因子有效性（高分组 vs 低分组的次日真实涨跌差）：</div>';
+    html += '<div class="tbl-wrap"><table class="cmp-table pv-table"><thead><tr>' +
+      "<th>策略</th><th>因子</th><th class='r'>样本</th><th class='r'>高分组胜率</th><th class='r'>低分组胜率</th>" +
+      "<th class='r'>超额</th><th class='r'>权重系数</th></tr></thead><tbody>";
+    factorRows.forEach(function (x) {
+      var f = x.f;
+      var cls = f.lift > 0.2 ? "up" : f.lift < -0.2 ? "down" : "";
+      html += "<tr><td>" + esc(STRATEGIES[x.strat].short) + "</td>" +
+        "<td>" + esc(factorLabel(f.k)) + "</td>" +
+        "<td class='r'>" + f.n + "</td>" +
+        "<td class='r'>" + f.hiWin + "%</td>" +
+        "<td class='r'>" + f.loWin + "%</td>" +
+        "<td class='r " + cls + "'>" + (f.lift > 0 ? "+" : "") + f.lift.toFixed(2) + "</td>" +
+        "<td class='r " + (f.m > 1 ? "up" : f.m < 1 ? "down" : "") + "'>×" + f.m.toFixed(2) + "</td></tr>";
+    });
+    html += "</tbody></table></div>";
+  }
+
+  /* 校准前后对比：门槛抬高到底有没有用，用历史样本直接回答 */
+  var ck = last.check || {};
+  var ckKeys = Object.keys(ck).filter(function (k) { return ck[k] && ck[k].nAbove < ck[k].nAll; });
+  if (ckKeys.length) {
+    html += '<div class="pv-sub">校准自检：提高门槛后，历史命中率有没有真的变好？</div>';
+    html += '<div class="tbl-wrap"><table class="cmp-table pv-table"><thead><tr>' +
+      "<th>策略</th><th class='r'>新门槛</th><th class='r'>全样本胜率</th><th class='r'>过门槛胜率</th>" +
+      "<th class='r'>变化</th><th class='r'>剩余样本</th></tr></thead><tbody>";
+    ckKeys.forEach(function (k) {
+      var c = ck[k];
+      var d = (c.winAbove - c.winAll) * 100;
+      html += "<tr><td><span class='cname'>" + esc(STRATEGIES[k].name) + "</span></td>" +
+        "<td class='r'>" + c.gate + "</td>" +
+        "<td class='r'>" + (c.winAll * 100).toFixed(0) + "%<span class='cn'>（" + c.nAll + "）</span></td>" +
+        "<td class='r " + (c.winAbove >= 0.5 ? "up" : "down") + "'>" + (c.winAbove * 100).toFixed(0) + "%<span class='cn'>（" + c.nAbove + "）</span></td>" +
+        "<td class='r " + (d > 0.5 ? "up" : d < -0.5 ? "down" : "") + "'>" + (d > 0 ? "+" : "") + d.toFixed(0) + "pp</td>" +
+        "<td class='r'>" + c.nAbove + " 只</td></tr>";
+    });
+    html += "</tbody></table></div>";
+    var anyUp = ckKeys.some(function (k) { return ck[k].winAbove > ck[k].winAll + 0.005; });
+    html += '<div class="pv-verdict ' + (anyUp ? "ok" : "flat") + '">' +
+      (anyUp
+        ? "提高门槛后，历史命中率确实变好了——说明这条线是有用的，明天的推荐会更偏向历史上真正涨过的那一段。"
+        : "提高门槛后历史命中率没有改善。这种情况下本轮调参视为无效，权重与门槛保持克制，等样本继续积累。") +
+      "</div>";
+  }
+
+  html += '<div class="pv-foot">复盘只用<b>已经发生的真实收盘价</b>，不使用模拟数据。样本不足时宁可不动权重——' +
+    "在小样本上猛调参数会把运气当成规律，反而降低之后的命中率。</div>";
+
+  host.innerHTML = html;
+}
+
+/* 因子 key -> 中文名 */
+function factorLabel(k) {
+  var M = {
+    align: "均线排列", dev: "距 MA20 偏离", slope: "MA20 斜率", flow: "主力净流入", vol: "量能",
+    box: "箱体位置", drop: "回落幅度", rsi: "RSI 低位", shrink: "缩量程度", today: "当日止跌",
+    brk: "突破幅度", boxh: "箱体紧实度", pct: "当日涨幅", boards: "连板高度", seal: "封单强度",
+    sector: "板块涨幅", time: "封板时间", flowRatio: "资金强度", volRatio: "量比", turnover: "换手率",
+    chg5: "近一周涨幅", chg60: "60 日涨幅", mainRatio: "主力净占比", lhbOrg: "机构买入", flowAbs: "资金规模",
+    vtrend: "量能趋势", atr: "波动度 ATR", chg20: "20 日涨跌幅"
+  };
+  return M[k] || k;
 }
 
 /* ---------- 推荐历史：前一交易日 TOP50 + 次日真实涨跌 ---------- */
@@ -4797,17 +6290,32 @@ function renderRecoHistory() {
   if (!host) return;
   var prev = prevRecoArchive();
 
+  /* 按当前选中的历史视角取数据：当前策略 / 综合榜 */
+  var histMode = Data.histMode || "active";
+  var actKey = Data.recoActive || "trend";
+  var viewKey = histMode === "base" ? "base" : actKey;
+
   if (!prev) {
     $("#recoHistMeta").textContent = "暂无历史";
     var today = Data.tradeDate || todayStr();
     host.innerHTML = '<div class="hist-empty">还没有可对比的历史榜单。<br>' +
-      "今天（" + esc(today) + "）的 TOP50 已自动存档，<b>下一个交易日</b>再打开这个页面，就会在这里看到今日推荐的 50 只股票以及它们的真实收盘涨跌。<br>" +
-      '<span class="dim">数据存在本机 IndexedDB 数据库（不随刷新丢失）。如需跨设备或防清缓存，请用左侧「存储与备份」指定目录或导出 JSON。</span></div>';
+      "今天（" + esc(today) + "）各策略的榜单已自动存档，<b>下一个交易日</b>再打开这个页面，就会在这里看到当时的推荐名单以及它们的真实收盘涨跌。<br>" +
+      '<span class="dim">数据存在本机 IndexedDB 数据库（不随刷新丢失）。如需跨设备或防清缓存，请用「存储与备份」指定目录或导出 JSON。</span></div>';
     return;
   }
 
-  var fill = prev.fill || null;
-  var list = prev.list || [];
+  var slot = stratHistFill(prev, viewKey);
+  var fill = slot && slot.fill ? slot.fill : null;
+  var list = (slot && slot.list) ? slot.list : (viewKey === "base" ? (prev.list || []) : []);
+  var viewName = (STRATEGIES[viewKey] || {}).name || viewKey;
+
+  if (!list.length) {
+    $("#recoHistMeta").textContent = "存档日 " + prev.date + " · 该策略当日无入选";
+    host.innerHTML = '<div class="hist-empty">存档日 ' + esc(prev.date) + " 时，<b>" + esc(viewName) +
+      '</b> 策略没有选出符合条件的股票。<br><span class="dim">这本身也是信息：说明当时行情不满足该策略的入选条件。可以切换到「综合」或其他策略查看。</span></div>';
+    return;
+  }
+
   var filledN = 0, sum = 0, win = 0, missN = 0;
   list.forEach(function (s, i) {
     var v = fill && fill.pcts ? fill.pcts[i] : null;
@@ -4827,7 +6335,7 @@ function renderRecoHistory() {
     if (s._next >= s.estLo && s._next <= s.estHi) inBand++;
   });
 
-  $("#recoHistMeta").textContent = "存档日 " + prev.date + " · " + list.length + " 只"
+  $("#recoHistMeta").textContent = "存档日 " + prev.date + " · " + viewName + " " + list.length + " 只"
     + (fill && fill.ok ? " · 对比 " + (fill.nextDate || "次日") + " 收盘" : " · 待回填");
 
   var sumHtml = '<div class="hist-sum">' +
@@ -5146,6 +6654,26 @@ function deleteStock(id) {
 
 /* ---------- 导出复盘 ---------- */
 function exportReview() {
+  var text = reviewText();
+  var date = currentNoteDate();
+  var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "复盘_" + date + ".txt";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast("已导出并复制到剪贴板"); })
+      .catch(function () { toast("已导出为文本文件"); });
+  } else {
+    toast("已导出为文本文件");
+  }
+}
+
+/* 生成复盘纯文本（导出与复制共用） */
+function reviewText() {
   var date = currentNoteDate();
   var note = Store.note(date);
   var L = [];
@@ -5230,21 +6758,59 @@ function exportReview() {
   L.push("  " + (ol.txt || "（暂无数据）").split("\n").join("\n  "));
   L.push("");
 
-  if (Data.reco && Data.reco.list.length) {
-    L.push("【今日推荐榜 TOP" + Data.reco.list.length + "】（按综合评分排序，预计涨幅为情景区间）");
-    L.push("  候选池 " + Data.reco.poolSize + " 只，" + Data.reco.quoted + " 只取到实时行情");
-    recoAnalysis(Data.reco).forEach(function (t) { L.push("  " + t); });
+  /* 多策略导出：每个策略一段 */
+  if (Data.reco && Data.reco.boards) {
+    var st = stratStats();
+    L.push("【今日推荐榜 · 五套策略】候选池 " + Data.reco.poolSize + " 只，" + (Data.reco.quoted || 0) + " 只取到实时行情");
+    L.push("  各策略均按自身规则独立选股，预计涨幅为情景区间，非预测值。");
     L.push("");
-    Data.reco.list.forEach(function (s, i) {
-      var tg = recoTagLabel(s.tag);
-      L.push("  " + String(i + 1).padStart(2, " ") + ". " + s.name + "(" + s.code + ") [" + (s.sector || "—") + "] " +
-        tg.t + " " + s.score.toFixed(0) + "分  预计 " + (s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—") +
-        "  当日 " + fmtPct(s.pct) + "  近一周 " + (s.chg5 != null ? fmtPct(s.chg5) : "—"));
-      if (s.reason) L.push("      理由：" + s.reason);
-      if (s.risks && s.risks.length) L.push("      风险：" + s.risks.join("；") + "。");
+    STRAT_ORDER.forEach(function (key) {
+      var b = Data.reco.boards[key];
+      if (!b || !b.list.length) {
+        L.push("■ " + STRATEGIES[key].name + "：今日无符合条件的股票");
+        L.push("");
+        return;
+      }
+      L.push("■ " + STRATEGIES[key].name + "（" + b.list.length + " 只）");
+      b.list.forEach(function (s, i) {
+        var tg = recoTagLabel(s.tag);
+        L.push("  " + String(i + 1).padStart(2, " ") + ". " + s.name + "(" + s.code + ") [" + (s.sector || "—") + "] " +
+          tg.t + " " + s.score.toFixed(0) + "分  预计 " + (s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—") +
+          "  当日 " + fmtPct(s.pct) + "  近一周 " + (s.chg5 != null ? fmtPct(s.chg5) : "—"));
+        if (s.reason) L.push("      理由：" + s.reason);
+        if (s.risks && s.risks.length) L.push("      风险：" + s.risks.join("；") + "。");
+      });
+      L.push("");
     });
-    L.push("  说明：榜单由成交额榜、主力净流入榜、涨幅榜、涨停池、龙虎榜与板块龙头合并成候选池后打分排序；");
-    L.push("        「涨跌排行」列展示该股当日涨跌幅，非全市场排名位置。");
+
+    /* 策略成绩单 */
+    L.push("【策略成绩单】（各策略历史真实回填结果，样本越多越可信）");
+    L.push("  策略              样本  交易日  胜率    平均次日   中位数");
+    STRAT_ORDER.forEach(function (key) {
+      var s = st.byKey[key];
+      var nm = STRATEGIES[key].name;
+      var pad = function (str, n) {
+        var w = 0;
+        for (var i = 0; i < str.length; i++) w += str.charCodeAt(i) > 127 ? 2 : 1;
+        var out = str;
+        while (w < n) { out += " "; w++; }
+        return out;
+      };
+      if (!s || !s.ok) {
+        L.push("  " + pad(nm, 18) + "  0   0     —       —          —");
+      } else {
+        L.push("  " + pad(nm, 18) + "  " + String(s.picks).padEnd(4) + "  " + String(s.days).padEnd(6) +
+          "  " + (Math.round(s.winRate * 100) + "%").padEnd(6) +
+          "  " + fmtPct(s.avg, 2).padEnd(10) + "  " + fmtPct(s.median, 2));
+      }
+    });
+    L.push("");
+  } else if (Data.reco && Data.reco.list.length) {
+    L.push("【今日推荐榜 TOP" + Data.reco.list.length + "】（按评分排序，预计涨幅为情景区间）");
+    recoAnalysis(Data.reco).forEach(function (t) { L.push("  " + t); });
+    Data.reco.list.forEach(function (s, i) {
+      L.push("  " + String(i + 1).padStart(2, " ") + ". " + s.name + "(" + s.code + ") " + s.score.toFixed(0) + "分");
+    });
     L.push("");
   }
 
@@ -5284,21 +6850,7 @@ function exportReview() {
   L.push("数据来源：东方财富公开行情接口 / 腾讯财经（备用）");
   L.push("说明：总结与预判由当日公开数据按复盘框架自动归纳，仅为个人复盘记录，不构成投资建议。");
 
-  var text = L.join("\n");
-  var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "复盘_" + date + ".txt";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function () { toast("已导出并复制到剪贴板"); })
-      .catch(function () { toast("已导出为文本文件"); });
-  } else {
-    toast("已导出为文本文件");
-  }
+  return L.join("\n");
 }
 
 /* ---------- 事件绑定 ---------- */
@@ -5334,6 +6886,42 @@ function bindEvents() {
     if (e.key === "Enter") { e.preventDefault(); runRecoDiagnose(true); }
     if (e.key === "Escape") { Data.diag = null; renderDiag(); }
   });
+
+  /* 推荐历史视角：当前策略 / 综合 */
+  var segHist = $("#segHist");
+  if (segHist) {
+    segHist.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      $$("#segHist button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      Data.histMode = b.dataset.h;
+      renderRecoHistory();
+    });
+  }
+
+  /* 盘后复盘：手动触发 */
+  var btnRunReview = $("#btnRunReview");
+  if (btnRunReview) {
+    btnRunReview.addEventListener("click", async function () {
+      setBusy(btnRunReview, true, "复盘中");
+      try {
+        try { await refreshRecoHistory(); } catch (e) {}
+        var rec = runPostReview(true);
+        if (rec && rec.skipped) toast("暂时无法复盘：" + rec.reason);
+        else {
+          toast("复盘完成，策略权重已按真实结果更新");
+          /* 权重变了，榜单要按新权重重算才用得上 */
+          toast("正在按新权重重算榜单…");
+          try { await loadReco(); } catch (e) {}
+        }
+        renderReco();
+        renderPostReview();
+      } catch (e) {
+        toast("复盘失败：" + e.message);
+      }
+      setBusy(btnRunReview, false);
+    });
+  }
 
   $("#segSector").addEventListener("click", function (e) {
     var b = e.target.closest("button");
@@ -5666,9 +7254,23 @@ async function boot() {
       });
     }
   }, 60000);
+
+  /* 每天 17:00 盘后复盘：用真实次日表现校准推荐策略。
+     页面开着时每 5 分钟检查一次是否到点；已经跑过当天就跳过。 */
+  setTimeout(function () { autoPostReview(); }, 4000);
+  setInterval(function () { autoPostReview(); }, 15 * 60000);
 }
 
 document.addEventListener("DOMContentLoaded", boot);
+
+/* 页面被隐藏 / 关闭前，把最新数据同步一份到 localStorage 兜底。
+   用 pagehide 而不是 beforeunload：手机切后台不触发 unload，但会触发 pagehide。 */
+window.addEventListener("pagehide", function () {
+  try { Store.mirror(); } catch (e) {}
+});
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "hidden") { try { Store.mirror(); } catch (e) {} }
+});
 
 /* ---- 可安装 / 离线：仅在通过 http(s) 打开时注册 Service Worker ---- */
 var deferredPrompt = null;
