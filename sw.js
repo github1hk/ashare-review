@@ -3,7 +3,7 @@
    - 同源应用外壳（HTML / 图标 / manifest）：网络优先，失败回退缓存，保证更新及时又能离线打开
    - 跨域行情接口：完全不拦截，永远走网络（复盘数据必须实时，缓存会让数字变成旧的）
 */
-var CACHE = "ashare-shell-v1";
+var CACHE = "ashare-shell-v2";
 var SHELL = [
   "./",
   "./a-share-review.html",

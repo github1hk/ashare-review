@@ -409,13 +409,17 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
 .score-pill.mid{background:var(--warn-soft);color:var(--warn)}
 .rec-why{white-space:normal;min-width:230px;max-width:300px;line-height:1.5;font-size:11.5px;color:var(--ink-2)}
 .rec-risk{white-space:normal;min-width:190px;max-width:250px;line-height:1.5;font-size:11.5px;color:#6b5330}
-/* 手机端：原因/风险列改为块状堆叠，让每行可读，横滑交给 tbl-wrap */
+.rec-est{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.rec-est b{font-weight:600}
+.rec-win{white-space:normal;min-width:150px;max-width:190px;line-height:1.45}
+.rec-win b{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--accent);white-space:nowrap}
+.rec-win span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink-3)}
+/* 手机端：原因/风险/时段列放宽，让每行可读，横滑交给 tbl-wrap */
 @media (max-width:640px){
   .rec-why{min-width:200px;max-width:none}
   .rec-risk{min-width:170px;max-width:none}
+  .rec-win{min-width:146px;max-width:210px}
 }
-.rec-est{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
-.rec-est b{font-weight:600}
 .rec-rank{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
 .rec-add{border:1px solid var(--line-2);background:var(--surface-2);border-radius:4px;width:24px;height:24px;
   display:inline-grid;place-items:center;cursor:pointer;color:var(--accent-2);font-size:13px;line-height:1}
@@ -470,6 +474,9 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
 .diag-reason .k,.diag-risk .k{display:inline-block;min-width:28px;font-weight:650;color:var(--ink-3);margin-right:6px}
 .diag-strat{font-size:11.5px;line-height:1.9;color:var(--ink-2);margin-bottom:5px;padding:5px 9px;border-radius:4px;background:#f1eee7}
 .diag-strat .k{display:inline-block;font-weight:650;color:var(--ink-3);margin-right:6px}
+.diag-win{font-size:11.5px;line-height:1.7;color:var(--ink-2);margin-bottom:5px}
+.diag-win .k{display:inline-block;font-weight:650;color:var(--ink-3);margin-right:6px}
+.diag-win .v b{font-family:var(--mono);color:var(--accent);font-weight:600}
 .diag-strat i{display:inline-block;font-style:normal;font-size:11px;padding:0 7px;margin:1px 4px 1px 0;border-radius:3px;border:1px solid var(--line-2)}
 .diag-strat i.on{background:#e9f1ec;color:#245c43;border-color:#c3d9cd}
 .diag-strat i.off{background:#f5f2ec;color:#9a9187;border-color:#e2dcd2}
@@ -619,6 +626,23 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
   .app{grid-template-columns:1fr}
   body{background:#fff}
 }
+/* ================= 08 资金与筹码 ================= */
+.cap-bar{display:flex;align-items:center;gap:6px;min-width:96px}
+.cap-bar .track{flex:1;height:6px;border-radius:3px;background:#eceae4;overflow:hidden;min-width:40px;position:relative}
+.cap-bar .fill{position:absolute;top:0;height:100%;border-radius:3px}
+.cap-bar .fill.p{left:0;background:var(--up)}
+.cap-bar .fill.n{right:0;background:var(--down)}
+.cap-note{margin-top:6px;font-size:11px;color:var(--ink-3);line-height:1.7}
+.cap-list{display:flex;flex-direction:column;gap:0}
+.cap-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.cap-row:last-child{border-bottom:0}
+.cap-row .k{color:var(--ink-3);font-size:11.5px;flex:none;min-width:88px}
+.cap-row .v{font-family:var(--mono);font-weight:600;margin-left:auto;white-space:nowrap}
+.cap-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.cap-kv .cell{background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:8px 10px}
+.cap-kv .cell .lab{font-size:11px;color:var(--ink-3);margin-bottom:3px}
+.cap-kv .cell .val{font-family:var(--mono);font-size:15px;font-weight:600}
+.cap-kv .cell .sub{font-size:10.5px;color:var(--ink-3);margin-top:2px}
 </style>
 </head>
 <body>
@@ -640,6 +664,7 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
       <button class="nav-item" data-view="risk"><span class="nav-ix">05</span><span class="nav-txt">跌停与风险</span><span class="nav-badge" id="badge-risk"></span></button>
       <button class="nav-item" data-view="pool"><span class="nav-ix">06</span><span class="nav-txt">个人股票池</span><span class="nav-badge" id="badge-pool"></span></button>
       <button class="nav-item" data-view="reco"><span class="nav-ix">07</span><span class="nav-txt">今日推荐榜</span><span class="nav-badge" id="badge-reco"></span></button>
+      <button class="nav-item" data-view="capital"><span class="nav-ix">08</span><span class="nav-txt">资金与筹码</span><span class="nav-badge" id="badge-capital"></span></button>
     </nav>
     <div class="side-foot">
       <div style="padding:0 8px 6px;letter-spacing:.1em;font-size:10px">数据源状态</div>
@@ -971,7 +996,8 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
           <div class="card-body flush"><div id="recoTable"></div></div>
           <div class="tbl-scroll-hint">
             入选逻辑：综合「资金强度（主力净流入占流通市值）· 当日动能（涨幅 / 量比 / 换手率）· 板块共振（所属行业是否领涨）· 位置（近一周涨跌幅、60 日累计涨幅）· 风险扣分（ST、涨停封死、短期涨幅过大、流动性偏弱、亏损股等）」加权打分。综合评分 ≥ 78 记为<b>强推</b>；未达 78 但近一周涨幅 > 6% 且当日上涨记为<b>强者恒强</b>；其余记为<b>资金低吸</b>。评分是候选池内的相对排序，不是评级。<br>
-            <b>诊断：</b>在搜索框输入任意 6 位代码或股票名称（支持拼音首字母）后回车，会即时拉取该股行情、主力资金与所属板块，按同一套评分规则给出「能不能买」的结论，不受榜单 50 只限制。
+            <b>诊断：</b>在搜索框输入任意 6 位代码或股票名称（支持拼音首字母）后回车，会即时拉取该股行情、主力资金与所属板块，按同一套评分规则给出「能不能买」的结论，不受榜单 50 只限制。<br>
+            <b>购买时间段：</b>「推荐购买时间段」是<b>下一交易日</b>的建议介入窗口 + 触发条件，按策略类型与个股波动度推导，不是价格点位的预测。手机端表格可左右滑动查看全部列。
           </div>
         </div>
 
@@ -1020,13 +1046,87 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
           </div>
           <div class="card-body flush"><div id="recoHistTable"></div></div>
           <div class="tbl-scroll-hint">
-            历史榜单在每个交易日首次加载时自动存档，数据存在<b>本机 IndexedDB 数据库</b>（不随刷新丢失），也可在「存储与备份」里指定目录自动写盘或导出 JSON。保留策略：攒满 30 个交易日后自动删除最早的 15 个。最后一列「次日实际涨跌」是该股在<b>下一交易日收盘</b>的真实涨跌幅，用来检验当时推荐是否真的有正收益——不是回测、也不是模拟数据。胜率 = 上涨只数 / 取到行情的只数。
+            历史榜单在每个交易日首次加载时自动存档，数据存在<b>本机 IndexedDB 数据库</b>（不随刷新丢失），也可在「存储与备份」里指定目录自动写盘或导出 JSON。保留策略：攒满 30 个交易日后自动删除最早的 15 个。最后一列「次日实际涨跌」是该股在<b>下一交易日收盘</b>的真实涨跌幅，用来检验当时推荐是否真的有正收益——不是回测、也不是模拟数据。胜率 = 上涨只数 / 取到行情的只数。「购买时间段（当时）」是存档那一刻给出的建议窗口，保留原样不随规则更新改写，方便对照次日走势判断时段是否有效。
           </div>
         </div>
 
         <div class="foot">
           <span>榜单随「刷新数据」更新；每只股票的买入逻辑与风险点均为规则生成，需自行复核。</span>
           <span id="recoStamp"></span>
+        </div>
+      </section>
+
+      <!-- ================= 08 资金与筹码 ================= -->
+      <section class="view" id="view-capital">
+        <div class="sec-title"><h2>大盘资金流</h2><div class="rule"></div><span class="meta" id="capFlowMeta">—</span></div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head"><h3>今日主力净流入（分时）</h3><span class="hint">单位为亿元，正为净流入</span>
+            <div class="seg" id="segCapIdx">
+              <button data-secid="1.000001" aria-pressed="true">上证指数</button>
+              <button data-secid="0.399001" aria-pressed="false">深证成指</button>
+              <button data-secid="0.399006" aria-pressed="false">创业板指</button>
+            </div>
+          </div>
+          <div class="card-body"><div class="chart" id="chartCapTrend" style="height:220px"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>近 10 日资金拆解</h3><span class="hint">主力 = 超大单 + 大单；右侧为各档占比</span></div>
+          <div class="card-body flush"><div id="capFflowTable"></div></div>
+          <div class="tbl-scroll-hint">
+            口径：东方财富按单笔成交金额分档——<b>超大单</b> ≥ 100 万元、<b>大单</b> 20–100 万元、<b>中单</b> 4–20 万元、<b>小单</b> &lt; 4 万元。
+            「主力」= 超大单 + 大单净额，是最常被引用的资金指标；小单净流入为正通常被解读为散户接盘。
+          </div>
+        </div>
+
+        <div class="sec-title" style="margin-top:18px"><h2>板块资金流排行</h2><div class="rule"></div>
+          <div class="seg" id="segCapBoard">
+            <button data-t="2" aria-pressed="true">行业板块</button>
+            <button data-t="3" aria-pressed="false">概念板块</button>
+          </div>
+          <span class="meta" id="capBoardMeta">—</span>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <div class="card-head"><h3>主力净流入榜</h3>
+              <div class="right legend"><span><i class="sq" style="background:var(--up)"></i>净流入</span></div></div>
+            <div class="card-body flush"><div id="capBoardIn"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>主力净流出榜</h3>
+              <div class="right legend"><span><i class="sq" style="background:var(--down)"></i>净流出</span></div></div>
+            <div class="card-body flush"><div id="capBoardOut"></div></div>
+          </div>
+        </div>
+
+        <div class="sec-title" style="margin-top:18px"><h2>场外与盘后资金</h2><div class="rule"></div><span class="meta" id="capOffMeta">—</span></div>
+        <div class="risk-box" style="margin-bottom:14px">
+          A 股<b>没有「暗盘」</b>——暗盘是港股/美股的概念（新股上市前一晚的场外撮合）。A 股对应的两个口径是
+          <b>大宗交易</b>（盘后按协商价成交，折溢价反映机构态度）和 <b>盘后固定价格交易</b>（科创板/创业板 15:05–15:30，按收盘价成交）。
+          这两块资金不影响当日收盘价，但常被用来判断机构进出的真实意愿。
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head"><h3>大宗交易明细</h3><span class="hint">按成交金额排序，溢价率为正表示高于当日收盘价成交</span>
+            <div class="right"><span class="hint" id="capBlockMeta">—</span></div></div>
+          <div class="card-body flush"><div id="capBlockTable"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>盘后固定价格交易</h3><span class="hint">科创板 / 创业板 15:05–15:30，按收盘价撮合</span>
+            <div class="right"><span class="hint" id="capAfterMeta">—</span></div></div>
+          <div class="card-body flush"><div id="capAfterTable"></div></div>
+          <div class="tbl-scroll-hint">
+            统计范围：股票池 + 今日推荐榜中属于科创板（688/689）与创业板（300/301）的个股，逐笔抓取 15:00 之后的成交。
+            这个时段的成交量代表愿意按收盘价接货的资金规模，量大说明有资金愿意在场外确认价格。
+          </div>
+        </div>
+
+        <div class="sec-title" style="margin-top:18px"><h2>机构席位明细</h2><div class="rule"></div><span class="meta" id="capOrgMeta">—</span></div>
+        <div class="card">
+          <div class="card-head"><h3>机构专用席位买卖</h3><span class="hint">与上方龙虎榜同一交易日，含机构净买入占成交额比例</span></div>
+          <div class="card-body flush"><div id="capOrgTable"></div></div>
         </div>
       </section>
 
@@ -1155,10 +1255,14 @@ var EM_HOSTS = {
   ],
   his: [
     "https://push2his.eastmoney.com", "https://82.push2his.eastmoney.com",
-    "https://33.push2his.eastmoney.com", "https://7.push2his.eastmoney.com"
+    "https://33.push2his.eastmoney.com", "https://7.push2his.eastmoney.com",
+    "https://push2delay.eastmoney.com"
   ],
   ex:    ["https://push2ex.eastmoney.com", "https://push2ex2.eastmoney.com"],
-  dc:    ["https://datacenter-web.eastmoney.com", "https://datacenter.eastmoney.com"]
+  dc:    ["https://datacenter-web.eastmoney.com", "https://datacenter.eastmoney.com"],
+  /* 分钟级资金流只有 push2delay 提供（push2his 对 klt=1 返回空数组），
+     所以这组必须把 delay 排在第一位，否则每次都要先失败一遍 */
+  flow:  ["https://push2delay.eastmoney.com", "https://push2.eastmoney.com"]
 };
 var QQ_HOSTS = [
   "https://proxy.finance.qq.com/ifzqgtimg",
@@ -1170,6 +1274,19 @@ var QQ_SECTORS = {
   3: [{"c":"pt02031283","n":"昨日涨停"},{"c":"pt02003501","n":"新股与次新股"},{"c":"pt02031398","n":"昨日连板"},{"c":"pt02GN2170","n":"昨日首板"},{"c":"pt02003891","n":"芯片概念"},{"c":"pt02003723","n":"高送转"},{"c":"pt02003679","n":"超导概念"},{"c":"pt02GN2211","n":"共封装光模块(CPO）"},{"c":"pt02003640","n":"机器人概念"},{"c":"pt02003960","n":"无线充电"},{"c":"pt02003710","n":"量子通信"},{"c":"pt02003881","n":"3D玻璃"},{"c":"pt02003700","n":"充电桩"},{"c":"pt02003810","n":"工业4.0"},{"c":"pt02003666","n":"苹果概念"},{"c":"pt02003802","n":"无人驾驶"},{"c":"pt02003644","n":"特斯拉"},{"c":"pt02003900","n":"新能源车"},{"c":"pt02003554","n":"物联网"},{"c":"pt02003547","n":"黄金概念"},{"c":"pt02003680","n":"智能家居"},{"c":"pt02003690","n":"氟化工概念"},{"c":"pt02003574","n":"锂电池概念"},{"c":"pt02003682","n":"燃料电池概念"},{"c":"pt02003577","n":"核电概念"},{"c":"pt02003685","n":"举牌概念"},{"c":"pt02003714","n":"5G概念"},{"c":"pt02003703","n":"超级电容"},{"c":"pt02003581","n":"智能电网"},{"c":"pt02003579","n":"云计算"},{"c":"pt02003614","n":"食品安全"},{"c":"pt02003800","n":"人工智能"},{"c":"pt02009002","n":"波罗的海干散货指数(BDI)"},{"c":"pt02003588","n":"太阳能概念"},{"c":"pt02041334","n":"煤炭概念"},{"c":"pt02003696","n":"国产软件"},{"c":"pt02003840","n":"OLED"},{"c":"pt02101316","n":"光刻机"},{"c":"pt02003674","n":"蓝宝石"},{"c":"pt02021306","n":"华为海思概念"},{"c":"pt02003718","n":"证金持股"},{"c":"pt02003523","n":"新材料"},{"c":"pt02061271","n":"富士康概念"},{"c":"pt02003580","n":"LED概念"},{"c":"pt02003490","n":"军工"},{"c":"pt02003519","n":"稀缺资源"},{"c":"pt02003920","n":"车联网(车路协同)"},{"c":"pt02003683","n":"国企改革"},{"c":"pt02003643","n":"上海自贸区"},{"c":"pt02071380","n":"地摊经济"},{"c":"pt02100015","n":"集成电路概念"},{"c":"pt02003634","n":"大数据"},{"c":"pt02003628","n":"智慧城市"},{"c":"pt02003641","n":"智能穿戴"},{"c":"pt02003689","n":"阿里概念"},{"c":"pt02003668","n":"医疗器械概念"},{"c":"pt02GN2236","n":"光芯片"},{"c":"pt02051365","n":"有色金属概念"},{"c":"pt02003667","n":"安防概念"},{"c":"pt02003596","n":"融资融券"},{"c":"pt02003830","n":"区块链"},{"c":"pt02003492","n":"煤化工概念"},{"c":"pt02003655","n":"网络安全"},{"c":"pt02GN2145","n":"F5G"},{"c":"pt02003592","n":"铁路基建"},{"c":"pt02B20001","n":"白酒概念"},{"c":"pt02GN2190","n":"光通信"},{"c":"pt02003499","n":"AH股"},{"c":"pt02GN2334","n":"有色(锆)"},{"c":"pt02003671","n":"彩票概念"},{"c":"pt02003672","n":"上海国资改革"},{"c":"pt02011037","n":"靶材"},{"c":"pt02003629","n":"北斗导航"},{"c":"pt02003505","n":"中字头"},{"c":"pt02GN2245","n":"锗镓概念"},{"c":"pt02003637","n":"互联网金融"},{"c":"pt02003601","n":"海工装备"},{"c":"pt02003665","n":"电商概念"},{"c":"pt02003506","n":"创投"},{"c":"pt02061315","n":"磷化工"},{"c":"pt02003625","n":"通用航空"},{"c":"pt02003712","n":"一带一路"},{"c":"pt02111040","n":"智能音箱"},{"c":"pt02GN2069","n":"6G"},{"c":"pt02GN2328","n":"半导体设备概念"},{"c":"pt02GN2333","n":"超硬材料"},{"c":"pt02003578","n":"稀土永磁"},{"c":"pt02003498","n":"AB股"},{"c":"pt02003494","n":"节能环保"},{"c":"pt02003677","n":"粤港澳自贸区"},{"c":"pt02GN2124","n":"存储器"},{"c":"pt02021291","n":"华为概念"},{"c":"pt02GN2287","n":"AIPC"},{"c":"pt02003704","n":"无人机"},{"c":"pt02003597","n":"水利建设"},{"c":"pt02050012","n":"钨概念"},{"c":"pt02003801","n":"增强现实（AR）"},{"c":"pt02003617","n":"石墨烯"},{"c":"pt02GN2017","n":"液态金属"},{"c":"pt02003940","n":"网红直播"}]
 };
 var UT = "fa5fd1943c7b386f172d6893dbfba10b";
+
+/* 腾讯板块代码 -> 东方财富板块代码（BKxxxx），用于取板块资金流。
+   东方财富的板块列表接口（clist）在本网络下长期被限流，但批量报价接口
+   （ulist.np）稳定可用，所以改为按代码精确取数。 */
+var QQ_BK = {
+  "pt01801120":"BK0438","pt01801110":"BK0456","pt01801150":"BK1216","pt01801210":"BK1214","pt01801730":"BK1200","pt01801080":"BK1201","pt01801050":"BK0478","pt01801880":"BK1211","pt01801710":"BK1208","pt01801770":"BK1215","pt01801780":"BK0475","pt01801750":"BK1207","pt01801030":"BK1206","pt01801950":"BK0437","pt01801230":"BK0539","pt01801980":"BK1035","pt01801960":"BK0464","pt01801010":"BK0433","pt01801160":"BK0427","pt01801170":"BK1210","pt01801040":"BK0479","pt01801140":"BK1212","pt01801890":"BK1205","pt01801720":"BK1209","pt01801200":"BK1213","pt01801180":"BK1202","pt01801790":"BK1203","pt01801970":"BK0728","pt01801130":"BK0436","pt01801740":"BK1204","pt01801760":"BK0486",
+  "pt02031283":"BK0815","pt02031398":"BK0816","pt02003891":"BK0891","pt02003679":"BK0679","pt02GN2211":"BK1128","pt02003640":"BK1090","pt02003960":"BK0960","pt02003710":"BK0710","pt02003881":"BK0881","pt02003700":"BK0700","pt02003666":"BK0666","pt02003900":"BK0900","pt02003554":"BK0554","pt02003547":"BK0547","pt02003680":"BK0680","pt02003690":"BK0690","pt02003574":"BK0574","pt02003682":"BK0682","pt02003714":"BK0714","pt02003703":"BK0703","pt02003581":"BK0581","pt02003579":"BK0579","pt02003800":"BK0800","pt02003696":"BK0696","pt02003840":"BK0840","pt02101316":"BK0884","pt02003674":"BK0674","pt02021306":"BK1180","pt02003718":"BK0718","pt02003523":"BK0523","pt02003580":"BK0902","pt02003490":"BK0490","pt02003519":"BK0519","pt02003683":"BK0683","pt02003643":"BK0643","pt02071380":"BK0924","pt02003634":"BK0634","pt02003628":"BK0628","pt02003641":"BK0641","pt02003689":"BK0689","pt02003668":"BK0668","pt02003667":"BK0667","pt02003596":"BK0596","pt02003830":"BK0830","pt02003492":"BK0492","pt02003655":"BK0655","pt02GN2145":"BK1088","pt02003592":"BK0592","pt02B20001":"BK0896","pt02GN2190":"BK1136","pt02003499":"BK0499","pt02003671":"BK0671","pt02003505":"BK0505","pt02003637":"BK0637","pt02003601":"BK0601","pt02003665":"BK0665","pt02003506":"BK0506","pt02061315":"BK1010","pt02003625":"BK0625","pt02003712":"BK0712","pt02GN2069":"BK0964","pt02GN2328":"BK1326","pt02003578":"BK0578","pt02003498":"BK0498","pt02003494":"BK0494","pt02GN2124":"BK1137","pt02021291":"BK0854","pt02GN2287":"BK1164","pt02003704":"BK0704","pt02003597":"BK0597","pt02003801":"BK0801","pt02003617":"BK0617"
+};
+/* 常用活跃板块（行业一级 + 主流概念），资金流排行从这里取，避免枚举全部 800+ 板块 */
+var CAP_BOARDS = {
+  2: ["BK0438","BK0456","BK1216","BK1214","BK1200","BK1201","BK0478","BK1211","BK1208","BK1215","BK0475","BK1207","BK1206","BK0437","BK0539","BK1035","BK0464","BK0433","BK0427","BK1210","BK0479","BK1212","BK1205","BK1209","BK1213","BK1202","BK1203","BK0728","BK0436","BK1204","BK0486"],
+  3: ["BK0815","BK0816","BK0891","BK1128","BK1090","BK0800","BK1134","BK1036","BK0854","BK0995","BK0968","BK0574","BK0900","BK0588","BK0700","BK0490","BK0814","BK1166","BK0963","BK0629","BK1106","BK0668","BK0615","BK0896","BK0927","BK0692","BK0683","BK1139","BK0712","BK1061","BK1135","BK1104","BK0696","BK0655","BK0579","BK0922","BK1136","BK1138","BK0877","BK1037","BK0641","BK0509","BK1183","BK1115","BK1202","BK0578","BK0547","BK0450","BK0428","BK0882","BK0888","BK1146","BK1174","BK0706","BK1184","BK1100","BK1004","BK0623","BK1181","BK1158"]
+};
 
 /* ---------- 工具 ---------- */
 var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1337,8 +1454,13 @@ var Net = {
   },
   orderHosts: function (kind) {
     var hosts = (EM_HOSTS[kind] || EM_HOSTS.quote).slice();
+    var now = Date.now();
     return hosts.sort(function (a, b) {
-      return (Net.deadHosts[a] ? 1 : 0) - (Net.deadHosts[b] ? 1 : 0);
+      var da = Net.deadHosts[a] || 0, db = Net.deadHosts[b] || 0;
+      /* 失败标记 90 秒后过期：接口限流是会恢复的，不能永久拉黑 */
+      if (now - da > 90000) da = 0;
+      if (now - db > 90000) db = 0;
+      return (da ? 1 : 0) - (db ? 1 : 0);
     });
   },
   /* 依次尝试 fetch（各镜像）-> JSONP（各镜像） */
@@ -1349,7 +1471,7 @@ var Net = {
       var i, lastErr;
       for (i = 0; i < hosts.length; i++) {
         try { return await fetchJSON(hosts[i] + path, to); }
-        catch (e) { lastErr = e; Net.deadHosts[hosts[i]] = 1; }
+        catch (e) { lastErr = e; Net.deadHosts[hosts[i]] = Date.now(); }
       }
       var param = kind === "dc" ? "callback" : "cb";
       for (i = 0; i < hosts.length; i++) {
@@ -1788,7 +1910,7 @@ function marketPhase(now) {
 var VIEW_TITLES = {
   home: "市场总览", index: "大盘分析", limitup: "涨停梯队",
   sector: "热门板块", lhb: "龙虎榜分析", risk: "跌停与风险",
-  pool: "个人股票池", reco: "今日推荐榜"
+  pool: "个人股票池", reco: "今日推荐榜", capital: "资金与筹码"
 };
 var currentView = "home";
 function switchView(key, push) {
@@ -1809,6 +1931,7 @@ function switchView(key, push) {
   if (key === "risk") renderRisk();
   if (key === "pool") renderPool();
   if (key === "reco") renderReco();
+  if (key === "capital") { renderCapital(); ensureCapitalData(); }
 }
 window.addEventListener("hashchange", function () {
   var k = location.hash.replace("#", "");
@@ -1840,6 +1963,18 @@ var Data = {
   recoActive: "trend",     /* 当前选中的策略 */
   histMode: "active",      /* 推荐历史视角：active=当前策略 / base=综合 */
   diag: null,
+  cap: {
+    secid: "1.000001",
+    trend: {},          /* secid -> 分时资金流点位 */
+    flowDay: {},        /* secid -> 近 10 日五档资金流 */
+    boards: { 2: null, 3: null },
+    boardType: 2,
+    block: null,        /* 大宗交易 */
+    after: null,        /* 盘后固定价格交易 */
+    org: null,          /* 机构席位明细 */
+    boardErr: {},       /* 板块资金流失败原因，用于重试按钮 */
+    err: {}             /* 其他分区失败原因，用于把加载中换成可重试的空态 */
+  },
   errors: []
 };
 
@@ -1867,6 +2002,34 @@ var API = {
     return "/api/qt/clist/get?pn=1&pz=" + size + "&po=" + order + "&np=1&fltt=2&invt=2&fid=f3&fs=" +
       encodeURIComponent("m:90 t:" + type) +
       "&fields=f2,f3,f12,f14,f62,f104,f105,f128,f136,f140,f184&ut=" + UT;
+  },
+  /* 批量板块报价：不走 clist，规避限流。f62 主力净流入 / f66 超大单 / f184 主力净占比 */
+  boardQuotes: function (bkCodes) {
+    return "/api/qt/ulist.np/get?fltt=2&invt=2&secids=" +
+      bkCodes.map(function (c) { return "90." + c; }).join(",") +
+      "&fields=f2,f3,f12,f14,f62,f66,f69,f184,f104,f105&ut=" + UT;
+  },
+  /* 板块资金流列表：一次拿一批板块（含家数与主力净流入）。
+     po=1 按 fid 降序（净流入端），po=0 升序（净流出端）。 */
+  sectorFlowList: function (type, size, po) {
+    return "/api/qt/clist/get?pn=1&pz=" + (size || 60) + "&po=" + (po == null ? 1 : po) + "&np=1&fltt=2&invt=2&fid=f62&fs=" +
+      encodeURIComponent("m:90 t:" + type) +
+      "&fields=f2,f3,f12,f14,f62,f66,f69,f184,f104,f105&ut=" + UT;
+  },
+  /* 大盘资金流日K：含超大单/大单/中单/小单五档 */
+  fflowDay: function (secid, limit) {
+    return "/api/qt/stock/fflow/daykline/get?secid=" + secid + "&klt=101&lmt=" + limit +
+      "&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64,f65&ut=" + UT;
+  },
+  /* 大盘资金流分时 */
+  fflowMin: function (secid) {
+    return "/api/qt/stock/fflow/kline/get?secid=" + secid + "&klt=1&lmt=0" +
+      "&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56&ut=" + UT;
+  },
+  /* 逐笔成交：收盘后能看到 15:00 之后的盘后固定价格成交 */
+  details: function (secid, pos) {
+    return "/api/qt/stock/details/get?secid=" + secid +
+      "&fields1=f1,f2,f3,f4&fields2=f51,f52,f53,f54,f55&pos=" + (pos || -60) + "&ut=" + UT;
   }
 };
 
@@ -1904,6 +2067,19 @@ var DC = {
     var f = encodeURIComponent("(TRADE_DATE='" + date + "')");
     return "/api/data/v1/get?reportName=RPT_BILLBOARD_DAILYDETAILSSELL&columns=SECURITY_CODE,OPERATEDEPT_NAME,BUY,SELL,NET" +
       "&filter=" + f + "&pageNumber=1&pageSize=500&source=WEB&client=WEB";
+  },
+  /* 机构专用席位买卖明细（含净买入占成交额比例） */
+  orgSeats: function (date) {
+    var f = encodeURIComponent("(TRADE_DATE='" + date + "')");
+    return "/api/data/v1/get?reportName=RPT_ORGANIZATION_TRADE_DETAILS" +
+      "&columns=SECURITY_CODE,SECURITY_NAME_ABBR,CHANGE_RATE,BUY_AMT,SELL_AMT,NET_BUY_AMT,RATIO,ACCUM_AMOUNT,EXPLANATION" +
+      "&filter=" + f + "&pageNumber=1&pageSize=300&sortColumns=NET_BUY_AMT&sortTypes=-1&source=WEB&client=WEB";
+  },
+  /* 大宗交易明细 */
+  blockTrade: function () {
+    return "/api/data/v1/get?reportName=RPT_DATA_BLOCKTRADE" +
+      "&columns=SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,DEAL_PRICE,CLOSE_PRICE,PREMIUM_RATIO,DEAL_VOLUME,DEAL_AMT,BUYER_NAME,SELLER_NAME" +
+      "&pageNumber=1&pageSize=200&sortColumns=TRADE_DATE&sortTypes=-1&source=WEB&client=WEB";
   }
 };
 
@@ -2316,6 +2492,298 @@ async function loadPoolQuotes() {
 }
 
 /* ============================================================
+   9b. 资金与筹码（模块 08）
+   大盘资金流（分时 + 五档日K）、板块资金流排行、大宗交易、
+   盘后固定价格交易、机构席位明细。
+   板块排行改走 ulist.np 批量报价，不再依赖会被限流的 clist。
+   ============================================================ */
+function parseFflowKline(rows) {
+  return (rows || []).map(function (line) {
+    var p = line.split(",");
+    return {
+      date: p[0], main: num(p[1]), small: num(p[2]), mid: num(p[3]),
+      big: num(p[4]), super: num(p[5]),
+      mainPct: num(p[6]), smallPct: num(p[7]), midPct: num(p[8]),
+      bigPct: num(p[9]), superPct: num(p[10]),
+      close: num(p[11]), pct: num(p[12])
+    };
+  }).filter(function (r) { return r.date && r.main != null; });
+}
+
+/* 大盘资金流分时：每个点是当日累计净流入 */
+async function loadCapTrend(secid) {
+  var raw = null, lastErr = null;
+  /* 分钟级资金流只有 push2delay 提供，push2his 返回空数组 */
+  for (var attempt = 0; attempt < 3 && !raw; attempt++) {
+    try {
+      var j = await Net.em("flow", API.fflowMin(secid), 14000);
+      raw = j && j.data && j.data.klines;
+      if (!raw || !raw.length) lastErr = new Error("分时资金流为空");
+    } catch (e) { lastErr = e; }
+  }
+  if (!raw || !raw.length) throw new Error(lastErr ? lastErr.message : "分时资金流为空");
+  var pts = raw.map(function (line) {
+    var p = line.split(",");
+    var t = String(p[0] || "");
+    return { time: t.slice(11, 16) || t, main: num(p[1]), small: num(p[2]), mid: num(p[3]), big: num(p[4]), super: num(p[5]) };
+  }).filter(function (x) { return x.main != null; });
+  if (pts.length < 2) throw new Error("分时资金流点位不足");
+  Data.cap.trend[secid] = { points: pts, at: Date.now() };
+  return Data.cap.trend[secid];
+}
+
+/* 大盘资金流日K（五档） */
+async function loadCapFlowDay(secid) {
+  var j = await Net.em("his", API.fflowDay(secid, 10), 12000);
+  var raw = j && j.data && j.data.klines;
+  if (!raw || !raw.length) throw new Error("资金流日K为空");
+  var rows = parseFflowKline(raw);
+  Data.cap.flowDay[secid] = rows;
+  return rows;
+}
+
+/* 板块资金流：先试批量报价（最快），该接口被限流时退回逐板块拉资金流日K。
+   东方财富这两个接口对高频请求限制很严，所以结果按交易日缓存到本机，
+   同一天内重复刷新直接读缓存，不再打接口。 */
+function capBoardCacheKey(type) {
+  return "capBoard:" + type + ":" + (Data.tradeDate || todayStr());
+}
+
+async function loadCapBoards(type, force) {
+  var codes = CAP_BOARDS[type] || [];
+  if (!codes.length) throw new Error("板块清单缺失");
+
+  /* 当日缓存：命中直接返回，避免重复请求触发限流 */
+  if (!force) {
+    var ck = capBoardCacheKey(type);
+    var cached = Store.data.prefs && Store.data.prefs.capCache && Store.data.prefs.capCache[ck];
+    if (cached && cached.list && cached.list.length) {
+      Data.cap.boards[type] = { list: cached.list, at: cached.at, partial: !!cached.partial, mode: cached.mode || "cache", cached: true };
+      delete Data.cap.boardErr[type];
+      return Data.cap.boards[type];
+    }
+  }
+
+  var out = [], failAll = 0, mode = "";
+
+  function pushRow(code, name, pct, flow, superFlow, superRatio, mainRatio, up, down) {
+    if (flow == null || !name) return;
+    out.push({
+      code: code, name: name, pct: pct, mainFlow: flow,
+      superFlow: superFlow != null ? superFlow : null, superRatio: superRatio != null ? superRatio : null,
+      mainRatio: mainRatio != null ? mainRatio : null, up: up != null ? up : null, down: down != null ? down : null
+    });
+  }
+
+  /* 一级：板块列表接口，一次请求拿 100 个（含涨幅、涨跌家数、主力净流入）。
+     降序给净流入端，升序给净流出端，各取一次，两头都全。 */
+  try {
+    var seen = {};
+    for (var dir = 0; dir < 2; dir++) {
+      var j0 = await Net.em("quote", API.sectorFlowList(type, 60, dir ? 0 : 1), 12000);
+      var d0 = j0 && j0.data && j0.data.diff;
+      if (!d0) continue;
+      var a0 = Object.prototype.toString.call(d0) === "[object Object]" ? Object.keys(d0).map(function (k) { return d0[k]; }) : d0;
+      a0.forEach(function (x) {
+        if (!x.f12 || seen[x.f12]) return;
+        seen[x.f12] = 1;
+        pushRow(x.f12, x.f14, num(x.f3), num(x.f62), num(x.f66), num(x.f69), num(x.f184), num(x.f104), num(x.f105));
+      });
+      if (out.length && !mode) mode = "list";
+      /* 第一次成功后，第二次失败也不影响已有数据 */
+      if (dir === 0 && out.length) { await new Promise(function (r) { setTimeout(r, 400); }); }
+      else if (dir === 0 && !out.length) break;
+    }
+  } catch (e) {}
+
+  /* 二级：批量报价（按预置清单精确取，避开列表接口） */
+  if (!out.length) {
+    for (var i = 0; i < codes.length; i += 30) {
+      var part = codes.slice(i, i + 30);
+      var got = null;
+      for (var attempt = 0; attempt < 2 && !got; attempt++) {
+        try {
+          var j = await Net.em("quote", API.boardQuotes(part), 10000);
+          var d = j && j.data && j.data.diff;
+          if (d) got = Object.prototype.toString.call(d) === "[object Object]" ? Object.keys(d).map(function (k) { return d[k]; }) : d;
+        } catch (e) {}
+        if (!got && attempt < 1) await new Promise(function (r) { setTimeout(r, 800); });
+      }
+      if (!got) { failAll++; continue; }
+      got.forEach(function (x) {
+        pushRow(x.f12, x.f14, num(x.f3), num(x.f62), num(x.f66), num(x.f69), num(x.f184), num(x.f104), num(x.f105));
+      });
+    }
+    if (out.length) mode = "batch";
+  }
+
+  /* 三级：逐板块资金流日K（前两级都失败时兜底） */
+  if (!out.length) {
+    mode = "detail";
+    failAll = 0;
+    var BATCH = 4;
+    for (var b = 0; b < codes.length; b += BATCH) {
+      var slice = codes.slice(b, b + BATCH);
+      var res = await Promise.all(slice.map(function (bk) {
+        return Net.em("flow", API.fflowDay("90." + bk, 1), 9000).then(function (jj) {
+          var dd = jj && jj.data;
+          var kl = dd && dd.klines;
+          if (!kl || !kl.length) return null;
+          var p = kl[kl.length - 1].split(",");
+          /* f51 日期, f52 主力, f53 小单, f54 中单, f55 大单, f56 超大单, f62 收盘, f63 涨跌幅 */
+          return { code: bk, name: dd.name, main: num(p[1]), super: num(p[5]), close: num(p[11]), pct: num(p[12]) };
+        }).catch(function () { return null; });
+      }));
+      res.forEach(function (r) {
+        if (!r) { failAll++; return; }
+        pushRow(r.code, r.name, r.pct, r.main, r.super, null, null, null, null);
+      });
+    }
+  }
+
+  if (!out.length) throw new Error("板块资金流为空（批量与逐板块均失败，接口限流）");
+  out.sort(function (a, b) { return b.mainFlow - a.mainFlow; });
+  Data.cap.boards[type] = { list: out, at: Date.now(), partial: failAll > 0, mode: mode };
+  delete Data.cap.boardErr[type];
+
+  /* 写当日缓存（最多保留 3 天，避免 prefs 越积越大） */
+  try {
+    var P = Store.data.prefs;
+    if (!P.capCache) P.capCache = {};
+    var today = Data.tradeDate || todayStr();
+    Object.keys(P.capCache).forEach(function (k) {
+      var parts = k.split(":");
+      if (parts.length === 3 && parts[2] !== today) delete P.capCache[k];
+    });
+    P.capCache[capBoardCacheKey(type)] = { list: out, at: Date.now(), partial: failAll > 0, mode: mode };
+    Store.save();
+  } catch (e) {}
+
+  return Data.cap.boards[type];
+}
+
+/* 板块资金流失败后的手动重试（force 跳过当日缓存） */
+function retryCapBoards(type) {
+  Data.cap.boardErr[type] = null;
+  renderCapBoards(type);
+  loadCapBoards(type, true).then(function () { renderCapBoards(type); })
+    .catch(function (e) {
+      Data.cap.boardErr[type] = e.message;
+      renderCapBoards(type);
+    });
+}
+
+/* 大宗交易：取最近一个披露日，按个股汇总 */
+async function loadCapBlock() {
+  var resp = await Net.em("dc", DC.blockTrade(), 14000);
+  var rows = (resp && resp.result && resp.result.data) || [];
+  if (!rows.length) throw new Error("大宗交易为空");
+  var date = String(rows[0].TRADE_DATE || "").slice(0, 10);
+  var byCode = {};
+  rows.forEach(function (r) {
+    if (String(r.TRADE_DATE || "").slice(0, 10) !== date) return;
+    var code = String(r.SECURITY_CODE || "");
+    /* 只要沪深 A 股，剔除 ETF / REIT / 债券 */
+    if (!/^(60|68|00|30)\d{4}$/.test(code)) return;
+    var amt = num(r.DEAL_AMT);
+    if (amt == null) return;
+    var o = byCode[code];
+    if (!o) o = byCode[code] = { code: code, name: r.SECURITY_NAME_ABBR, amt: 0, vol: 0, premW: 0, premAmt: 0, n: 0, buyers: {}, sellers: {}, price: num(r.DEAL_PRICE), close: num(r.CLOSE_PRICE) };
+    o.amt += amt;
+    o.vol += num(r.DEAL_VOLUME) || 0;
+    o.n++;
+    var prem = num(r.PREMIUM_RATIO);
+    if (prem != null) { o.premW += prem * 100 * amt; o.premAmt += amt; }
+    if (r.BUYER_NAME) o.buyers[r.BUYER_NAME] = (o.buyers[r.BUYER_NAME] || 0) + amt;
+    if (r.SELLER_NAME) o.sellers[r.SELLER_NAME] = (o.sellers[r.SELLER_NAME] || 0) + amt;
+  });
+  function topOf(map) {
+    var best = "", bestV = -1;
+    Object.keys(map).forEach(function (k) { if (map[k] > bestV) { bestV = map[k]; best = k; } });
+    return best;
+  }
+  var items = Object.keys(byCode).map(function (k) {
+    var o = byCode[k];
+    return {
+      code: o.code, name: o.name, price: o.price, close: o.close,
+      premium: o.premAmt > 0 ? o.premW / o.premAmt : null,
+      vol: o.vol, amt: o.amt, n: o.n,
+      buyer: topOf(o.buyers), seller: topOf(o.sellers)
+    };
+  });
+  items.sort(function (a, b) { return b.amt - a.amt; });
+  Data.cap.block = { date: date, items: items, trades: rows.length };
+  return Data.cap.block;
+}
+
+/* 机构席位明细：与龙虎榜同一交易日 */
+async function loadCapOrg(date) {
+  var d = date || (Data.lhb && Data.lhb.date);
+  if (!d) throw new Error("缺少龙虎榜日期");
+  var resp = await Net.em("dc", DC.orgSeats(d), 14000);
+  var rows = (resp && resp.result && resp.result.data) || [];
+  if (!rows.length) throw new Error("机构席位明细为空");
+  var items = rows.map(function (r) {
+    return {
+      code: r.SECURITY_CODE, name: r.SECURITY_NAME_ABBR,
+      pct: num(r.CHANGE_RATE), buy: num(r.BUY_AMT), sell: num(r.SELL_AMT),
+      net: num(r.NET_BUY_AMT), ratio: num(r.RATIO),
+      deal: num(r.ACCUM_AMOUNT), reason: r.EXPLANATION
+    };
+  }).filter(function (r) { return r.net != null; });
+  items.sort(function (a, b) { return b.net - a.net; });
+  Data.cap.org = { date: d, items: items };
+  return Data.cap.org;
+}
+
+/* 盘后固定价格交易：从逐笔成交里筛 15:00 之后的记录 */
+async function loadCapAfter() {
+  /* 统计范围依赖推荐榜名单，而推荐榜是串行任务、可能还没跑完。
+     这里最多等 20 秒，等到之后统计范围才完整。 */
+  for (var w = 0; w < 20 && !Data.reco; w++) {
+    await new Promise(function (r) { setTimeout(r, 1000); });
+  }
+  var codes = {};
+  Store.data.pool.forEach(function (p) { if (p.code) codes[p.code] = 1; });
+  (Data.reco ? Data.reco.list : []).slice(0, 50).forEach(function (s) { if (s.code) codes[s.code] = 1; });
+  /* 只有科创板 688/689 与创业板 300/301 有盘后固定价格交易 */
+  var pool = Object.keys(codes).filter(function (c) { return /^(688|689|300|301)/.test(c); }).slice(0, 16);
+  Data.cap.afterScope = Object.keys(codes).length;
+  if (!pool.length) { Data.cap.after = { items: [], scope: 0, poolTotal: Data.cap.afterScope }; return Data.cap.after; }
+
+  var results = await Promise.all(pool.map(function (code) {
+    var secid = toSecid(code);
+    if (!secid) return Promise.resolve(null);
+    return Net.em("quote", API.details(secid, -200), 10000).then(function (j) {
+      var d = j && j.data;
+      if (!d || !d.details) return null;
+      var vol = 0, amt = 0, n = 0, lastPx = null;
+      d.details.forEach(function (line) {
+        var p = line.split(",");
+        var t = String(p[0] || "");
+        if (t < "15:00:00") return;
+        var px = num(p[1]), v = num(p[2]);
+        if (px == null || v == null) return;
+        vol += v; amt += px * v * 100; n++;
+        lastPx = px;
+      });
+      if (!n) return null;
+      return { code: code, price: lastPx, vol: vol, amt: amt, trades: n };
+    }).catch(function () { return null; });
+  }));
+
+  var items = results.filter(Boolean);
+  /* 补名称 */
+  var names = {};
+  if (Data.reco) Data.reco.list.forEach(function (s) { names[s.code] = s.name; });
+  Store.data.pool.forEach(function (p) { names[p.code] = p.name; });
+  items.forEach(function (x) { x.name = names[x.code] || ""; });
+  items.sort(function (a, b) { return b.amt - a.amt; });
+  Data.cap.after = { items: items, scope: pool.length, poolTotal: Data.cap.afterScope };
+  return Data.cap.after;
+}
+
+/* ============================================================
    10. 今日推荐榜
    候选池由少量定向请求拼成：成交额榜 / 主力净流入榜 / 涨停池 /
    龙虎榜 / 板块领涨股，再用腾讯行情批量补齐字段，最后按量化
@@ -2659,6 +3127,41 @@ function estRange(s, score) {
   var lo = Math.max(-cap, mid - half);
   var hi = Math.min(cap, mid + half);
   return { lo: lo, hi: hi, mid: (lo + hi) / 2 };
+}
+
+/* 推荐购买时间段：给下一交易日的可执行介入窗口，不是预测当日最低点。
+   依据策略类型（介入时机完全不同）+ 个股波动度（ATR）+ 是否封涨停推导。
+   每个窗口都配一条硬条件，避免只给个时间却不给触发标准。 */
+function buyWindow(s, key) {
+  var atr = s.tech && s.tech.atr14 != null ? s.tech.atr14 : null;
+  var hiVol = atr != null && atr > 6;      /* 日波动 >6%，上午容易被洗 */
+  var loVol = atr != null && atr < 2.5;    /* 日波动 <2.5%，走势温和 */
+  /* 高开容忍度按涨跌停幅度成比例：主板 3%、创业板/科创板 6%、北交所 9% */
+  var openCap = Math.round(limitBand(s.code) * 0.3);
+  var isZT = !!s.isLimitUp || key === "dragon";
+
+  if (isZT) {
+    /* 涨停股次日能否买到完全取决于开盘，越早看越好 */
+    return hiVol
+      ? { slot: "次日 09:30–09:45", cond: "只在高开 ≤" + openCap + "% 且回踩不破开盘价时轻仓，高开 >7% 或一字板不追" }
+      : { slot: "次日 09:30–09:40", cond: "竞价定方向，高开 ≤" + openCap + "% 可跟，冲高即回落则放弃" };
+  }
+  if (key === "breakout") {
+    /* 突破必须先验证有效性，所以避开开盘那十分钟的假动作 */
+    return { slot: "次日 09:40–10:20", cond: "站稳箱体上沿再进，跌回上沿以内视为假突破离场" };
+  }
+  if (key === "rebound") {
+    /* 均值回归怕下跌中继，下午比上午可靠 */
+    return hiVol
+      ? { slot: "次日 14:00–14:50", cond: "波动大，等尾盘确认不创新低再进" }
+      : { slot: "次日 13:30–14:30", cond: "下午确认止跌后介入，上午不抢反弹" };
+  }
+  if (key === "trend") {
+    if (hiVol) return { slot: "次日 13:30–14:30", cond: "波动偏大，等下午回踩 MA5/MA10 不破再进" };
+    if (loVol) return { slot: "次日 09:45–11:00", cond: "波动温和，开盘稳定后即可分批，回踩 MA5 更优" };
+    return { slot: "次日 10:00–11:00", cond: "等开盘半小时情绪释放完，回踩均线附近介入" };
+  }
+  return { slot: "次日 09:45–10:30", cond: "开盘弱势不追，等分时企稳再看" };
 }
 
 /* ============================================================
@@ -3494,11 +3997,28 @@ function bindDiagClose() {
   });
 }
 
+/* 诊断卡里的购买时间段：优先用它真正符合条件的策略口径，
+   都不符合时退回当前选中的策略，保证结果和榜单口径一致。
+   结论是「不建议」时不给时段——先说别买，再给买点时间是自相矛盾 */
+function diagWinText(s, v) {
+  if (v && v.lv === "no") return null;
+  var tech = s.tech || null;
+  if (!tech && s._bars) { try { tech = techFromKline(s._bars); } catch (e) { tech = null; } }
+  var key = null;
+  if (s.stratView && s.stratView.length) {
+    var ok = s.stratView.filter(function (x) { return x.ok; });
+    if (ok.length) key = ok[0].key;
+  }
+  if (!key) key = (s.isLimitUp ? "dragon" : (Data.recoActive || "trend"));
+  return buyWindow({ code: s.code, tech: tech, isLimitUp: !!s.isLimitUp }, key);
+}
+
 function diagCardHtml(s) {
   var v = s.verdict || verdictOf(s);
   var tg = recoTagLabel(s.tag);
   var inPool = Store.data.pool.some(function (p) { return p.code === s.code; });
   var lvTxt = { yes: "可买", maybe: "待确认", wait: "观察", no: "不建议" }[v.lv] || "";
+  var bwText = diagWinText(s, v);
 
   return '<div class="diag-item" data-lv="' + v.lv + '">' +
     '<div class="diag-row1">' +
@@ -3519,6 +4039,8 @@ function diagCardHtml(s) {
       '<span>推算 <b class="' + (s.est && s.est.mid >= 0 ? "up" : "down") + '">' + (s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—") + "</b></span>" +
     "</div>" +
     '<div class="diag-verdict ' + v.c + '"><b>' + esc(lvTxt) + "：</b>" + esc(v.why) + "</div>" +
+    (bwText ? '<div class="diag-win"><span class="k">推荐购买时间段</span><span class="v"><b>' + esc(bwText.slot) +
+      "</b> · " + esc(bwText.cond) + "</span></div>" : "") +
     (s.stratView && s.stratView.length ? '<div class="diag-strat"><span class="k">策略口径</span>' +
       '<span class="v">四套策略各自的筛股结果（不是买入建议，强推与否看上方结论）：' +
       s.stratView.map(function (x) {
@@ -3539,12 +4061,14 @@ async function addDiagToPool(code) {
   if (Store.data.pool.some(function (p) { return p.code === code; })) { toast("已在股票池中"); return; }
   var v = s.verdict || verdictOf(s);
   var est = s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—";
+  var bw = diagWinText(s, v);
   Store.data.pool.unshift({
     id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
     code: code, name: s.name,
     status: v.lv === "yes" ? "待买" : "观察",
     logic: "搜索诊断（" + s.score.toFixed(0) + " 分 · " + v.t + "）：" + s.reason.replace(/。$/, ""),
-    plan: "推算情景区间 " + est + "；" + (s.risks[0] ? "首要风险：" + s.risks[0] + "。" : "按计划分批建仓。"),
+    plan: (bw ? "购买时间段 " + bw.slot + "（" + bw.cond + "）；" : "") +
+      "推算情景区间 " + est + "；" + (s.risks[0] ? "首要风险：" + s.risks[0] + "。" : "按计划分批建仓。"),
     addedAt: Date.now(), updatedAt: Date.now()
   });
   Store.save();
@@ -3749,14 +4273,18 @@ function archiveReco(r) {
   if (!r) return;
   var h = Store.data.recoHistory;
 
-  function slimOne(list) {
+  function slimOne(list, key) {
     return (list || []).map(function (s) {
+      var bw = buyWindow(s, key);
       return {
         code: s.code, name: s.name, sector: s.sector,
         score: s.score, tag: s.tag, rank: s.rank,
         pct: s.pct, chg5: s.chg5,
         estLo: s.est ? s.est.lo : null,
         estHi: s.est ? s.est.hi : null,
+        /* 存档当时的购买时间段。时段规则会随盘后复盘调整，
+           这里存快照而不在展示时重新推导，历史才不会被新规则改写 */
+        win: bw ? [bw.slot, bw.cond] : null,
         reason: s.reason,
         risk: s.risks && s.risks.length ? s.risks[0] : "",
         /* 各因子得分（0~1）与默认权重：盘后复盘要靠它判断哪个因子真的有用 */
@@ -3781,13 +4309,13 @@ function archiveReco(r) {
       if (!b || !b.list || !b.list.length) return;
       strategies[key] = {
         key: key,
-        list: slimOne(b.list),
+        list: slimOne(b.list, key),
         fill: (prev.strategies && prev.strategies[key] && prev.strategies[key].fill) || null
       };
     });
   }
 
-  var baseList = haveBoards ? slimOne((r.boards.base || {}).list) : slimOne(r.list);
+  var baseList = haveBoards ? slimOne((r.boards.base || {}).list, "base") : slimOne(r.list, "base");
   if (!baseList.length && !Object.keys(strategies).length) return;
 
   h[date] = {
@@ -3967,17 +4495,41 @@ async function refreshAll(silent) {
     { key: "trend", run: function () { return loadTrend(Data.klineSecid); } },
     { key: "fflow", run: function () { return loadFflow(Data.klineSecid, 10).then(function (r) { Data.fflow = r; }); } },
     { key: "pool", run: function () { return loadPoolQuotes(); } },
+    { key: "capTrend", run: function () { return loadCapTrend(Data.cap.secid); }, lazy: true },
+    { key: "capDay", run: function () {
+        return Promise.all([
+          loadCapFlowDay(Data.cap.secid),
+          loadCapFlowDay("0.399001").catch(function () { return null; })
+        ]);
+      }, lazy: true },
+    { key: "capBlock", run: function () { return loadCapBlock(); }, lazy: true },
+    /* 板块批量报价与推荐榜抢同一个主机，放到串行组；
+       概念板块共 60 个，两次逐板块请求会明显拖慢刷新，改为点开时才加载 */
+    { key: "capBoard", run: function () { return loadCapBoards(2); }, after: true, lazy: true },
     /* 推荐榜依赖涨停池 / 板块 / 龙虎榜，放在最后串行执行 */
     { key: "reco", run: function () { return loadReco(); }, after: true },
     /* 历史回填依赖当日行情已就绪，放在推荐榜之后 */
-    { key: "recoHist", run: function () { return refreshRecoHistory(); }, after: true }
+    { key: "recoHist", run: function () { return refreshRecoHistory(); }, after: true },
+    /* 机构席位依赖龙虎榜日期；盘后交易依赖推荐榜名单 */
+    { key: "capOrg", run: function () { return loadCapOrg(); }, after: true },
+    { key: "capAfter", run: function () { return loadCapAfter(); }, after: true }
   ];
 
   var labels = {
     quote: "指数行情", dist: "涨跌分布", zt: "涨停池", zb: "炸板池", dt: "跌停池",
     sector: "行业板块", sectorC: "概念板块", lhb: "龙虎榜", kline: "日K线",
-    trend: "分时", fflow: "资金流", pool: "股票池行情", reco: "今日推荐榜", recoHist: "推荐历史回填"
+    trend: "分时", fflow: "资金流", pool: "股票池行情", reco: "今日推荐榜", recoHist: "推荐历史回填",
+    capTrend: "大盘资金流分时", capDay: "大盘资金流日K", capBoard: "板块资金流",
+    capBlock: "大宗交易", capOrg: "机构席位", capAfter: "盘后固定价交易"
   };
+  /* lazy 任务：只在打开「资金与筹码」时才跑，不拖慢整体刷新，也不争抢接口配额 */
+  var deferred = [];
+  tasks = tasks.filter(function (t) {
+    if (!t.lazy) return true;
+    deferred.push(t);
+    Sources.set(t.key, labels[t.key], "warn", "打开「资金与筹码」时加载");
+    return false;
+  });
   tasks.forEach(function (t) { Sources.set(t.key, labels[t.key], "busy"); });
 
   function runTask(t) {
@@ -3995,6 +4547,13 @@ async function refreshAll(silent) {
     }).catch(function (e) {
       Sources.set(t.key, labels[t.key], "err", e.message);
       Data.errors.push(labels[t.key] + "：" + e.message);
+      if (t.key === "capBoard") Data.cap.boardErr[2] = e.message;
+      if (t.key === "capBoardC") Data.cap.boardErr[3] = e.message;
+      if (t.key === "capTrend") Data.cap.err.trend = e.message;
+      if (t.key === "capDay") Data.cap.err.day = e.message;
+      if (t.key === "capBlock") Data.cap.err.block = e.message;
+      if (t.key === "capAfter") Data.cap.err.after = e.message;
+      if (t.key === "capOrg") Data.cap.err.org = e.message;
       return { key: t.key, ok: false, msg: e.message };
     });
   }
@@ -4016,6 +4575,48 @@ async function refreshAll(silent) {
   if (!silent) {
     if (okCount === tasks.length) toast("数据已更新（" + settled.length + " 个数据源）");
     else toast("已更新 " + okCount + "/" + settled.length + " 个数据源，失败项见左侧状态");
+  }
+
+  /* 当前正停在资金模块时，回头补跑被延迟的那些任务 */
+  if (currentView === "capital" && deferred.length) ensureCapitalData();
+}
+
+/* 打开「资金与筹码」时按需补齐还没拿到的数据。
+   逐个串行执行，避免同时打满接口触发限流。 */
+var capLoading = false;
+async function ensureCapitalData() {
+  if (capLoading) return;
+  var todo = [];
+  if (!Data.cap.trend[Data.cap.secid]) todo.push("trend");
+  if (!Data.cap.flowDay[Data.cap.secid]) todo.push("day");
+  if (!Data.cap.block) todo.push("block");
+  if (!Data.cap.boards[2]) todo.push("board2");
+  if (!Data.cap.after) todo.push("after");
+  if (!Data.cap.org) todo.push("org");
+  if (!todo.length) return;
+
+  capLoading = true;
+  try {
+    for (var i = 0; i < todo.length; i++) {
+      var k = todo[i];
+      try {
+        if (k === "trend") await loadCapTrend(Data.cap.secid);
+        else if (k === "day") await loadCapFlowDay(Data.cap.secid);
+        else if (k === "block") await loadCapBlock();
+        else if (k === "board2") await loadCapBoards(2);
+        else if (k === "after") await loadCapAfter();
+        else if (k === "org") await loadCapOrg();
+        if (k === "board2") delete Data.cap.boardErr[2];
+        else delete Data.cap.err[k];
+      } catch (e) {
+        if (k === "board2") Data.cap.boardErr[2] = e.message;
+        else Data.cap.err[k] = e.message;
+      }
+      renderCapital();
+    }
+  } finally {
+    capLoading = false;
+    renderCapital();
   }
 }
 
@@ -5470,6 +6071,306 @@ function renderPool() {
   });
 }
 
+/* ---------- 08 资金与筹码 ---------- */
+/* 主力净流入分时：累计曲线 + 零轴，涨为红、跌为绿 */
+function renderCapTrend(host, data, name) {
+  if (!host) return;
+  if (!data || !data.points || data.points.length < 2) { emptyState(host, "暂无分时资金流", "该指数今日资金流数据尚未放出"); return; }
+  var H = 220, PAD = { l: 52, r: 10, t: 12, b: 24 };
+  var f = chartFrame(host, H, PAD);
+  var W = f.w, g = f.svg;
+  var plotW = W - PAD.l - PAD.r, plotH = H - PAD.t - PAD.b;
+  var pts = data.points;
+  var vals = pts.map(function (p) { return p.main / 1e8; });
+  var lo = Math.min.apply(null, vals.concat([0]));
+  var hi = Math.max.apply(null, vals.concat([0]));
+  var span = Math.max(hi - lo, 0.5);
+  var pad = span * 0.12;
+  lo -= pad; hi += pad;
+  function X(i) { return PAD.l + plotW * i / Math.max(1, pts.length - 1); }
+  function Y(v) { return PAD.t + plotH * (1 - (v - lo) / (hi - lo)); }
+
+  /* 网格 */
+  [0, 0.25, 0.5, 0.75, 1].forEach(function (t) {
+    var v = lo + (hi - lo) * t;
+    var y = Y(v);
+    g.appendChild(svgEl("line", { x1: PAD.l, x2: W - PAD.r, y1: y, y2: y, stroke: v === 0 ? "#c2bcae" : "#eeece6", "stroke-width": 1 }));
+    var tx = svgEl("text", { x: PAD.l - 6, y: y + 3.5, "text-anchor": "end", "font-size": 9.5, fill: "#8b8e93", "font-family": "var(--mono)" });
+    tx.textContent = v.toFixed(1) + "亿";
+    g.appendChild(tx);
+  });
+
+  /* 面积 + 折线 */
+  var zeroY = Y(0);
+  var linePts = pts.map(function (p, i) { return X(i) + "," + Y(p.main / 1e8); }).join(" ");
+  var areaPts = PAD.l + "," + zeroY + " " + linePts + " " + X(pts.length - 1) + "," + zeroY;
+  var lastV = vals[vals.length - 1];
+  var col = lastV >= 0 ? "#b23b31" : "#2c7757";
+  g.appendChild(svgEl("polygon", { points: areaPts, fill: col, "fill-opacity": "0.10" }));
+  g.appendChild(svgEl("polyline", { points: linePts, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round" }));
+
+  /* 时间刻度 */
+  [0, Math.floor(pts.length / 2), pts.length - 1].forEach(function (i) {
+    var t = svgEl("text", { x: X(i), y: H - 6, "text-anchor": i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle", "font-size": 9.5, fill: "#8b8e93", "font-family": "var(--mono)" });
+    t.textContent = pts[i].time;
+    g.appendChild(t);
+  });
+
+  /* 悬停 */
+  var hover = svgEl("line", { x1: 0, x2: 0, y1: PAD.t, y2: PAD.t + plotH, stroke: "#a8a29a", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0 });
+  g.appendChild(hover);
+  var dot = svgEl("circle", { r: 3.2, fill: col, stroke: "#fff", "stroke-width": 1.5, opacity: 0 });
+  g.appendChild(dot);
+  var hit = svgEl("rect", { x: PAD.l, y: PAD.t, width: plotW, height: plotH, fill: "transparent" });
+  hit.addEventListener("mousemove", function (e) {
+    var box = g.getBoundingClientRect();
+    var rx = e.clientX - box.left;
+    var i = Math.round((rx - PAD.l) / (plotW / Math.max(1, pts.length - 1)));
+    i = Math.max(0, Math.min(pts.length - 1, i));
+    var p = pts[i];
+    hover.setAttribute("x1", X(i)); hover.setAttribute("x2", X(i)); hover.setAttribute("opacity", 1);
+    dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(p.main / 1e8)); dot.setAttribute("opacity", 1);
+    TIP.show('<div class="tt-head">' + esc(p.time) + '</div>' +
+      '<div class="tt-row"><span>主力净流入</span><span>' + fmtAmt(p.main) + "</span></div>" +
+      '<div class="tt-row"><span>超大单</span><span>' + fmtAmt(p.super) + "</span></div>" +
+      '<div class="tt-row"><span>大单</span><span>' + fmtAmt(p.big) + "</span></div>" +
+      '<div class="tt-row"><span>中单</span><span>' + fmtAmt(p.mid) + "</span></div>" +
+      '<div class="tt-row"><span>小单</span><span>' + fmtAmt(p.small) + "</span></div>", e.clientX, e.clientY);
+  });
+  hit.addEventListener("mouseleave", function () {
+    hover.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); TIP.hide();
+  });
+  g.appendChild(hit);
+}
+
+/* 五档资金流表 */
+function renderCapFflow(rows, err) {
+  var host = $("#capFflowTable");
+  if (!rows || !rows.length) {
+    if (err) { emptyState(host, "资金流日K暂不可用", err, { label: "重试", onClick: function () { retryCapDay(Data.cap.secid); } }); return; }
+    loadingRows(host, 8, 6); return;
+  }
+  var sorted = rows.slice().reverse();
+  var maxAbs = Math.max.apply(null, sorted.map(function (r) { return Math.abs(r.main / 1e8); }).concat([0.01]));
+  var html = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+    "<th>日期</th><th class=\"r\">收盘</th><th class=\"r\">涨跌幅</th><th class=\"r\">主力净流入</th>" +
+    "<th class=\"r\">超大单</th><th class=\"r\">大单</th><th class=\"r\">中单</th><th class=\"r\">小单</th><th class=\"c\">主力占比</th>" +
+    "</tr></thead><tbody>";
+  sorted.forEach(function (r) {
+    html += "<tr><td class='code'>" + esc(r.date) + "</td>" +
+      "<td class='r num'>" + fmtPrice(r.close) + "</td>" +
+      "<td class='r " + signCls(r.pct) + "'>" + fmtPct(r.pct) + "</td>" +
+      "<td class='r " + signCls(r.main) + "' style='font-weight:600'>" + fmtAmt(r.main) + "</td>" +
+      "<td class='r " + signCls(r.super) + "'>" + fmtAmt(r.super) + "</td>" +
+      "<td class='r " + signCls(r.big) + "'>" + fmtAmt(r.big) + "</td>" +
+      "<td class='r " + signCls(r.mid) + "'>" + fmtAmt(r.mid) + "</td>" +
+      "<td class='r " + signCls(r.small) + "'>" + fmtAmt(r.small) + "</td>" +
+      "<td class='c'><div class='cap-bar'><span class='track'><span class='fill " + (r.main >= 0 ? "p" : "n") + "' style='width:" +
+        Math.max(3, Math.abs(r.main / 1e8) / maxAbs * 100) + "%'></span></span>" +
+        "<span class='tiny num " + signCls(r.main) + "' style='min-width:44px;text-align:right'>" +
+        (r.mainPct != null ? r.mainPct.toFixed(2) + "%" : "—") + "</span></div></td></tr>";
+  });
+  host.innerHTML = html + "</tbody></table></div>";
+}
+
+/* 板块资金流榜（流入 / 流出各一张） */
+function renderCapBoards(type) {
+  var d = Data.cap.boards[type];
+  var meta = $("#capBoardMeta");
+  var hostIn = $("#capBoardIn"), hostOut = $("#capBoardOut");
+  if (!d) {
+    var em = Data.cap.boardErr && Data.cap.boardErr[type];
+    if (em) {
+      emptyState(hostIn, "板块资金流暂时取不到", em, { label: "重试", onClick: function () { retryCapBoards(type); } });
+      if (hostOut) hostOut.innerHTML = "";
+      if (meta) meta.textContent = "接口限流，稍后重试";
+      return;
+    }
+    if (type === 3) {
+      /* 概念板块不在刷新时预加载，按需点开，避免拖慢整体刷新 */
+      emptyState(hostIn, "概念板块资金流尚未加载", "共 " + (CAP_BOARDS[3] || []).length + " 个主流概念，首次加载约 10–20 秒（之后当日缓存）",
+        { label: "加载概念资金流", onClick: function () { retryCapBoards(3); } });
+      if (hostOut) hostOut.innerHTML = "";
+      if (meta) meta.textContent = "未加载";
+      return;
+    }
+    loadingRows(hostIn, 6, 4); loadingRows(hostOut, 6, 4);
+    if (meta) meta.textContent = "加载中";
+    return;
+  }
+  if (meta) meta.textContent = (type === 2 ? "行业" : "概念") + "板块 · 监测 " + d.list.length +
+    " 个 · 其中 " + d.list.filter(function (s) { return s.mainFlow > 0; }).length + " 个净流入" +
+    (d.mode === "detail" ? " · 逐板块口径" : d.mode === "list" ? " · 列表口径" : "") +
+    (d.partial ? "（部分板块限流未取到）" : "");
+  var maxAbs = Math.max.apply(null, d.list.map(function (s) { return Math.abs(s.mainFlow); }).concat([1]));
+  function table(rows, dir) {
+    if (!rows.length) return '<div class="tbl-empty">暂无数据</div>';
+    var html = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      "<th>板块</th><th class=\"r\">涨幅</th><th class=\"r\">主力净流入</th><th class=\"c\">规模</th><th class=\"r\">涨/跌家数</th>" +
+      "</tr></thead><tbody>";
+    rows.forEach(function (s) {
+      var w = Math.max(3, Math.abs(s.mainFlow) / maxAbs * 100);
+      html += "<tr><td class='name'>" + esc(s.name) + "</td>" +
+        "<td class='r " + signCls(s.pct) + "'>" + fmtPct(s.pct) + "</td>" +
+        "<td class='r " + signCls(s.mainFlow) + "' style='font-weight:600'>" + fmtAmt(s.mainFlow) + "</td>" +
+        "<td class='c'><div class='cap-bar'><span class='track'><span class='fill " + (dir > 0 ? "p" : "n") +
+          "' style='width:" + w + "%'></span></span></div></td>" +
+        "<td class='r dim tiny'>" + (s.up != null ? s.up : "—") + " / " + (s.down != null ? s.down : "—") + "</td></tr>";
+    });
+    return html + "</tbody></table></div>";
+  }
+  var inRows = d.list.filter(function (s) { return s.mainFlow > 0; }).slice(0, 10);
+  var outRows = d.list.filter(function (s) { return s.mainFlow <= 0; }).slice().reverse().slice(0, 10);
+  hostIn.innerHTML = table(inRows, 1);
+  hostOut.innerHTML = table(outRows, -1);
+}
+
+/* 大宗交易 */
+function renderCapBlock() {
+  var host = $("#capBlockTable");
+  var meta = $("#capBlockMeta");
+  var d = Data.cap.block;
+  if (!d) {
+    if (Data.cap.err.block) { emptyState(host, "大宗交易暂不可用", Data.cap.err.block); if (meta) meta.textContent = "取数失败"; return; }
+    loadingRows(host, 6, 6); if (meta) meta.textContent = "加载中"; return;
+  }
+  if (!d.items.length) { host.innerHTML = '<div class="tbl-empty">最近披露日无大宗交易记录</div>'; return; }
+  var totalAmt = d.items.reduce(function (a, b) { return a + (b.amt || 0); }, 0);
+  var premN = d.items.filter(function (r) { return r.premium != null && r.premium > 0; }).length;
+  var discN = d.items.filter(function (r) { return r.premium != null && r.premium < 0; }).length;
+  if (meta) meta.textContent = d.date + " · " + d.items.length + " 只 / " + (d.trades || d.items.length) + " 笔 · 合计 " +
+    fmtAmt(totalAmt) + (premN + discN ? " · 溢价 " + premN + " 只 / 折价 " + discN + " 只" : "");
+
+  var html = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+    "<th>股票</th><th class=\"r\">成交价</th><th class=\"r\">收盘价</th><th class=\"r\">溢价率</th>" +
+    "<th class=\"r\">成交额</th><th class=\"r\">笔数</th><th>主要买方</th><th>主要卖方</th>" +
+    "</tr></thead><tbody>";
+  d.items.slice(0, 30).forEach(function (r) {
+    var isOrg = /机构/.test(r.buyer || "");
+    html += "<tr><td><span class='name'>" + esc(r.name) + "</span> <span class='code'>" + esc(r.code) + "</span></td>" +
+      "<td class='r num'>" + fmtPrice(r.price) + "</td>" +
+      "<td class='r num dim'>" + fmtPrice(r.close) + "</td>" +
+      "<td class='r " + signCls(r.premium) + "'>" + (r.premium != null ? fmtPct(r.premium) : "—") + "</td>" +
+      "<td class='r' style='font-weight:600'>" + fmtAmt(r.amt) + "</td>" +
+      "<td class='r dim'>" + r.n + "</td>" +
+      "<td class='dim'>" + (isOrg ? "<span class='tag slate'>" + esc(r.buyer) + "</span>" : esc(r.buyer || "—")) + "</td>" +
+      "<td class='dim'>" + esc(r.seller || "—") + "</td></tr>";
+  });
+  host.innerHTML = html + "</tbody></table></div>";
+}
+
+/* 盘后固定价格交易 */
+function renderCapAfter() {
+  var host = $("#capAfterTable");
+  var meta = $("#capAfterMeta");
+  var d = Data.cap.after;
+  if (!d) {
+    if (Data.cap.err.after) { emptyState(host, "盘后固定价交易暂不可用", Data.cap.err.after); if (meta) meta.textContent = "取数失败"; return; }
+    loadingRows(host, 3, 4); if (meta) meta.textContent = "加载中"; return;
+  }
+  if (!d.scope) {
+    host.innerHTML = '<div class="tbl-empty">股票池与今日推荐榜中没有科创板 / 创业板个股（共核对 ' +
+      (d.poolTotal || 0) + " 只），无需统计</div>";
+    if (meta) meta.textContent = "无适用范围";
+    return;
+  }
+  if (!d.items.length) {
+    host.innerHTML = '<div class="tbl-empty">核对的 ' + d.scope + ' 只科创 / 创业板个股今日没有盘后固定价格成交</div>';
+    if (meta) meta.textContent = "核对 " + d.scope + " 只 · 无成交";
+    return;
+  }
+  var totalAmt = d.items.reduce(function (a, b) { return a + (b.amt || 0); }, 0);
+  if (meta) meta.textContent = "核对 " + d.scope + " 只 · " + d.items.length + " 只有成交 · 合计 " + fmtAmt(totalAmt);
+  var maxAmt = Math.max.apply(null, d.items.map(function (x) { return x.amt; }).concat([1]));
+  var html = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+    "<th>股票</th><th class=\"r\">成交价</th><th class=\"r\">盘后成交量(股)</th><th class=\"r\">盘后成交额</th><th class=\"c\">规模</th>" +
+    "</tr></thead><tbody>";
+  d.items.forEach(function (r) {
+    html += "<tr><td><span class='name'>" + esc(r.name || "") + "</span> <span class='code'>" + esc(r.code) + "</span></td>" +
+      "<td class='r num'>" + fmtPrice(r.price) + "</td>" +
+      "<td class='r num'>" + fmtNum(r.vol) + "</td>" +
+      "<td class='r' style='font-weight:600'>" + fmtAmt(r.amt) + "</td>" +
+      "<td class='c'><div class='cap-bar'><span class='track'><span class='fill p' style='width:" +
+        Math.max(3, r.amt / maxAmt * 100) + "%'></span></span></div></td></tr>";
+  });
+  host.innerHTML = html + "</tbody></table></div>";
+}
+
+/* 机构席位明细 */
+function renderCapOrg() {
+  var host = $("#capOrgTable");
+  var meta = $("#capOrgMeta");
+  var d = Data.cap.org;
+  if (!d) {
+    if (Data.cap.err.org) { emptyState(host, "机构席位明细暂不可用", Data.cap.err.org); if (meta) meta.textContent = "取数失败"; return; }
+    loadingRows(host, 6, 5); if (meta) meta.textContent = "加载中"; return;
+  }
+  if (!d.items.length) { host.innerHTML = '<div class="tbl-empty">该交易日无机构专用席位数据</div>'; return; }
+  var netIn = d.items.filter(function (r) { return r.net > 0; }).length;
+  var total = d.items.reduce(function (a, b) { return a + (b.net || 0); }, 0);
+  if (meta) meta.textContent = d.date + " · " + d.items.length + " 条 · " + netIn + " 条机构净买入 · 合计 " + fmtAmt(total);
+
+  var html = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+    "<th>股票</th><th class=\"r\">涨跌幅</th><th class=\"r\">机构买入</th><th class=\"r\">机构卖出</th>" +
+    "<th class=\"r\">机构净买入</th><th class=\"r\">占成交额</th><th>上榜原因</th>" +
+    "</tr></thead><tbody>";
+  d.items.slice(0, 40).forEach(function (r) {
+    html += "<tr><td><span class='name'>" + esc(r.name) + "</span> <span class='code'>" + esc(r.code) + "</span></td>" +
+      "<td class='r " + signCls(r.pct) + "'>" + fmtPct(r.pct) + "</td>" +
+      "<td class='r dim'>" + fmtAmt(r.buy) + "</td>" +
+      "<td class='r dim'>" + fmtAmt(r.sell) + "</td>" +
+      "<td class='r " + signCls(r.net) + "' style='font-weight:600'>" + fmtAmt(r.net) + "</td>" +
+      "<td class='r " + signCls(r.ratio) + "'>" + (r.ratio != null ? r.ratio.toFixed(2) + "%" : "—") + "</td>" +
+      "<td class='wrap dim'>" + esc(r.reason || "—") + "</td></tr>";
+  });
+  host.innerHTML = html + "</tbody></table></div>";
+}
+
+function renderCapital() {
+  var secid = Data.cap.secid;
+  var names = { "1.000001": "上证指数", "0.399001": "深证成指", "0.399006": "创业板指" };
+  var tr = Data.cap.trend[secid];
+  var dayRows = Data.cap.flowDay[secid];
+
+  var fm = $("#capFlowMeta");
+  if (fm) {
+    fm.textContent = Data.tradeDate + " · " + (names[secid] || "") +
+      (dayRows && dayRows.length ? " · 今日主力 " + fmtAmt(dayRows[dayRows.length - 1].main)
+        : Data.cap.err.trend ? " · 分时资金流暂不可用" : " · 加载中");
+  }
+  if (Data.cap.err.trend && (!tr || !tr.points || tr.points.length < 2)) {
+    emptyState($("#chartCapTrend"), "分时资金流暂不可用", Data.cap.err.trend, { label: "重试", onClick: function () { retryCapTrend(secid); } });
+  } else {
+    renderCapTrend($("#chartCapTrend"), tr, names[secid]);
+  }
+  renderCapFflow(dayRows, Data.cap.err.day);
+
+  renderCapBoards(Data.cap.boardType);
+  renderCapBlock();
+  renderCapAfter();
+  renderCapOrg();
+}
+
+/* 分时资金流手动重试 */
+function retryCapTrend(secid) {
+  Data.cap.err.trend = null;
+  emptyState($("#chartCapTrend"), "正在重新拉取…", "分时资金流数据量较大，需 1–3 秒");
+  loadCapTrend(secid).then(renderCapital).catch(function (e) {
+    Data.cap.err.trend = e.message;
+    renderCapital();
+  });
+}
+
+/* 资金流日K手动重试 */
+function retryCapDay(secid) {
+  Data.cap.err.day = null;
+  loadingRows($("#capFflowTable"), 8, 6);
+  loadCapFlowDay(secid).then(renderCapital).catch(function (e) {
+    Data.cap.err.day = e.message;
+    renderCapital();
+  });
+}
+
 /* ---------- 07 今日推荐榜 ---------- */
 function recoTagLabel(tag) {
   if (tag === "strong") return { t: "强推", c: "red" };
@@ -5983,7 +6884,7 @@ function recoEstText(s) {
 }
 
 /* 推荐榜自动分析：供页面与导出的文本共用 */
-function recoAnalysis(r) {
+function recoAnalysis(r, stratKey) {
   var S = [];
   if (!r || !r.list || !r.list.length) {
     return ["候选池为空，可能是行情接口被限流，请稍后点「刷新数据」重试。"];
@@ -6029,7 +6930,27 @@ function recoAnalysis(r) {
   S.push("操作提示：" + (tags.strong >= 3
     ? "强推标的数量充足，可按评分从高到低分 2~3 批建仓，单只仓位不超过总资金的 20%。"
     : "强推标的稀缺，说明当日缺少一致性主线，建议降低仓位或以观察为主。") +
-    "买点优先等回踩 5 日均线不破，跌破当日最低价收盘即视为逻辑失效。");
+    "买点按「推荐购买时间段」那列执行，别在窗口之外硬买；跌破当日最低价收盘即视为逻辑失效。");
+
+  /* 购买时间段分布：让用户看出这批票应该集中在哪个时段下手 */
+  var winBuckets = { open: 0, am: 0, pm: 0, late: 0 };
+  L.forEach(function (s) {
+    var w = buyWindow(s, stratKey || "base");
+    var t = w.slot;
+    if (/09:3/.test(t)) winBuckets.open++;
+    else if (/1[01]:/.test(t) || /09:4|09:5/.test(t)) winBuckets.am++;
+    else if (/13:|14:[0-3]/.test(t)) winBuckets.pm++;
+    else winBuckets.late++;
+  });
+  var winDesc = [];
+  if (winBuckets.open) winDesc.push("开盘 30 分钟内 " + winBuckets.open + " 只");
+  if (winBuckets.am) winDesc.push("上午盘中 " + winBuckets.am + " 只");
+  if (winBuckets.pm) winDesc.push("下午盘中 " + winBuckets.pm + " 只");
+  if (winBuckets.late) winDesc.push("尾盘 " + winBuckets.late + " 只");
+  S.push("购买时段分布：" + winDesc.join("、") + "。" +
+    (winBuckets.open >= L.length * 0.4 ? "过半标的要在开盘阶段决断，次日 9:25 竞价必须盯盘，来不及看就主动放弃。" :
+     winBuckets.pm + winBuckets.late >= L.length * 0.4 ? "多数标的可以等下午确认，上午不必急着下手，可减少被洗的概率。" :
+     "时段分布较均匀，按每只票自己那一行的时间和条件执行即可。"));
 
   S.push("使用方法：榜单是筛选起点，重点看「推荐原因」里的资金与板块逻辑是否成立，再结合「风险点」决定是否加入自选；预计涨幅只是情景区间，不代表承诺收益。");
   return S;
@@ -6080,6 +7001,7 @@ function renderReco() {
     var miss5 = list.filter(function (s) { return s.chg5 == null; }).length;
     if (miss5) notes.push("有 " + miss5 + " 只未能取到近一周涨幅，该列显示「—」。");
     $("#recoNotice").innerHTML = '<div class="risk-box"><b>说明：</b>榜单由当日公开行情按量化规则自动打分生成，<b>不构成投资建议</b>。当前提供 <b>5 套独立策略</b>，各有各的入选条件与打分逻辑；每个策略每天独立存档、次日独立回填真实涨跌。「预计涨幅」为推算的<b>情景区间</b>，不是预测值。' +
+      '<br><b>推荐购买时间段：</b>回答的是「<b>下一交易日什么时间下手</b>」，由策略类型（涨停/突破/反弹/趋势的介入时机完全不同）+ 个股波动度（ATR14）+ 是否封涨停推导，<b>不是预测当日最低点</b>。每个时间段都配了一条硬条件（高开容忍上限、回踩不破均线、站稳箱体上沿等），条件不成立就不该买——只给时间不给条件等于没说。' +
       (notes.length ? "<br><b>本轮降级：</b>" + esc(notes.join(" ")) : "") + "</div>";
   })();
 
@@ -6111,7 +7033,7 @@ function renderReco() {
       '<div class="ov-note">平均推算涨幅 ' + fmtPct(avgEst, 2) + "</div></div>";
 
   /* 自动分析 */
-  anaLine("#anaReco", recoAnalysis({ list: list, poolSize: r.poolSize }).map(function (t) { return esc(t); }).join("<br>"));
+  anaLine("#anaReco", recoAnalysis({ list: list, poolSize: r.poolSize }, key).map(function (t) { return esc(t); }).join("<br>"));
 
   /* 表格 */
   var items = list.slice();
@@ -6135,12 +7057,13 @@ function renderReco() {
 
   var html = '<div class="tbl-wrap"><table class="tbl tbl-reco"><thead><tr>' +
     "<th>#</th><th>所属板块</th><th>股票代码</th><th>股票名称</th>" +
-    '<th class="r">预计涨幅</th><th class="c">当日涨跌</th><th>推荐原因</th><th>风险点</th>' +
+    '<th class="r">预计涨幅</th><th class="c">推荐购买时间段</th><th class="c">当日涨跌</th><th>推荐原因</th><th>风险点</th>' +
     '<th class="r">近一周涨跌</th><th class="c">操作</th></tr></thead><tbody>';
   items.forEach(function (s) {
     var tg = recoTagLabel(s.tag);
     var scoreCls = s.score >= 75 ? "hi" : s.score >= 55 ? "mid" : "";
     var added = inPool[s.code];
+    var bw = buyWindow(s, key);
     html += "<tr>" +
       "<td class='dim'>" + s.rank + "</td>" +
       "<td><span class='tag line'>" + esc(s.sector || "—") + "</span></td>" +
@@ -6148,6 +7071,7 @@ function renderReco() {
       "<td><span class='name'>" + esc(s.name) + "</span> <span class='tag " + tg.c + "'>" + tg.t + "</span> " +
         "<span class='score-pill " + scoreCls + "' title='策略评分（已扣风险分）'>" + s.score.toFixed(0) + "</span></td>" +
       "<td class='r'>" + recoEstText(s) + "</td>" +
+      "<td class='c'><div class='rec-win'><b>" + esc(bw.slot) + "</b><span>" + esc(bw.cond) + "</span></div></td>" +
       "<td class='c'><span class='rec-rank " + signCls(s.pct) + "'>" + fmtPct(s.pct) + "</span></td>" +
       "<td><div class='rec-why'>" + esc(s.reason) + "</div></td>" +
       "<td><div class='rec-risk'>" + (s.risks.length ? esc(s.risks.join("；")) + "。" : '<span class="dim">暂未识别到显著风险</span>') + "</div></td>" +
@@ -6285,6 +7209,20 @@ function factorLabel(k) {
 }
 
 /* ---------- 推荐历史：前一交易日 TOP50 + 次日真实涨跌 ---------- */
+/* 历史表里的「购买时间段」：优先用存档快照，
+   老存档没有 win 字段时用存档里的 atr + 策略类型重新推导一次（仅作兼容，标注为推算） */
+function histWinCell(s, viewKey) {
+  var slot, cond, approx = false;
+  if (s.win && s.win[0]) {
+    slot = s.win[0]; cond = s.win[1] || "";
+  } else {
+    var bw = buyWindow({ code: s.code, tech: { atr14: s.atr }, isLimitUp: false }, viewKey);
+    slot = bw.slot; cond = bw.cond; approx = true;
+  }
+  return "<div class='rec-win'><b>" + esc(slot) + "</b><span>" + esc(cond) +
+    (approx ? "<br>（旧存档按波动度推算）" : "") + "</span></div>";
+}
+
 function renderRecoHistory() {
   var host = $("#recoHistTable");
   if (!host) return;
@@ -6360,7 +7298,7 @@ function renderRecoHistory() {
   var html = '<div class="tbl-wrap"><table class="tbl tbl-hist"><thead><tr>' +
     "<th>当时排名</th><th>所属板块</th><th>股票代码</th><th>股票名称</th>" +
     '<th class="r">当时评分</th><th class="r">存档日涨跌</th><th class="r">预计涨幅（当时）</th>' +
-    '<th class="r">次日实际涨跌</th><th class="c">是否兑现</th></tr></thead><tbody>';
+    '<th class="c">购买时间段（当时）</th><th class="r">次日实际涨跌</th><th class="c">是否兑现</th></tr></thead><tbody>';
   items.forEach(function (s) {
     var tg = recoTagLabel(s.tag);
     var nx = s._next;
@@ -6383,6 +7321,7 @@ function renderRecoHistory() {
       "<td class='r'>" + s.score.toFixed(0) + "</td>" +
       "<td class='r " + signCls(s.pct) + "'>" + fmtPct(s.pct) + "</td>" +
       "<td class='r est-cell'>" + (s.estLo != null ? fmtPct(s.estLo, 1) + " ~ " + fmtPct(s.estHi, 1) : "—") + "</td>" +
+      "<td class='c'>" + histWinCell(s, viewKey) + "</td>" +
       "<td class='r next-pct " + signCls(nx) + "'>" + (nx != null ? fmtPct(nx) : '<span class="dim">待回填</span>') + "</td>" +
       "<td class='c " + hitCls + "'>" + hit + "</td>" +
       "</tr>";
@@ -6398,11 +7337,13 @@ async function addRecoToPool(code) {
   if (!s) return;
   if (Store.data.pool.some(function (p) { return p.code === code; })) { toast("已在股票池中"); return; }
   var est = s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—";
+  var bw = buyWindow(s, Data.recoActive || "base");
   Store.data.pool.unshift({
     id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
     code: code, name: s.name, status: "观察",
     logic: "推荐榜第 " + s.rank + " 名（" + s.score.toFixed(0) + " 分）：" + s.reason.replace(/。$/, ""),
-    plan: "推算情景区间 " + est + "；" + (s.risks[0] ? "首要风险：" + s.risks[0] + "。" : "按计划分批建仓。"),
+    plan: "购买时间段 " + bw.slot + "（" + bw.cond + "）；推算情景区间 " + est + "；" +
+      (s.risks[0] ? "首要风险：" + s.risks[0] + "。" : "按计划分批建仓。"),
     addedAt: Date.now(), updatedAt: Date.now()
   });
   Store.save();
@@ -6429,6 +7370,7 @@ function renderAll() {
   if (currentView === "risk") renderRisk();
   if (currentView === "pool") renderPool();
   if (currentView === "reco") renderReco();
+  if (currentView === "capital") { renderCapital(); ensureCapitalData(); }
 
   $("#badge-home").textContent = "";
   $("#badge-index").textContent = Data.indices.length ? fmtPct((idxBySecid("1.000001") || {}).pct) : "";
@@ -6438,6 +7380,8 @@ function renderAll() {
   $("#badge-risk").textContent = Data.dt ? Data.dt.items.length : "";
   $("#badge-pool").textContent = Store.data.pool.length || "";
   $("#badge-reco").textContent = Data.reco ? Data.reco.list.length : "";
+  var cb = Data.cap.boards[2];
+  $("#badge-capital").textContent = cb && cb.list.length ? cb.list.filter(function (s) { return s.mainFlow > 0; }).length : "";
 }
 
 /* ============================================================
@@ -6774,9 +7718,11 @@ function reviewText() {
       L.push("■ " + STRATEGIES[key].name + "（" + b.list.length + " 只）");
       b.list.forEach(function (s, i) {
         var tg = recoTagLabel(s.tag);
+        var bw = buyWindow(s, key);
         L.push("  " + String(i + 1).padStart(2, " ") + ". " + s.name + "(" + s.code + ") [" + (s.sector || "—") + "] " +
           tg.t + " " + s.score.toFixed(0) + "分  预计 " + (s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—") +
           "  当日 " + fmtPct(s.pct) + "  近一周 " + (s.chg5 != null ? fmtPct(s.chg5) : "—"));
+        L.push("      推荐购买时间段：" + bw.slot + " —— " + bw.cond);
         if (s.reason) L.push("      理由：" + s.reason);
         if (s.risks && s.risks.length) L.push("      风险：" + s.risks.join("；") + "。");
       });
@@ -6807,7 +7753,7 @@ function reviewText() {
     L.push("");
   } else if (Data.reco && Data.reco.list.length) {
     L.push("【今日推荐榜 TOP" + Data.reco.list.length + "】（按评分排序，预计涨幅为情景区间）");
-    recoAnalysis(Data.reco).forEach(function (t) { L.push("  " + t); });
+    recoAnalysis(Data.reco, Data.recoActive || "base").forEach(function (t) { L.push("  " + t); });
     Data.reco.list.forEach(function (s, i) {
       L.push("  " + String(i + 1).padStart(2, " ") + ". " + s.name + "(" + s.code + ") " + s.score.toFixed(0) + "分");
     });
@@ -6979,6 +7925,36 @@ function bindEvents() {
     loadingRows($("#chartKline"), 6, 3);
     loadKline(Data.klineSecid, Data.klineDays).then(function () { renderIndex(); })
       .catch(function (err) { emptyState($("#chartKline"), "K 线加载失败", err.message); });
+  });
+
+  /* ---- 08 资金与筹码：指数切换 / 板块类型切换 ---- */
+  var segCapIdx = $("#segCapIdx");
+  if (segCapIdx) segCapIdx.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    $$("#segCapIdx button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    Data.cap.secid = b.dataset.secid;
+    Data.cap.err.trend = null;
+    Data.cap.err.day = null;
+    renderCapital();
+    var needTrend = !Data.cap.trend[Data.cap.secid];
+    var needDay = !Data.cap.flowDay[Data.cap.secid];
+    if (needTrend || needDay) {
+      Promise.all([
+        needTrend ? loadCapTrend(Data.cap.secid).catch(function (e) { Data.cap.err.trend = e.message; }) : null,
+        needDay ? loadCapFlowDay(Data.cap.secid).catch(function (e) { Data.cap.err.day = e.message; }) : null
+      ]).then(function () { renderCapital(); });
+    }
+  });
+
+  var segCapBoard = $("#segCapBoard");
+  if (segCapBoard) segCapBoard.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    $$("#segCapBoard button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    Data.cap.boardType = +b.dataset.t;
+    renderCapBoards(Data.cap.boardType);
+    if (!Data.cap.boards[Data.cap.boardType]) retryCapBoards(Data.cap.boardType);
   });
 
   $("#poolSearch").addEventListener("input", function () { renderPool(); });
