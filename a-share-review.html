@@ -414,11 +414,23 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
 .rec-win{white-space:normal;min-width:150px;max-width:190px;line-height:1.45}
 .rec-win b{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--accent);white-space:nowrap}
 .rec-win span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink-3)}
+.rec-win-sell b{color:#8a5a2b}
+.rec-win-sell em{display:block;margin-top:3px;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-3);
+  border-top:1px dashed var(--line-2);padding-top:3px}
+/* 止损/止盈/仓位：三行紧凑排布，数字对齐，一眼看出盈亏比是否值得做 */
+.rec-plan{white-space:normal;min-width:132px;line-height:1.5}
+.rec-plan div{display:flex;align-items:baseline;gap:5px;justify-content:space-between}
+.rec-plan .k{font-size:10px;color:var(--ink-3);flex:0 0 auto}
+.rec-plan b{font-family:var(--mono);font-size:11.5px;font-weight:600;margin-left:auto}
+.rec-plan b.up{color:var(--up)}
+.rec-plan b.down{color:var(--down)}
+.rec-plan i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-3);flex:0 0 auto;min-width:58px;text-align:right}
 /* 手机端：原因/风险/时段列放宽，让每行可读，横滑交给 tbl-wrap */
 @media (max-width:640px){
   .rec-why{min-width:200px;max-width:none}
   .rec-risk{min-width:170px;max-width:none}
   .rec-win{min-width:146px;max-width:210px}
+  .rec-plan{min-width:120px}
 }
 .rec-rank{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
 .rec-add{border:1px solid var(--line-2);background:var(--surface-2);border-radius:4px;width:24px;height:24px;
@@ -477,6 +489,12 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
 .diag-win{font-size:11.5px;line-height:1.7;color:var(--ink-2);margin-bottom:5px}
 .diag-win .k{display:inline-block;font-weight:650;color:var(--ink-3);margin-right:6px}
 .diag-win .v b{font-family:var(--mono);color:var(--accent);font-weight:600}
+.diag-win-sell .v b{color:#8a5a2b}
+.diag-plan{font-size:11.5px;line-height:1.7;color:var(--ink-2);margin-bottom:5px}
+.diag-plan .k{display:inline-block;font-weight:650;color:var(--ink-3);margin-right:6px}
+.diag-plan b{font-family:var(--mono);font-weight:600}
+.diag-plan b.down{color:var(--down)}
+.diag-plan b.up{color:var(--up)}
 .diag-strat i{display:inline-block;font-style:normal;font-size:11px;padding:0 7px;margin:1px 4px 1px 0;border-radius:3px;border:1px solid var(--line-2)}
 .diag-strat i.on{background:#e9f1ec;color:#245c43;border-color:#c3d9cd}
 .diag-strat i.off{background:#f5f2ec;color:#9a9187;border-color:#e2dcd2}
@@ -997,7 +1015,8 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
           <div class="tbl-scroll-hint">
             入选逻辑：综合「资金强度（主力净流入占流通市值）· 当日动能（涨幅 / 量比 / 换手率）· 板块共振（所属行业是否领涨）· 位置（近一周涨跌幅、60 日累计涨幅）· 风险扣分（ST、涨停封死、短期涨幅过大、流动性偏弱、亏损股等）」加权打分。综合评分 ≥ 78 记为<b>强推</b>；未达 78 但近一周涨幅 > 6% 且当日上涨记为<b>强者恒强</b>；其余记为<b>资金低吸</b>。评分是候选池内的相对排序，不是评级。<br>
             <b>诊断：</b>在搜索框输入任意 6 位代码或股票名称（支持拼音首字母）后回车，会即时拉取该股行情、主力资金与所属板块，按同一套评分规则给出「能不能买」的结论，不受榜单 50 只限制。<br>
-            <b>购买时间段：</b>「推荐购买时间段」是<b>下一交易日</b>的建议介入窗口 + 触发条件，按策略类型与个股波动度推导，不是价格点位的预测。手机端表格可左右滑动查看全部列。
+            <b>买入 / 卖出时间段：</b>买入列是<b>下一交易日</b>的建议介入窗口 + 触发条件，卖出列是建议离场窗口 + 离场规则和预期持有天数，按策略类型与个股波动度推导，不是价格点位的预测。手机端表格可左右滑动查看全部列。<br>
+            <b>止损 / 止盈 / 仓位：</b>按 ATR 波动度给建议值，仓位是按「单笔最大亏损不超过总资金 0.8%」反推的。这三项是可执行的最低要求——<b>不设止损的仓位，等于把所有本金交给运气</b>。
           </div>
         </div>
 
@@ -1046,7 +1065,7 @@ textarea{resize:vertical;line-height:1.6;min-height:84px;font-size:13px}
           </div>
           <div class="card-body flush"><div id="recoHistTable"></div></div>
           <div class="tbl-scroll-hint">
-            历史榜单在每个交易日首次加载时自动存档，数据存在<b>本机 IndexedDB 数据库</b>（不随刷新丢失），也可在「存储与备份」里指定目录自动写盘或导出 JSON。保留策略：攒满 30 个交易日后自动删除最早的 15 个。最后一列「次日实际涨跌」是该股在<b>下一交易日收盘</b>的真实涨跌幅，用来检验当时推荐是否真的有正收益——不是回测、也不是模拟数据。胜率 = 上涨只数 / 取到行情的只数。「购买时间段（当时）」是存档那一刻给出的建议窗口，保留原样不随规则更新改写，方便对照次日走势判断时段是否有效。
+            历史榜单在每个交易日首次加载时自动存档，数据存在<b>本机 IndexedDB 数据库</b>（不随刷新丢失），也可在「存储与备份」里指定目录自动写盘或导出 JSON。保留策略：攒满 30 个交易日后自动删除最早的 15 个。最后一列「次日实际涨跌」是该股在<b>下一交易日收盘</b>的真实涨跌幅，用来检验当时推荐是否真的有正收益——不是回测、也不是模拟数据。胜率 = 上涨只数 / 取到行情的只数。「买入/卖出时间段（当时）」是存档那一刻给出的建议窗口，保留原样不随规则更新改写，方便对照次日走势复盘时段是否有效。
           </div>
         </div>
 
@@ -3164,6 +3183,90 @@ function buyWindow(s, key) {
   return { slot: "次日 09:45–10:30", cond: "开盘弱势不追，等分时企稳再看" };
 }
 
+/* 推荐卖出时间段：回答「什么时候走」。
+   原则是先定离场规则再进场——没有卖出计划的买入就是赌博。
+   按持有周期分档：打板 1~2 日、反弹 1~3 日、突破 3~5 日、趋势 5~15 日。 */
+function sellWindow(s, key) {
+  var atr = s.tech && s.tech.atr14 != null ? s.tech.atr14 : null;
+  var hiVol = atr != null && atr > 6;
+  var isZT = !!s.isLimitUp || key === "dragon";
+
+  if (isZT) {
+    return {
+      slot: "次日 09:35–10:00",
+      cond: "冲高不封板就卖；再度封板可持有到下一日竞价，开板即走",
+      hold: "1–2 个交易日"
+    };
+  }
+  if (key === "breakout") {
+    return {
+      slot: "T+2 ~ T+5 每日 10:00–10:30",
+      cond: "跌回箱体上沿以内即卖（假突破）；未跌破则等目标价或收盘破 MA10",
+      hold: "3–5 个交易日"
+    };
+  }
+  if (key === "rebound") {
+    return {
+      slot: hiVol ? "T+1 14:30–14:55" : "T+1 10:00–10:45",
+      cond: "反弹到 MA10/MA20 或前高压力位先减半，再破前低全部清仓",
+      hold: "1–3 个交易日"
+    };
+  }
+  if (key === "trend") {
+    return {
+      slot: "每日 14:30–14:55 尾盘确认",
+      cond: "收盘跌破 MA10 减半、跌破 MA20 清仓；未破则一路持有，不做日内折腾",
+      hold: "5–15 个交易日"
+    };
+  }
+  return {
+    slot: "次日 14:30–14:55",
+    cond: "尾盘看是否站住买入价，站不住就走；站住可持有 1~2 日",
+    hold: "1–2 个交易日"
+  };
+}
+
+/* 完整交易计划：买入窗口 + 卖出窗口 + 止损位 + 止盈位 + 盈亏比 + 仓位。
+   关键点在于「先算亏多少，再算赚多少」——止损幅度决定仓位，仓位决定活不活得下去，
+   而不是反过来先想能赚多少。 */
+function tradePlan(s, key) {
+  var buy = buyWindow(s, key);
+  var sell = sellWindow(s, key);
+  var atr = (s.tech && s.tech.atr14 != null) ? s.tech.atr14 : 4;
+  var band = limitBand(s.code);
+  var price = s.price != null && s.price > 0 ? s.price : null;
+
+  /* 止损幅度：1.6×ATR；下限 3% 避免被日内噪音打掉，上限为涨跌停幅度的 6 成 */
+  var stopPct = Math.max(3, Math.min(band * 0.6, 1.6 * atr));
+  /* 止盈幅度：3×ATR；强制 >=1.8×止损，保证盈亏比至少 1.8:1，否则这笔交易不值得做 */
+  var tgtPct = Math.min(band * 2.5, Math.max(stopPct * 1.8, 3.0 * atr));
+  var rr = stopPct > 0 ? tgtPct / stopPct : null;
+
+  /* 仓位反推：单笔风险预算 0.8% 总资金 → 仓位 = 0.8 / 止损幅度，夹在 5%~25% */
+  var posPct = Math.max(5, Math.min(25, Math.round(80 / stopPct)));
+
+  return {
+    buy: buy, sell: sell,
+    stopPct: stopPct, tgtPct: tgtPct, rr: rr, posPct: posPct,
+    stop: price != null ? price * (1 - stopPct / 100) : null,
+    tgt: price != null ? price * (1 + tgtPct / 100) : null,
+    atr: atr
+  };
+}
+
+/* 交易计划的 HTML 片段（推荐明细 / 历史 / 诊断卡共用） */
+function planHtml(p) {
+  if (!p) return '<span class="dim">—</span>';
+  var stopTxt = p.stop != null ? fmtPrice(p.stop) : "—";
+  var tgtTxt = p.tgt != null ? fmtPrice(p.tgt) : "—";
+  return "<div class='rec-plan'>" +
+    "<div><span class='k'>止损</span><b class='down'>" + stopTxt + "</b><i>−" + p.stopPct.toFixed(1) + "%</i></div>" +
+    "<div><span class='k'>止盈</span><b class='up'>" + tgtTxt + "</b><i>+" + p.tgtPct.toFixed(1) + "%</i></div>" +
+    "<div><span class='k'>盈亏比</span><b>" + (p.rr != null ? p.rr.toFixed(1) : "—") + ":1</b>" +
+      "<i>仓位 ≤" + p.posPct + "%</i></div>" +
+    "</div>";
+}
+
 /* ============================================================
    策略集：四个独立流派，各自打分、各自存档、各自回测
    每个策略返回 { score 0~100, parts[], risks[], reason }
@@ -3997,20 +4100,40 @@ function bindDiagClose() {
   });
 }
 
-/* 诊断卡里的购买时间段：优先用它真正符合条件的策略口径，
-   都不符合时退回当前选中的策略，保证结果和榜单口径一致。
-   结论是「不建议」时不给时段——先说别买，再给买点时间是自相矛盾 */
-function diagWinText(s, v) {
+/* 诊断卡用哪套策略口径：优先用它真正符合条件的策略，
+   都不符合时退回涨停口径或当前选中策略，保证和榜单口径一致。
+   结论是「不建议」时不给买卖窗口——先说别买，再给买点是自相矛盾 */
+function diagStratKey(s, v) {
   if (v && v.lv === "no") return null;
-  var tech = s.tech || null;
-  if (!tech && s._bars) { try { tech = techFromKline(s._bars); } catch (e) { tech = null; } }
   var key = null;
   if (s.stratView && s.stratView.length) {
     var ok = s.stratView.filter(function (x) { return x.ok; });
     if (ok.length) key = ok[0].key;
   }
   if (!key) key = (s.isLimitUp ? "dragon" : (Data.recoActive || "trend"));
-  return buyWindow({ code: s.code, tech: tech, isLimitUp: !!s.isLimitUp }, key);
+  return key;
+}
+
+function diagTech(s) {
+  var tech = s.tech || null;
+  if (!tech && s._bars) { try { tech = techFromKline(s._bars); } catch (e) { tech = null; } }
+  return tech;
+}
+
+function diagWinText(s, v) {
+  var key = diagStratKey(s, v);
+  if (!key) return null;
+  return buyWindow({ code: s.code, tech: diagTech(s), isLimitUp: !!s.isLimitUp }, key);
+}
+
+/* 诊断卡的完整计划：价格缺失时也要给出幅度，所以单独兜底 */
+function diagPlan(s, v) {
+  var key = diagStratKey(s, v);
+  if (!key) return null;
+  return tradePlan({
+    code: s.code, tech: diagTech(s), isLimitUp: !!s.isLimitUp,
+    price: s.price != null ? s.price : null
+  }, key);
 }
 
 function diagCardHtml(s) {
@@ -4019,6 +4142,7 @@ function diagCardHtml(s) {
   var inPool = Store.data.pool.some(function (p) { return p.code === s.code; });
   var lvTxt = { yes: "可买", maybe: "待确认", wait: "观察", no: "不建议" }[v.lv] || "";
   var bwText = diagWinText(s, v);
+  var dplan = diagPlan(s, v);
 
   return '<div class="diag-item" data-lv="' + v.lv + '">' +
     '<div class="diag-row1">' +
@@ -4039,8 +4163,15 @@ function diagCardHtml(s) {
       '<span>推算 <b class="' + (s.est && s.est.mid >= 0 ? "up" : "down") + '">' + (s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—") + "</b></span>" +
     "</div>" +
     '<div class="diag-verdict ' + v.c + '"><b>' + esc(lvTxt) + "：</b>" + esc(v.why) + "</div>" +
-    (bwText ? '<div class="diag-win"><span class="k">推荐购买时间段</span><span class="v"><b>' + esc(bwText.slot) +
+    (bwText ? '<div class="diag-win"><span class="k">买入时间段</span><span class="v"><b>' + esc(bwText.slot) +
       "</b> · " + esc(bwText.cond) + "</span></div>" : "") +
+    (dplan ? '<div class="diag-win diag-win-sell"><span class="k">卖出时间段</span><span class="v"><b>' + esc(dplan.sell.slot) +
+      "</b> · " + esc(dplan.sell.cond) + "（预期持有 " + esc(dplan.sell.hold) + "）</span></div>" : "") +
+    (dplan ? '<div class="diag-plan"><span class="k">风控参数</span><span class="v">' +
+      "止损 <b class='down'>" + (dplan.stop != null ? fmtPrice(dplan.stop) : "—") + "（−" + dplan.stopPct.toFixed(1) + "%）</b>" +
+      " · 止盈 <b class='up'>" + (dplan.tgt != null ? fmtPrice(dplan.tgt) : "—") + "（+" + dplan.tgtPct.toFixed(1) + "%）</b>" +
+      " · 盈亏比 <b>" + (dplan.rr != null ? dplan.rr.toFixed(1) : "—") + ":1</b>" +
+      " · 建议仓位 <b>≤" + dplan.posPct + "%</b></span></div>" : "") +
     (s.stratView && s.stratView.length ? '<div class="diag-strat"><span class="k">策略口径</span>' +
       '<span class="v">四套策略各自的筛股结果（不是买入建议，强推与否看上方结论）：' +
       s.stratView.map(function (x) {
@@ -4275,16 +4406,19 @@ function archiveReco(r) {
 
   function slimOne(list, key) {
     return (list || []).map(function (s) {
-      var bw = buyWindow(s, key);
+      var plan = tradePlan(s, key);
       return {
         code: s.code, name: s.name, sector: s.sector,
         score: s.score, tag: s.tag, rank: s.rank,
         pct: s.pct, chg5: s.chg5,
         estLo: s.est ? s.est.lo : null,
         estHi: s.est ? s.est.hi : null,
-        /* 存档当时的购买时间段。时段规则会随盘后复盘调整，
+        /* 存档当时的买卖窗口与风控参数。规则会随盘后复盘调整，
            这里存快照而不在展示时重新推导，历史才不会被新规则改写 */
-        win: bw ? [bw.slot, bw.cond] : null,
+        win: [plan.buy.slot, plan.buy.cond],
+        sell: [plan.sell.slot, plan.sell.cond, plan.sell.hold],
+        rk: [plan.stopPct, plan.tgtPct, plan.rr, plan.posPct],
+        px: s.price != null ? +s.price.toFixed(2) : null,
         reason: s.reason,
         risk: s.risks && s.risks.length ? s.risks[0] : "",
         /* 各因子得分（0~1）与默认权重：盘后复盘要靠它判断哪个因子真的有用 */
@@ -6884,6 +7018,12 @@ function recoEstText(s) {
 }
 
 /* 推荐榜自动分析：供页面与导出的文本共用 */
+function medOf(a) {
+  if (!a || !a.length) return 0;
+  var b = a.slice().sort(function (x, y) { return x - y; });
+  return b[Math.floor(b.length / 2)];
+}
+
 function recoAnalysis(r, stratKey) {
   var S = [];
   if (!r || !r.list || !r.list.length) {
@@ -6930,7 +7070,33 @@ function recoAnalysis(r, stratKey) {
   S.push("操作提示：" + (tags.strong >= 3
     ? "强推标的数量充足，可按评分从高到低分 2~3 批建仓，单只仓位不超过总资金的 20%。"
     : "强推标的稀缺，说明当日缺少一致性主线，建议降低仓位或以观察为主。") +
-    "买点按「推荐购买时间段」那列执行，别在窗口之外硬买；跌破当日最低价收盘即视为逻辑失效。");
+    "每一项都按表里的「买入时间段」进场、「卖出时间段」离场，两个窗口之外不操作。");
+
+  /* 风控汇总：把每只票的止损止盈取中位数，给一个组合层面的可执行数字 */
+  var rrArr = [], stopArr = [], posArr = [];
+  L.forEach(function (s) {
+    var p = tradePlan(s, stratKey || "base");
+    if (p.rr != null) rrArr.push(p.rr);
+    stopArr.push(p.stopPct); posArr.push(p.posPct);
+  });
+  function medOf(a) { if (!a.length) return 0; var b = a.slice().sort(function (x, y) { return x - y; }); return b[Math.floor(b.length / 2)]; }
+  function medOf(a) { if (!a.length) return 0; var b = a.slice().sort(function (x, y) { return x - y; }); return b[Math.floor(b.length / 2)]; }
+  var medRR = medOf(rrArr), medStop = medOf(stopArr), medPos = medOf(posArr);
+  /* 组合最大回撤：N 只票各占 posPct% 仓位、同时全部打到止损。
+     这是「最坏情况」而非必然结果——按仓位加权后通常在 5%~10% 量级 */
+  var N = Math.min(L.length, 10);
+  var maxDD = N * medPos / 100 * medStop;
+  S.push("风控基准：止损幅度中位数 −" + medStop.toFixed(1) + "%，盈亏比中位数 " + medRR.toFixed(1) + ":1，" +
+    "建议单只仓位 ≤" + medPos + "%。" +
+    (medRR >= 2 ? "盈亏比偏高，说明这批票的止损空间相对充足，可以正常仓位参与。" :
+     medRR >= 1.8 ? "盈亏比刚过及格线，只做评分靠前的几只，别整榜均摊。" :
+     "盈亏比偏低，说明止损空间相对盈利目标不够，建议降低仓位或直接跳过这批。"));
+  /* 只在算得出来时补一句组合层面的最坏情况，避免给一个没意义的数字 */
+  if (N > 0 && medPos > 0 && medStop > 0) {
+    S.push("组合最坏情况：同时持有 " + N + " 只、每只 " + medPos + "% 仓位且全部打到止损，组合回撤约 −" +
+      maxDD.toFixed(1) + "%（即最多亏掉本金的 " + maxDD.toFixed(1) + "%）。" +
+      (maxDD > 15 ? "这个数字偏大，说明仓位建议加总过高，实际应减少同时持有只数。" : "这个量级可以接受，属于可控范围。"));
+  }
 
   /* 购买时间段分布：让用户看出这批票应该集中在哪个时段下手 */
   var winBuckets = { open: 0, am: 0, pm: 0, late: 0 };
@@ -6947,10 +7113,13 @@ function recoAnalysis(r, stratKey) {
   if (winBuckets.am) winDesc.push("上午盘中 " + winBuckets.am + " 只");
   if (winBuckets.pm) winDesc.push("下午盘中 " + winBuckets.pm + " 只");
   if (winBuckets.late) winDesc.push("尾盘 " + winBuckets.late + " 只");
-  S.push("购买时段分布：" + winDesc.join("、") + "。" +
+  S.push("买入时段分布：" + winDesc.join("、") + "。" +
     (winBuckets.open >= L.length * 0.4 ? "过半标的要在开盘阶段决断，次日 9:25 竞价必须盯盘，来不及看就主动放弃。" :
      winBuckets.pm + winBuckets.late >= L.length * 0.4 ? "多数标的可以等下午确认，上午不必急着下手，可减少被洗的概率。" :
      "时段分布较均匀，按每只票自己那一行的时间和条件执行即可。"));
+
+  S.push("关于胜率：没有任何策略能把盈利概率做到接近 100%。这套规则能做的是把每笔亏损限定在止损位、并保证盈亏比不低于 1.8:1，" +
+    "长期结果取决于 胜率 × 盈亏比 × 执行纪律。三者里最容易崩的是第三条——提前改止损、追在窗口之外，都是把可控亏损变成不可控亏损。");
 
   S.push("使用方法：榜单是筛选起点，重点看「推荐原因」里的资金与板块逻辑是否成立，再结合「风险点」决定是否加入自选；预计涨幅只是情景区间，不代表承诺收益。");
   return S;
@@ -7001,7 +7170,9 @@ function renderReco() {
     var miss5 = list.filter(function (s) { return s.chg5 == null; }).length;
     if (miss5) notes.push("有 " + miss5 + " 只未能取到近一周涨幅，该列显示「—」。");
     $("#recoNotice").innerHTML = '<div class="risk-box"><b>说明：</b>榜单由当日公开行情按量化规则自动打分生成，<b>不构成投资建议</b>。当前提供 <b>5 套独立策略</b>，各有各的入选条件与打分逻辑；每个策略每天独立存档、次日独立回填真实涨跌。「预计涨幅」为推算的<b>情景区间</b>，不是预测值。' +
-      '<br><b>推荐购买时间段：</b>回答的是「<b>下一交易日什么时间下手</b>」，由策略类型（涨停/突破/反弹/趋势的介入时机完全不同）+ 个股波动度（ATR14）+ 是否封涨停推导，<b>不是预测当日最低点</b>。每个时间段都配了一条硬条件（高开容忍上限、回踩不破均线、站稳箱体上沿等），条件不成立就不该买——只给时间不给条件等于没说。' +
+      '<br><b>买入 / 卖出时间段：</b>买入列回答「<b>下一交易日什么时间下手</b>」，卖出列回答「<b>什么时候走、走多少</b>」，都由策略类型 + 个股波动度（ATR14）+ 是否封涨停推导。两条都必须在窗口内先满足条件才执行——只给时间不给条件等于没说。' +
+      '<br><b>止损 / 止盈 / 仓位：</b>止损 = 1.6×ATR（下限 3%，上限为涨跌停幅度的 6 成），止盈 = 3×ATR 且强制 ≥1.8×止损，保证盈亏比至少 1.8:1。仓位按「单笔最大亏损 ≤ 总资金 0.8%」反推，止损越宽仓位越小。' +
+      '<br><b>关于胜率：</b>没有任何策略能把盈利概率做到接近 100%——真有这种策略，市场就不会存在。这套东西能做到的是：<b>每笔亏损可控、盈亏比明确、本金不会因为一次判断失误而重伤</b>。长期能否赚钱取决于胜率 × 盈亏比 × 执行纪律三者相乘，其中最容易崩的是执行纪律。' +
       (notes.length ? "<br><b>本轮降级：</b>" + esc(notes.join(" ")) : "") + "</div>";
   })();
 
@@ -7057,13 +7228,15 @@ function renderReco() {
 
   var html = '<div class="tbl-wrap"><table class="tbl tbl-reco"><thead><tr>' +
     "<th>#</th><th>所属板块</th><th>股票代码</th><th>股票名称</th>" +
-    '<th class="r">预计涨幅</th><th class="c">推荐购买时间段</th><th class="c">当日涨跌</th><th>推荐原因</th><th>风险点</th>' +
+    '<th class="r">预计涨幅</th><th class="c">买入时间段</th><th class="c">卖出时间段</th>' +
+    '<th class="c">止损/止盈/仓位</th>' +
+    '<th class="c">当日涨跌</th><th>推荐原因</th><th>风险点</th>' +
     '<th class="r">近一周涨跌</th><th class="c">操作</th></tr></thead><tbody>';
   items.forEach(function (s) {
     var tg = recoTagLabel(s.tag);
     var scoreCls = s.score >= 75 ? "hi" : s.score >= 55 ? "mid" : "";
     var added = inPool[s.code];
-    var bw = buyWindow(s, key);
+    var plan = tradePlan(s, key);
     html += "<tr>" +
       "<td class='dim'>" + s.rank + "</td>" +
       "<td><span class='tag line'>" + esc(s.sector || "—") + "</span></td>" +
@@ -7071,7 +7244,10 @@ function renderReco() {
       "<td><span class='name'>" + esc(s.name) + "</span> <span class='tag " + tg.c + "'>" + tg.t + "</span> " +
         "<span class='score-pill " + scoreCls + "' title='策略评分（已扣风险分）'>" + s.score.toFixed(0) + "</span></td>" +
       "<td class='r'>" + recoEstText(s) + "</td>" +
-      "<td class='c'><div class='rec-win'><b>" + esc(bw.slot) + "</b><span>" + esc(bw.cond) + "</span></div></td>" +
+      "<td class='c'><div class='rec-win'><b>" + esc(plan.buy.slot) + "</b><span>" + esc(plan.buy.cond) + "</span></div></td>" +
+      "<td class='c'><div class='rec-win rec-win-sell'><b>" + esc(plan.sell.slot) + "</b><span>" + esc(plan.sell.cond) +
+        "</span><em>持有 " + esc(plan.sell.hold) + "</em></div></td>" +
+      "<td class='c'>" + planHtml(plan) + "</td>" +
       "<td class='c'><span class='rec-rank " + signCls(s.pct) + "'>" + fmtPct(s.pct) + "</span></td>" +
       "<td><div class='rec-why'>" + esc(s.reason) + "</div></td>" +
       "<td><div class='rec-risk'>" + (s.risks.length ? esc(s.risks.join("；")) + "。" : '<span class="dim">暂未识别到显著风险</span>') + "</div></td>" +
@@ -7209,8 +7385,8 @@ function factorLabel(k) {
 }
 
 /* ---------- 推荐历史：前一交易日 TOP50 + 次日真实涨跌 ---------- */
-/* 历史表里的「购买时间段」：优先用存档快照，
-   老存档没有 win 字段时用存档里的 atr + 策略类型重新推导一次（仅作兼容，标注为推算） */
+/* 历史表里的买卖窗口：优先用存档快照（win / sell），
+   老存档没有这些字段时用存档里的 atr + 策略类型重新推导（仅作兼容，标注为推算） */
 function histWinCell(s, viewKey) {
   var slot, cond, approx = false;
   if (s.win && s.win[0]) {
@@ -7221,6 +7397,26 @@ function histWinCell(s, viewKey) {
   }
   return "<div class='rec-win'><b>" + esc(slot) + "</b><span>" + esc(cond) +
     (approx ? "<br>（旧存档按波动度推算）" : "") + "</span></div>";
+}
+
+function histSellCell(s, viewKey) {
+  if (s.sell && s.sell[0]) {
+    return "<div class='rec-win rec-win-sell'><b>" + esc(s.sell[0]) + "</b><span>" + esc(s.sell[1] || "") +
+      "</span><em>持有 " + esc(s.sell[2] || "—") + "</em></div>";
+  }
+  var sw = sellWindow({ code: s.code, tech: { atr14: s.atr }, isLimitUp: false }, viewKey);
+  return "<div class='rec-win rec-win-sell'><b>" + esc(sw.slot) + "</b><span>" + esc(sw.cond) +
+    "</span><em>持有 " + esc(sw.hold) + "（旧存档推算）</em></div>";
+}
+
+function histPlanCell(s, viewKey) {
+  if (s.rk && s.rk.length === 4) {
+    return planHtml({ stopPct: s.rk[0], tgtPct: s.rk[1], rr: s.rk[2], posPct: s.rk[3],
+      stop: s.px != null ? s.px * (1 - s.rk[0] / 100) : null,
+      tgt: s.px != null ? s.px * (1 + s.rk[1] / 100) : null });
+  }
+  var p = tradePlan({ code: s.code, tech: { atr14: s.atr }, isLimitUp: false, price: s.px || null }, viewKey);
+  return planHtml(p);
 }
 
 function renderRecoHistory() {
@@ -7298,7 +7494,8 @@ function renderRecoHistory() {
   var html = '<div class="tbl-wrap"><table class="tbl tbl-hist"><thead><tr>' +
     "<th>当时排名</th><th>所属板块</th><th>股票代码</th><th>股票名称</th>" +
     '<th class="r">当时评分</th><th class="r">存档日涨跌</th><th class="r">预计涨幅（当时）</th>' +
-    '<th class="c">购买时间段（当时）</th><th class="r">次日实际涨跌</th><th class="c">是否兑现</th></tr></thead><tbody>';
+    '<th class="c">买入时间段（当时）</th><th class="c">卖出时间段（当时）</th><th class="c">止损/止盈/仓位</th>' +
+    '<th class="r">次日实际涨跌</th><th class="c">是否兑现</th></tr></thead><tbody>';
   items.forEach(function (s) {
     var tg = recoTagLabel(s.tag);
     var nx = s._next;
@@ -7322,6 +7519,8 @@ function renderRecoHistory() {
       "<td class='r " + signCls(s.pct) + "'>" + fmtPct(s.pct) + "</td>" +
       "<td class='r est-cell'>" + (s.estLo != null ? fmtPct(s.estLo, 1) + " ~ " + fmtPct(s.estHi, 1) : "—") + "</td>" +
       "<td class='c'>" + histWinCell(s, viewKey) + "</td>" +
+      "<td class='c'>" + histSellCell(s, viewKey) + "</td>" +
+      "<td class='c'>" + histPlanCell(s, viewKey) + "</td>" +
       "<td class='r next-pct " + signCls(nx) + "'>" + (nx != null ? fmtPct(nx) : '<span class="dim">待回填</span>') + "</td>" +
       "<td class='c " + hitCls + "'>" + hit + "</td>" +
       "</tr>";
@@ -7337,12 +7536,16 @@ async function addRecoToPool(code) {
   if (!s) return;
   if (Store.data.pool.some(function (p) { return p.code === code; })) { toast("已在股票池中"); return; }
   var est = s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—";
-  var bw = buyWindow(s, Data.recoActive || "base");
+  var plan = tradePlan(s, Data.recoActive || "base");
   Store.data.pool.unshift({
     id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
     code: code, name: s.name, status: "观察",
     logic: "推荐榜第 " + s.rank + " 名（" + s.score.toFixed(0) + " 分）：" + s.reason.replace(/。$/, ""),
-    plan: "购买时间段 " + bw.slot + "（" + bw.cond + "）；推算情景区间 " + est + "；" +
+    plan: "买入 " + plan.buy.slot + "（" + plan.buy.cond + "）；卖出 " + plan.sell.slot + "（" + plan.sell.cond +
+      "，预期持有 " + plan.sell.hold + "）；止损 " + (plan.stop != null ? fmtPrice(plan.stop) : "−" + plan.stopPct.toFixed(1) + "%") +
+      " / 止盈 " + (plan.tgt != null ? fmtPrice(plan.tgt) : "+" + plan.tgtPct.toFixed(1) + "%") +
+      " / 盈亏比 " + (plan.rr != null ? plan.rr.toFixed(1) : "—") + ":1 / 仓位 ≤" + plan.posPct + "%；" +
+      "推算情景区间 " + est + "；" +
       (s.risks[0] ? "首要风险：" + s.risks[0] + "。" : "按计划分批建仓。"),
     addedAt: Date.now(), updatedAt: Date.now()
   });
@@ -7718,11 +7921,16 @@ function reviewText() {
       L.push("■ " + STRATEGIES[key].name + "（" + b.list.length + " 只）");
       b.list.forEach(function (s, i) {
         var tg = recoTagLabel(s.tag);
-        var bw = buyWindow(s, key);
+        var plan = tradePlan(s, key);
         L.push("  " + String(i + 1).padStart(2, " ") + ". " + s.name + "(" + s.code + ") [" + (s.sector || "—") + "] " +
           tg.t + " " + s.score.toFixed(0) + "分  预计 " + (s.est ? fmtPct(s.est.lo, 1) + " ~ " + fmtPct(s.est.hi, 1) : "—") +
           "  当日 " + fmtPct(s.pct) + "  近一周 " + (s.chg5 != null ? fmtPct(s.chg5) : "—"));
-        L.push("      推荐购买时间段：" + bw.slot + " —— " + bw.cond);
+        L.push("      买入时间段：" + plan.buy.slot + " —— " + plan.buy.cond);
+        L.push("      卖出时间段：" + plan.sell.slot + " —— " + plan.sell.cond + "（预期持有 " + plan.sell.hold + "）");
+        L.push("      风控参数：止损 " + (plan.stop != null ? fmtPrice(plan.stop) : "—") + "（−" + plan.stopPct.toFixed(1) + "%）" +
+          " / 止盈 " + (plan.tgt != null ? fmtPrice(plan.tgt) : "—") + "（+" + plan.tgtPct.toFixed(1) + "%）" +
+          " / 盈亏比 " + (plan.rr != null ? plan.rr.toFixed(1) : "—") + ":1" +
+          " / 建议仓位 ≤" + plan.posPct + "%");
         if (s.reason) L.push("      理由：" + s.reason);
         if (s.risks && s.risks.length) L.push("      风险：" + s.risks.join("；") + "。");
       });
